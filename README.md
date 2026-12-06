@@ -323,6 +323,12 @@ VSCode is free and open source. If it helps you code on the go, you can support 
 
 <a href="https://github.com/CROGNIZANT"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" height="40"/></a>
 
+## 🌐 Connect
+
+Built by [Krish Singh](https://github.com/CROGNIZANT) — more work at **[krishdev.ai.studio](https://krishdev.ai.studio)**.
+
+---
+
 ## 📄 License
 
 VSCode's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
@@ -333,7 +339,8 @@ That licence does not extend to the third-party components VSCode downloads or b
 
 <p align="center">
   <a href="https://github.com/CROGNIZANT/vscode-phone/issues">🐛 Issues</a> •
-  <a href="https://github.com/CROGNIZANT/vscode-phone/releases">📦 Releases</a>
+  <a href="https://github.com/CROGNIZANT/vscode-phone/releases">📦 Releases</a> •
+  <a href="https://krishdev.ai.studio">🌐 krishdev.ai.studio</a>
 </p>
 
 <p align="center">
