@@ -34,22 +34,6 @@
 </p>
 
 ---
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.vscodroid">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="250">
-  </a>
-</p>
-
-> [!TIP]
->
-> ### 🚀 Now Available on Google Play!
->
-> VSCodroid is publicly available on Google Play. Download it now and start coding on your Android device.
->
-> 🔗 **[Get VSCodroid on Google Play](https://play.google.com/store/apps/details?id=com.vscodroid)**
->
-> The official Google Play package ID is `com.vscodroid`. Verify this package ID to make sure you are installing the official app.
-
 
 > _What if the next great developer is holding a phone, not a laptop?_
 > _What if a career in software could start without buying expensive hardware?_
@@ -186,14 +170,12 @@ flowchart TD
 
 ## 🚀 Getting Started
 
-### Install from Google Play
+### Install
 
-1. **Install** from [Google Play](https://play.google.com/store/apps/details?id=com.vscodroid) (official package ID: `com.vscodroid`).
+1. **Download** the APK from [Releases](https://github.com/CROGNIZANT/vscode/releases) and install it (arm64-v8a, Android 10 or newer).
 2. Open the app. Core binaries extract automatically the first time, behind a progress bar.
 3. Pick your languages (Ruby, Java 25, C/C++). They install automatically.
 4. Start coding. Editor, terminal, and tools are ready.
-
-> You can also download APKs directly from [GitHub Releases](https://github.com/rmyndharis/VSCodroid/releases).
 
 ### What's Included
 
@@ -241,7 +223,7 @@ adb install android/app/build/outputs/apk/debug/app-debug.apk
 
 | Metric                                 | Size                 |
 | -------------------------------------- | -------------------- |
-| Play Store download (core)             | ~210 MB              |
+| APK download (core)                    | ~210 MB              |
 | + Each toolchain (on-demand)           | 11-153 MB per toolchain |
 | Free space required to install         | ~800 MB              |
 | Extracted to internal storage (core)   | ~603 MB              |
