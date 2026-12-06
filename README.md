@@ -340,7 +340,7 @@ That licence does not extend to the third-party components VSCode downloads or b
 <p align="center">
   <a href="https://github.com/CROGNIZANT/vscode-phone/issues">🐛 Issues</a> •
   <a href="https://github.com/CROGNIZANT/vscode-phone/releases">📦 Releases</a> •
-  <a href="https://krishdev.ai.studio"> Portfolio</a>
+  <a href="https://krishdev.ai.studio"> 🔗 Portfolio</a>
 </p>
 
 <p align="center">
