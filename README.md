@@ -11,11 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/rmyndharis/VSCodroid/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/rmyndharis/VSCodroid/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
-  <a href="https://github.com/rmyndharis/VSCodroid/releases"><img src="https://img.shields.io/github/v/release/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Release"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/rmyndharis/VSCodroid/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/releases"><img src="https://img.shields.io/github/v/release/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/rmyndharis/VSCodroid?style=flat-square" alt="License"></a>
-  <a href="https://github.com/rmyndharis/VSCodroid/stargazers"><img src="https://img.shields.io/github/stars/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Stars"></a>
-  <a href="https://github.com/rmyndharis/VSCodroid/issues"><img src="https://img.shields.io/github/issues/rmyndharis/VSCodroid?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/stargazers"><img src="https://img.shields.io/github/stars/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Stars"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/issues"><img src="https://img.shields.io/github/issues/rmyndharis/VSCodroid?style=flat-square" alt="Issues"></a>
   <a href="https://github.com/sponsors/rmyndharis"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
@@ -201,7 +201,7 @@ separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss
 
 ```bash
 # Clone the repository
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/CROGNIZANT/vscode.git
 cd VSCodroid
 
 # Build the Android app
@@ -267,7 +267,7 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 
 ```bash
 # Get started
-git clone https://github.com/rmyndharis/VSCodroid.git
+git clone https://github.com/CROGNIZANT/vscode.git
 cd VSCodroid
 
 # Read the contributing guide for setup details
@@ -278,8 +278,8 @@ Please read our [Contributing Guide](CONTRIBUTING.md) before submitting a Pull R
 
 Quick links:
 
-- 🐛 [Report a Bug](https://github.com/rmyndharis/VSCodroid/issues/new?template=bug_report.yml)
-- 💡 [Request a Feature](https://github.com/rmyndharis/VSCodroid/issues/new?template=feature_request.yml)
+- 🐛 [Report a Bug](https://github.com/CROGNIZANT/vscode/issues/new?template=bug_report.yml)
+- 💡 [Request a Feature](https://github.com/CROGNIZANT/vscode/issues/new?template=feature_request.yml)
 - 📖 [Documentation](docs/)
 
 ## 📚 Documentation
@@ -333,8 +333,8 @@ That licence does not extend to the third-party components VSCodroid downloads o
 ---
 
 <p align="center">
-  <a href="https://github.com/rmyndharis/VSCodroid/issues">🐛 Issues</a> •
-  <a href="https://github.com/rmyndharis/VSCodroid/releases">📦 Releases</a>
+  <a href="https://github.com/CROGNIZANT/vscode/issues">🐛 Issues</a> •
+  <a href="https://github.com/CROGNIZANT/vscode/releases">📦 Releases</a>
 </p>
 
 <p align="center">
