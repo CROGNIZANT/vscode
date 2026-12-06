@@ -1,6 +1,6 @@
 # Third-Party Software Attribution
 
-VSCodroid includes and/or distributes the following third-party software. We are grateful to the authors and communities behind these projects.
+VS Code includes and/or distributes the following third-party software. We are grateful to the authors and communities behind these projects.
 
 Versions are deliberately not listed unless pinned in this repository: most components come from the Termux or Alpine package index at build time, so the version a given release shipped is recorded by that release's build, not by this file.
 
@@ -177,7 +177,7 @@ OpenJDK's own licence and third-party notice files ship inside the Java pack at 
 
 ## Mirrored Python Wheels
 
-Prebuilt Android wheels that VSCodroid re-hosts on its own releases, pinned in `wheelhouse.json`. They are not bundled in the APK; pip downloads one only when a user installs that package. Each wheel carries its own notices, and pandas' vendored ones ship beside it on the release. The detail is in `docs/LEGAL_NOTICES.md`.
+Prebuilt Android wheels that VS Code re-hosts on its own releases, pinned in `wheelhouse.json`. They are not bundled in the APK; pip downloads one only when a user installs that package. Each wheel carries its own notices, and pandas' vendored ones ship beside it on the release. The detail is in `docs/LEGAL_NOTICES.md`.
 
 | Software | License | Built by |
 |----------|---------|---------|
@@ -186,7 +186,7 @@ Prebuilt Android wheels that VSCodroid re-hosts on its own releases, pinned in `
 | pydantic-core | MIT, with statically linked Rust crates | Termux User Repository |
 | psutil | BSD 3-Clause | Termux, repacked into a wheel |
 | cryptography | Apache 2.0 or BSD 3-Clause, with statically linked Rust crates | Termux, repacked into a wheel |
-| cffi | MIT-0 | VSCodroid, compiled from PyPI's source distribution |
+| cffi | MIT-0 | VS Code, compiled from PyPI's source distribution |
 
 ## Server Packages Without a Notice File
 
@@ -231,11 +231,11 @@ The ID column is what `scripts/check-bundled-extensions.py` matches this table
 against the download script's list on, so a bundled extension cannot lose its
 row here and a row cannot outlive the extension it describes.
 
-VSCodroid's own bundled extensions (`vscodroid.*`) are covered by this repository's MIT `LICENSE`.
+VS Code's own bundled extensions (`vscode.*`) are covered by this repository's MIT `LICENSE`.
 
 ## Termux Project
 
-Many bundled binaries and shared libraries are compiled by the [Termux](https://github.com/termux/termux-packages) project. Termux packages are built from upstream sources and maintain their original licenses. VSCodroid uses Termux's ARM64 builds as a convenience; we do not modify the Termux packaging system itself.
+Many bundled binaries and shared libraries are compiled by the [Termux](https://github.com/termux/termux-packages) project. Termux packages are built from upstream sources and maintain their original licenses. VS Code uses Termux's ARM64 builds as a convenience; we do not modify the Termux packaging system itself.
 
 ## Android NDK
 
@@ -252,4 +252,4 @@ The site published from `docs/site` is not part of the app. It serves two typefa
 
 ---
 
-This file is provided for attribution purposes. For exact license texts, refer to the `LICENSE` files in each software's source repository. If you believe any attribution is missing or incorrect, please open an issue at https://github.com/rmyndharis/VSCodroid/issues.
+This file is provided for attribution purposes. For exact license texts, refer to the `LICENSE` files in each software's source repository. If you believe any attribution is missing or incorrect, please open an issue at https://github.com/CROGNIZANT/vscode/issues.

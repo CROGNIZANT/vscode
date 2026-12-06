@@ -17,7 +17,7 @@
  * to be able to see. The script also notes when a key was last pressed in an
  * editor, which the app's own reload waits on. And nothing
  * may be left standing: a navigation that never commits, one the app hands to
- * another app or refuses (the page is told, `vscodroid-navigation-declined`), a
+ * another app or refuses (the page is told, `vscode-navigation-declined`), a
  * page restored from the back-forward cache, a second leave after a first that
  * was vetoed or declined.
  *
@@ -35,7 +35,7 @@
  * new one fails the replacement case; leaving the timer running when the
  * curtain is lowered fails the stale timer case; dropping the guard fails the
  * one that runs the script twice; a fixed dark colour for a page that has none
- * fails the two colourless cases; dropping the `vscodroid-navigation-declined`
+ * fails the two colourless cases; dropping the `vscode-navigation-declined`
  * listener fails the case that declines and the one that counts listeners;
  * lowering the curtain on it without clearing the timer fails the case that
  * declines; dropping the frame check fails the case that reads the veto at the
@@ -56,7 +56,7 @@ const path = require('path');
 const vm = require('vm');
 
 const MAIN_ACTIVITY = path.join(
-    __dirname, '..', 'android/app/src/main/kotlin/com/vscodroid/MainActivityPageScripts.kt',
+    __dirname, '..', 'android/app/src/main/kotlin/com/vscode/MainActivityPageScripts.kt',
 );
 
 /**
@@ -200,8 +200,8 @@ function page({ rootColor = '#1e1e1e', bodyColor = '', body = true, install = 1 
         /** What `MainActivity.liftLeaveCurtain` dispatches when the app turns the navigation down. */
         declined() {
             listeners
-                .filter((l) => l.type === 'vscodroid-navigation-declined')
-                .forEach((l) => l.fn({ type: 'vscodroid-navigation-declined' }));
+                .filter((l) => l.type === 'vscode-navigation-declined')
+                .forEach((l) => l.fn({ type: 'vscode-navigation-declined' }));
         },
     };
 }
@@ -292,9 +292,9 @@ add('a key pressed in an editor is noted on the page\'s clock', () => {
     const p = page();
     const inEditor = { closest: (selector) => (selector === '.monaco-editor' ? {} : null) };
     p.key(inEditor, 1234);
-    assert.strictEqual(p.win.__vscodroidEditorKeyAt, 1234);
+    assert.strictEqual(p.win.__vscodeEditorKeyAt, 1234);
     p.key(inEditor, 5678);
-    assert.strictEqual(p.win.__vscodroidEditorKeyAt, 5678, 'a later key did not move the note');
+    assert.strictEqual(p.win.__vscodeEditorKeyAt, 5678, 'a later key did not move the note');
 });
 
 add('a key pressed outside an editor is not noted', () => {
@@ -302,7 +302,7 @@ add('a key pressed outside an editor is not noted', () => {
     p.key({ closest: () => null }, 100);
     p.key({}, 200);
     p.key(null, 300);
-    assert.strictEqual(p.win.__vscodroidEditorKeyAt, undefined,
+    assert.strictEqual(p.win.__vscodeEditorKeyAt, undefined,
         'a key in the terminal, a box or nowhere held the reload back as editor typing does');
 });
 
@@ -428,7 +428,7 @@ add('a document with no body and no root colour is left alone', () => {
 add('running the script twice installs one listener of each kind', () => {
     const p = page({ install: 2 });
     const kinds = p.listeners.map((l) => l.type).sort();
-    assert.deepStrictEqual(kinds, ['beforeunload', 'keydown', 'pageshow', 'vscodroid-navigation-declined']);
+    assert.deepStrictEqual(kinds, ['beforeunload', 'keydown', 'pageshow', 'vscode-navigation-declined']);
     p.leave();
     assert.strictEqual(p.onRoot.length, 1);
 });

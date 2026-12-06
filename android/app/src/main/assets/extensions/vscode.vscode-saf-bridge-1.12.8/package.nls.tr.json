@@ -1,0 +1,20 @@
+{
+  "displayName": "VS Code Android Köprüsü",
+  "description": "Android'e uzanan komutlar: cihaz klasörleri, tarayıcı, SSH anahtarları, depolama, hakkında",
+  "command.openFolderFromDevice": "VS Code: Cihazdan klasör aç",
+  "command.openRecentFolder": "VS Code: Son kullanılan klasörü aç",
+  "command.openInBrowser": "VS Code: Tarayıcıda aç",
+  "command.generateSshKey": "VS Code: SSH anahtarı oluştur",
+  "command.copySshPublicKey": "VS Code: SSH ortak anahtarını kopyala",
+  "command.showStorageUsage": "VS Code: Depolama kullanımını göster",
+  "command.manageDeviceFolders": "VS Code: Cihaz klasörlerinin depolamasını yönet",
+  "command.manageTrustedFolders": "VS Code: Güvenilen klasörleri yönet",
+  "command.clearCaches": "VS Code: Önbellekleri temizle",
+  "command.manageToolchains": "VS Code: Araç zincirlerini yönet",
+  "command.toggleExtraKeyRow": "VS Code: Ek tuş satırını göster veya gizle",
+  "command.uiScale": "VS Code: Arayüz ölçeği",
+  "command.about": "VS Code: Hakkında",
+  "command.copyBugReport": "VS Code: Hata raporunu kopyala",
+  "command.runFile": "VS Code: Dosyayı çalıştır",
+  "viewsWelcome.explorer.deviceFolder": "Documents veya Download içindeki bir klasör gibi cihaz depolamasındaki bir klasörde çalışmak için, diğer uygulamaların oraya kaydettiği dosyaların da görünmesi amacıyla klasörü cihazdan açın.\n[Cihazdan klasör aç](command:vscode.openFolderFromDevice)"
+}

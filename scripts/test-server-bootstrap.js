@@ -35,7 +35,7 @@ const DNS_PROXY_JS = path.join(ASSETS, 'dns-proxy.js');
 const PROCESS_MONITOR_JS = path.join(ASSETS, 'process-monitor.js');
 const PLATFORM_FIX_JS = path.join(ASSETS, 'platform-fix.js');
 const PROCESS_MANAGER = path.resolve(
-    __dirname, '../android/app/src/main/kotlin/com/vscodroid/service/ProcessManager.kt',
+    __dirname, '../android/app/src/main/kotlin/com/vscode/service/ProcessManager.kt',
 );
 
 /**
@@ -48,7 +48,7 @@ const PROCESS_MANAGER = path.resolve(
  * with the file rather than about what the module does once loaded.
  */
 function fixture(productJson, { serverMain = 'process.exit(0);\n', dnsProxy = false, processMonitor = false } = {}) {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vscodroid-bootstrap-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vscode-bootstrap-'));
     fs.mkdirSync(path.join(dir, 'vscode-reh', 'out'), { recursive: true });
     fs.copyFileSync(SERVER_JS, path.join(dir, 'server.js'));
     if (typeof dnsProxy === 'string') {
@@ -129,7 +129,7 @@ async function privateSocketBackend() {
     const bootstrap = spawn(process.execPath, [path.join(dir, 'server.js'), '--port=45831',
         `--socket-path=${socketPath}`], {
         stdio: 'ignore', env: {
-            ...process.env, VSCODROID_SERVER_RUN_ID: owner,
+            ...process.env, VSCODE_SERVER_RUN_ID: owner,
             TERMUX_APP__DATA_DIR: path.dirname(fs.realpathSync(path.dirname(dir))),
         },
     });
@@ -164,8 +164,8 @@ async function privateSocketBackend() {
 }
 
 function redirectedPrivateSocketParentIsRefused() {
-    const app = fs.mkdtempSync(path.join(os.tmpdir(), 'vscodroid-app-'));
-    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'vscodroid-shared-'));
+    const app = fs.mkdtempSync(path.join(os.tmpdir(), 'vscode-app-'));
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'vscode-shared-'));
     const server = path.join(outside, 'server');
     fs.renameSync(fixture(UPSTREAM, {
         serverMain: "require('fs').writeFileSync(require('path').join(__dirname, '../../child-ran'), 'unexpected');\n",
@@ -178,7 +178,7 @@ function redirectedPrivateSocketParentIsRefused() {
         const result = spawnSync(process.execPath, [path.join(app, 'files/server/server.js'),
             `--socket-path=${socketPath}`], {
             encoding: 'utf8', timeout: 20_000,
-            env: { ...process.env, VSCODROID_SERVER_RUN_ID: owner, TERMUX_APP__DATA_DIR: app },
+            env: { ...process.env, VSCODE_SERVER_RUN_ID: owner, TERMUX_APP__DATA_DIR: app },
         });
         assert.notStrictEqual(result.status, 0, 'a redirected private backend was started');
         assert.ok(!fs.existsSync(path.join(server, 'child-ran')), 'the invalid parent reached the child');
@@ -193,44 +193,44 @@ function redirectedPrivateSocketParentIsRefused() {
 const BLACK_FORMATTER = 'ms-python.black-formatter';
 
 // The script that starts the page on the last theme; see INITIAL_THEME_MARKER.
-const INITIAL_THEME_MARKER = 'vscodroid-initial-theme';
+const INITIAL_THEME_MARKER = 'vscode-initial-theme';
 
 // The script that hands the workbench its first layout decision; see
 // CONFIGURATION_DEFAULTS_MARKER.
-const CONFIGURATION_DEFAULTS_MARKER = 'vscodroid-configuration-defaults';
+const CONFIGURATION_DEFAULTS_MARKER = 'vscode-configuration-defaults';
 const SECONDARY_SIDE_BAR = 'workbench.secondarySideBar.defaultVisibility';
 
 // The script that tells the page where untitled workspaces go; see
 // UNTITLED_WORKSPACES_MARKER. The setting is the one patch 0057 reads, taken from
 // the patch so that the two cannot drift apart.
-const UNTITLED_WORKSPACES_MARKER = 'vscodroid-untitled-workspaces';
-const UNTITLED_WORKSPACES_ENV = { VSCODROID_UNTITLED_WORKSPACES: '/data/user/0/com.vscodroid/files/untitled-workspaces' };
+const UNTITLED_WORKSPACES_MARKER = 'vscode-untitled-workspaces';
+const UNTITLED_WORKSPACES_ENV = { VSCODE_UNTITLED_WORKSPACES: '/data/user/0/com.vscode/files/untitled-workspaces' };
 const UNTITLED_WORKSPACES_SETTING = (() => {
     const patches = path.resolve(__dirname, '../patches');
     const patch = fs.readdirSync(patches).filter((n) => n.startsWith('0057-'));
     assert.strictEqual(patch.length, 1, `expected one patch 0057, found ${patch.length}`);
-    const found = /\['(vscodroid\w+)'\]/.exec(fs.readFileSync(path.join(patches, patch[0]), 'utf8'));
-    assert.ok(found, 'patch 0057 names no vscodroid setting, so nothing says what the page is given');
+    const found = /\['(vscode\w+)'\]/.exec(fs.readFileSync(path.join(patches, patch[0]), 'utf8'));
+    assert.ok(found, 'patch 0057 names no vscode setting, so nothing says what the page is given');
     return found[1];
 })();
 
 // The object the app gives the page to post its colour to, read from the Kotlin
 // side, so that a page script posting under another name fails here.
 const PAGE_COLOR_OBJECT = (() => {
-    const kotlin = path.resolve(__dirname, '../android/app/src/main/kotlin/com/vscodroid/webview/VSCodroidWebView.kt');
+    const kotlin = path.resolve(__dirname, '../android/app/src/main/kotlin/com/vscode/webview/VSCodeWebView.kt');
     const found = /internal const val PAGE_COLOR_OBJECT = "([^"]+)"/.exec(fs.readFileSync(kotlin, 'utf8'));
-    assert.ok(found, 'PAGE_COLOR_OBJECT is gone from VSCodroidWebView.kt, so nothing says what the page posts to');
+    assert.ok(found, 'PAGE_COLOR_OBJECT is gone from VSCodeWebView.kt, so nothing says what the page posts to');
     return found[1];
 })();
 
 const UPSTREAM = JSON.stringify({ nameShort: 'Code - OSS', version: '1.133.0', quality: 'oss' }, null, 2);
 
 {
-    const dir = fixture(UPSTREAM, { serverMain: "require('fs').writeFileSync(require('path').join(__dirname, '../../child-run-id'), process.env.VSCODROID_SERVER_RUN_ID || '');\n" });
+    const dir = fixture(UPSTREAM, { serverMain: "require('fs').writeFileSync(require('path').join(__dirname, '../../child-run-id'), process.env.VSCODE_SERVER_RUN_ID || '');\n" });
     try {
         const result = spawnSync(process.execPath, [path.join(dir, 'server.js')], {
             encoding: 'utf8', timeout: 20_000,
-            env: { ...process.env, VSCODROID_SERVER_RUN_ID: 'fixture-private-run-id' },
+            env: { ...process.env, VSCODE_SERVER_RUN_ID: 'fixture-private-run-id' },
         });
         assert.strictEqual(result.status, 0, result.stderr);
         assert.strictEqual(fs.readFileSync(path.join(dir, 'child-run-id'), 'utf8'), 'fixture-private-run-id');
@@ -246,7 +246,7 @@ const UPSTREAM = JSON.stringify({ nameShort: 'Code - OSS', version: '1.133.0', q
     assert.strictEqual(run.status, 0, `a valid product.json should boot cleanly:\n${run.output}`);
 
     const product = JSON.parse(fs.readFileSync(path.join(dir, 'vscode-reh', 'product.json'), 'utf8'));
-    assert.strictEqual(product.nameShort, 'VSCodroid', 'the overrides were not applied');
+    assert.strictEqual(product.nameShort, 'VS Code', 'the overrides were not applied');
     assert.strictEqual(product.version, '1.133.0', 'an upstream key was lost');
     assert.strictEqual(
         product.extensionsGallery.serviceUrl,
@@ -396,7 +396,7 @@ if (process.getuid && process.getuid() !== 0) {
     fs.rmSync(dir, { recursive: true, force: true });
 }
 
-// 5a2. An inherited VSCODROID_PROCESS_MONITOR=1 in server.js's environment must
+// 5a2. An inherited VSCODE_PROCESS_MONITOR=1 in server.js's environment must
 //      not trigger process-monitor.js's self-start branch during the bootstrap
 //      parse check: only server-main.js may self-start, keeping one writer.
 {
@@ -409,7 +409,7 @@ if (process.getuid && process.getuid() !== 0) {
         processMonitor: [
             "const fs = require('fs');",
             "const path = require('path');",
-            "if (process.env.VSCODROID_PROCESS_MONITOR === '1') {",
+            "if (process.env.VSCODE_PROCESS_MONITOR === '1') {",
             "    fs.appendFileSync(path.join(__dirname, 'self-started.log'), `${process.pid}\\n`);",
             '}',
             'module.exports = { start() {}, stop() {} };',
@@ -420,7 +420,7 @@ if (process.getuid && process.getuid() !== 0) {
         const result = spawnSync(process.execPath, [path.join(dir, 'server.js'), '--host=127.0.0.1'], {
             encoding: 'utf8',
             timeout: 20_000,
-            env: { ...process.env, VSCODROID_PROCESS_MONITOR: '1' },
+            env: { ...process.env, VSCODE_PROCESS_MONITOR: '1' },
         });
         assert.strictEqual(result.status, 0, `bootstrap exited ${result.status}:\n${result.stdout}${result.stderr}`);
         const childPid = fs.readFileSync(path.join(dir, 'vscode-reh', 'out', 'child-pid'), 'utf8').trim();
@@ -431,7 +431,7 @@ if (process.getuid && process.getuid() !== 0) {
         assert.deepStrictEqual(
             startedPids,
             [childPid],
-            `expected only server-main.js (${childPid}) to self-start when VSCODROID_PROCESS_MONITOR=1 ` +
+            `expected only server-main.js (${childPid}) to self-start when VSCODE_PROCESS_MONITOR=1 ` +
                 `was inherited, but got: ${JSON.stringify(startedPids)}`,
         );
     } finally {
@@ -488,7 +488,7 @@ async function preloadRidesAsOneToken() {
     const dnsProxy = [
         '// Only the child records. This file is loaded in the bootstrap too, to',
         '// prove it parses, and that copy sees no preload option at all.',
-        "if (process.env.VSCODROID_DNS_PROXY === '1') {",
+        "if (process.env.VSCODE_DNS_PROXY === '1') {",
         "    require('fs').writeFileSync(",
         "        require('path').join(__dirname, 'preload.json'),",
         '        JSON.stringify(process.execArgv),',
@@ -498,7 +498,7 @@ async function preloadRidesAsOneToken() {
         '',
     ].join('\n');
     const processMonitor = [
-        "if (process.env.VSCODROID_PROCESS_MONITOR === '1') {",
+        "if (process.env.VSCODE_PROCESS_MONITOR === '1') {",
         "    require('fs').writeFileSync(",
         "        require('path').join(__dirname, 'monitor-preload.json'),",
         '        JSON.stringify(process.execArgv),',
@@ -569,7 +569,7 @@ async function preloadRidesAsOneToken() {
  * The process monitor outlives the bootstrap, because it runs inside the editor
  * server rather than in the bootstrap that Android SIGKILLs routinely.
  *
- * Also verifies that server-main.js sees neither VSCODROID_PROCESS_MONITOR in
+ * Also verifies that server-main.js sees neither VSCODE_PROCESS_MONITOR in
  * its environment nor the monitor preload in process.execArgv, so forked
  * helpers and worker_threads never inherit it and duplicate snapshot writes.
  */
@@ -578,7 +578,7 @@ async function processMonitorSurvivesTheBootstrap() {
         "const fs = require('fs');",
         "const path = require('path');",
         "fs.writeFileSync(path.join(__dirname, 'monitor-report.json'), JSON.stringify({",
-        '    envFlag: process.env.VSCODROID_PROCESS_MONITOR ?? null,',
+        '    envFlag: process.env.VSCODE_PROCESS_MONITOR ?? null,',
         '    execArgv: process.execArgv,',
         '}));',
         'setInterval(() => {}, 1000);',
@@ -603,7 +603,7 @@ async function processMonitorSurvivesTheBootstrap() {
         fs.writeFileSync(path.join(procDir, 'stat'), `${pid} (node) S 1 ${'0 '.repeat(9)}7 3\n`);
     };
 
-    const NODE = '/data/data/com.vscodroid/lib/arm64/libnode.so';
+    const NODE = '/data/data/com.vscode/lib/arm64/libnode.so';
     writeFakeProc(4001, [
         NODE, `--require=${dir}/process-monitor.js`,
         `${dir}/vscode-reh/out/server-main.js`, '--host', '127.0.0.1',
@@ -634,7 +634,7 @@ async function processMonitorSurvivesTheBootstrap() {
 
     const reportPath = path.join(dir, 'vscode-reh', 'out', 'monitor-report.json');
     const pidFile = path.join(dir, 'editor-server.pid');
-    const snapshotPath = path.join(tmpOut, 'vscodroid-processes.json');
+    const snapshotPath = path.join(tmpOut, 'vscode-processes.json');
     const bootstrap = spawn(
         process.execPath,
         [`--require=${procHook}`, path.join(dir, 'server.js'), '--host=127.0.0.1'],
@@ -654,7 +654,7 @@ async function processMonitorSurvivesTheBootstrap() {
 
         assert.strictEqual(
             report.envFlag, null,
-            `VSCODROID_PROCESS_MONITOR leaked into server-main.js env: ${JSON.stringify(report.envFlag)}`,
+            `VSCODE_PROCESS_MONITOR leaked into server-main.js env: ${JSON.stringify(report.envFlag)}`,
         );
         assert.deepStrictEqual(
             report.execArgv.filter((arg) => arg.includes('process-monitor') || arg === '--require'),
@@ -682,7 +682,7 @@ async function processMonitorSurvivesTheBootstrap() {
         await until(() => !alive(bootstrap.pid), 'the bootstrap to exit after SIGKILL');
         assert.ok(alive(childPid), 'the editor server did not survive bootstrap SIGKILL');
 
-        writeFakeProc(4002, ['/data/data/com.vscodroid/lib/arm64/libbash.so', '-l']);
+        writeFakeProc(4002, ['/data/data/com.vscode/lib/arm64/libbash.so', '-l']);
         let updated = null;
         await until(() => {
             try {
@@ -695,7 +695,7 @@ async function processMonitorSurvivesTheBootstrap() {
             } catch {
                 return false;
             }
-        }, 'vscodroid-processes.json to keep updating after bootstrap SIGKILL', 3_000);
+        }, 'vscode-processes.json to keep updating after bootstrap SIGKILL', 3_000);
 
         assert.strictEqual(
             updated.tree.find((e) => e.pid === 4001).type, 'server',
@@ -770,7 +770,7 @@ async function proxySurvivesTheBootstrap() {
         }, 'the editor server to report its environment');
         assert.match(
             report.proxy,
-            /^http:\/\/vscodroid:[0-9a-f]+@127\.0\.0\.1:\d+$/,
+            /^http:\/\/vscode:[0-9a-f]+@127\.0\.0\.1:\d+$/,
             `the editor server was given no usable proxy address: ${JSON.stringify(report.proxy)}`,
         );
         // The option that brought the proxy into this process is taken back out
@@ -827,7 +827,7 @@ async function stoppingTakesTheEditorServerWithIt() {
         '// Traps the signal and keeps running, which is the case that produced',
         '// the orphan: a loaded device, many extensions, a pty host mid-write.',
         "process.on('SIGTERM', () => {});",
-        "fs.writeFileSync(path.join(__dirname, 'child-run-id'), process.env.VSCODROID_SERVER_RUN_ID || '');",
+        "fs.writeFileSync(path.join(__dirname, 'child-run-id'), process.env.VSCODE_SERVER_RUN_ID || '');",
         'setInterval(() => {}, 1000);',
         '// Announced only once the handler is installed. The pid note is written',
         '// by the bootstrap at fork time, so waiting on that alone signals a',
@@ -857,7 +857,7 @@ async function stoppingTakesTheEditorServerWithIt() {
     const trapping = path.join(dir, 'vscode-reh', 'out', 'trapping');
     const bootstrap = spawn(process.execPath, [path.join(dir, 'server.js'), '--host=127.0.0.1'], {
         stdio: 'ignore',
-        env: { ...process.env, VSCODROID_SERVER_RUN_ID: 'shutdown-fixture' },
+        env: { ...process.env, VSCODE_SERVER_RUN_ID: 'shutdown-fixture' },
     });
     let childPid = 0;
     try {
@@ -917,7 +917,7 @@ async function aStopWhileTheBootstrapStartsEndsTheEditorServer() {
         [`--require=${hook}`, path.join(dir, 'server.js'), '--host=127.0.0.1'],
         {
             stdio: 'ignore',
-            env: { ...process.env, VSCODROID_SERVER_RUN_ID: 'starting-run' },
+            env: { ...process.env, VSCODE_SERVER_RUN_ID: 'starting-run' },
         },
     );
     let childPid = 0;
@@ -963,7 +963,7 @@ async function aStopRightAfterTheForkEndsTheEditorServer() {
     ].join('\n'));
     const bootstrap = spawn(process.execPath, ['--require', hook, path.join(dir, 'server.js'), '--host=127.0.0.1'], {
         stdio: 'ignore',
-        env: { ...process.env, VSCODROID_SERVER_RUN_ID: 'forking-run' },
+        env: { ...process.env, VSCODE_SERVER_RUN_ID: 'forking-run' },
     });
     let childPid = 0;
     try {
@@ -987,7 +987,7 @@ async function exitingBootstrapPreservesReplacementNote() {
     const pidFile = path.join(dir, 'editor-server.pid');
     const bootstrap = spawn(process.execPath, [path.join(dir, 'server.js'), '--host=127.0.0.1'], {
         stdio: 'ignore',
-        env: { ...process.env, VSCODROID_SERVER_RUN_ID: 'previous-run' },
+        env: { ...process.env, VSCODE_SERVER_RUN_ID: 'previous-run' },
     });
     let childPid = 0;
     try {
@@ -1126,7 +1126,7 @@ async function exitingBootstrapPreservesReplacementNote() {
         // drifts would start the page one way and settle it another, which is the flash
         // this removes turned into a different one.
         const extensions = path.join(__dirname, '..', 'android/app/src/main/assets/extensions');
-        const welcome = fs.readdirSync(extensions).filter((n) => n.startsWith('vscodroid.vscodroid-welcome-'));
+        const welcome = fs.readdirSync(extensions).filter((n) => n.startsWith('vscode.vscode-welcome-'));
         assert.strictEqual(welcome.length, 1, `expected one bundled welcome extension, got ${welcome.length}`);
         const contributed = JSON.parse(fs.readFileSync(path.join(extensions, welcome[0], 'package.json'), 'utf8'))
             .contributes.configurationDefaults[SECONDARY_SIDE_BAR];
@@ -1137,7 +1137,7 @@ async function exitingBootstrapPreservesReplacementNote() {
         // reads, under the setting patch 0057 reads. Anywhere else, or under another
         // name, the workbench keeps the file in IndexedDB and the app refuses it.
         assert.strictEqual(
-            settings[UNTITLED_WORKSPACES_SETTING], UNTITLED_WORKSPACES_ENV.VSCODROID_UNTITLED_WORKSPACES,
+            settings[UNTITLED_WORKSPACES_SETTING], UNTITLED_WORKSPACES_ENV.VSCODE_UNTITLED_WORKSPACES,
             `the page was not given the untitled workspaces directory under ${UNTITLED_WORKSPACES_SETTING}`,
         );
     }
@@ -1287,13 +1287,13 @@ async function exitingBootstrapPreservesReplacementNote() {
         files = {}, answer,
     }) => {
         if (splash) items['monaco-parts-splash'] = JSON.stringify(splash);
-        if (last) items['vscodroid-device-scheme'] = last;
+        if (last) items['vscode-device-scheme'] = last;
         let writes = 0;
         const localStorage = {
             getItem: (k) => { if (refuse) throw new Error('SecurityError'); return k in items ? items[k] : null; },
             setItem: (k, v) => {
-                if (full && k === 'vscodroid-folder-themes') throw new Error('QuotaExceededError');
-                writes += k === 'vscodroid-folder-themes' ? 1 : 0;
+                if (full && k === 'vscode-folder-themes') throw new Error('QuotaExceededError');
+                writes += k === 'vscode-folder-themes' ? 1 : 0;
                 items[k] = String(v);
             },
         };
@@ -1369,7 +1369,7 @@ async function exitingBootstrapPreservesReplacementNote() {
             posted,
             /** Every request the page made of the server. */
             requests,
-            recorded: items['vscodroid-device-scheme'],
+            recorded: items['vscode-device-scheme'],
             writes: () => writes,
             styleReads: () => styleReads,
             /**
@@ -1644,7 +1644,7 @@ async function exitingBootstrapPreservesReplacementNote() {
         assert.strictEqual(visit.started.base, themes[name].base,
             `${what}: the workbench starts on a ${visit.started.base} theme before ${name}`);
     };
-    const records = (device) => JSON.parse(device.items['vscodroid-folder-themes'] || '{}');
+    const records = (device) => JSON.parse(device.items['vscode-folder-themes'] || '{}');
 
     // The theme changed in one folder, then another opened from Open Recent, and
     // back: the way a theme change usually ends. Every folder here follows the
@@ -1983,7 +1983,7 @@ async function exitingBootstrapPreservesReplacementNote() {
     // its own pick is right, so it is left to make it, even in a folder with a
     // theme of its own.
     {
-        const items = { 'vscodroid-device-scheme': 'dark' };
+        const items = { 'vscode-device-scheme': 'dark' };
         const files = { '/projects/a/.vscode/settings.json': '{ "workbench.colorTheme": "Dark Modern" }' };
         assert.ok(load({ items: { ...items }, dark: true, search: '?folder=/projects/a', files }).settings.initialColorTheme,
             'a folder with a theme of its own is not handed it');
@@ -2104,7 +2104,7 @@ async function exitingBootstrapPreservesReplacementNote() {
         for (let i = 0; i < 20; i++) show(i);
         show(0);
         show(20);
-        const kept = Object.keys(JSON.parse(items['vscodroid-folder-themes']));
+        const kept = Object.keys(JSON.parse(items['vscode-folder-themes']));
         assert.strictEqual(kept.length, 20, `${kept.length} folders are kept rather than twenty`);
         assert.ok(kept.includes('/projects/0') && kept.includes('/projects/20') && !kept.includes('/projects/1'),
             `the folder dropped is not the one shown longest ago: ${kept.join(' ')}`);
@@ -2187,7 +2187,7 @@ async function exitingBootstrapPreservesReplacementNote() {
     const run = boot(dir, UNTITLED_WORKSPACES_ENV);
     assert.strictEqual(run.status, 0, `a 1.138-shaped page should boot cleanly:\n${run.output}`);
     const page = fs.readFileSync(pagePath, 'utf8');
-    const injected = [...page.matchAll(/<script nonce="\{\{WORKBENCH_SCRIPT_NONCE\}\}">\n(\t\t\t\/\* vscodroid-[\s\S]*?)\n\t\t<\/script>/g)];
+    const injected = [...page.matchAll(/<script nonce="\{\{WORKBENCH_SCRIPT_NONCE\}\}">\n(\t\t\t\/\* vscode-[\s\S]*?)\n\t\t<\/script>/g)];
     assert.strictEqual(
         injected.length, 5,
         `the injected scripts do not carry the page's nonce, so its policy refuses them:\n${page}`,
@@ -2233,12 +2233,12 @@ for (const value of ['', 'files/untitled-workspaces']) {
     fs.mkdirSync(path.dirname(pagePath), { recursive: true });
     fs.writeFileSync(pagePath, `<!DOCTYPE html>\n<html>\n\t<head>\n\t\t${anchor}\n\t</head>\n</html>\n`);
 
-    const run = boot(dir, { VSCODROID_UNTITLED_WORKSPACES: value });
+    const run = boot(dir, { VSCODE_UNTITLED_WORKSPACES: value });
     assert.strictEqual(run.status, 0, `a start without the directory should still boot:\n${run.output}`);
     assert.ok(!fs.readFileSync(pagePath, 'utf8').includes(UNTITLED_WORKSPACES_MARKER),
         `the page was given an untitled workspaces directory of ${JSON.stringify(value)}`);
     assert.ok(
-        /Could not give the page the untitled workspace directory: VSCODROID_UNTITLED_WORKSPACES is missing/.test(run.output),
+        /Could not give the page the untitled workspace directory: VSCODE_UNTITLED_WORKSPACES is missing/.test(run.output),
         `a missing directory should be named:\n${run.output}`,
     );
     fs.rmSync(dir, { recursive: true, force: true });
@@ -2255,7 +2255,7 @@ for (const value of ['', 'files/untitled-workspaces']) {
     fs.writeFileSync(pagePath, [
         '<script>',
         "const payload = encodeURIComponent(JSON.stringify({ id: id, uri: uri }));",
-        "window.location.href = 'intent://callback?data=' + payload + '#Intent;scheme=vscodroid;end';",
+        "window.location.href = 'intent://callback?data=' + payload + '#Intent;scheme=vscode;end';",
         '</script>',
         '',
     ].join('\n'));
@@ -2263,16 +2263,16 @@ for (const value of ['', 'files/untitled-workspaces']) {
         const result = spawnSync(process.execPath, [path.join(dir, 'server.js'), '--host=127.0.0.1'], {
             encoding: 'utf8',
             timeout: 20_000,
-            env: { ...process.env, VSCODROID_PACKAGE: pkg },
+            env: { ...process.env, VSCODE_PACKAGE: pkg },
         });
         return { ...result, output: `${result.stdout || ''}${result.stderr || ''}` };
     };
 
-    const once = bootAs('com.vscodroid.debug');
+    const once = bootAs('com.vscode.debug');
     assert.strictEqual(once.status, 0, `a start with a callback page should boot cleanly:\n${once.output}`);
     const first = fs.readFileSync(pagePath, 'utf8');
     assert.ok(
-        first.includes("#Intent;scheme=vscodroid;package=com.vscodroid.debug;end'"),
+        first.includes("#Intent;scheme=vscode;package=com.vscode.debug;end'"),
         `the callback intent is not pinned to the package, so any app declaring the scheme is offered the sign-in:\n${first}`,
     );
     // The per-run secret this page used to carry is gone: /callback is answered
@@ -2282,7 +2282,7 @@ for (const value of ['', 'files/untitled-workspaces']) {
     // but the package.
     assert.ok(!/nonce/i.test(first), `the callback page carries a secret again:\n${first}`);
 
-    const twice = bootAs('com.vscodroid.debug');
+    const twice = bootAs('com.vscode.debug');
     assert.strictEqual(twice.status, 0, `a second start should boot cleanly:\n${twice.output}`);
     const second = fs.readFileSync(pagePath, 'utf8');
     assert.strictEqual((second.match(/package=/g) || []).length, 1, `a second start stacked the package:\n${second}`);

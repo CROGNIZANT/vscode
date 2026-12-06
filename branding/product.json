@@ -29,7 +29,7 @@
     "anywhere, and the browser workbench builds its own from userRoamingDataHome",
     "without consulting the key at all. So no ~/.vscode-oss-shared exists on any",
     "install and there is nothing to migrate; what this buys is that an upstream",
-    "version which starts calling that getter writes ~/.vscodroid-shared instead."
+    "version which starts calling that getter writes ~/.vscode-shared instead."
   ],
   "remove": [
     "webviewContentExternalBaseUrlTemplate",
@@ -58,14 +58,14 @@
     "nodejsArtifactFeed"
   ],
   "set": {
-    "nameShort": "VSCodroid",
-    "nameLong": "VSCodroid",
-    "applicationName": "vscodroid",
-    "dataFolderName": ".vscodroid",
-    "serverApplicationName": "vscodroid-server",
-    "serverDataFolderName": ".vscodroid-server",
-    "sharedDataFolderName": ".vscodroid-shared",
-    "urlProtocol": "vscodroid",
+    "nameShort": "VS Code",
+    "nameLong": "VS Code",
+    "applicationName": "vscode",
+    "dataFolderName": ".vscode",
+    "serverApplicationName": "vscode-server",
+    "serverDataFolderName": ".vscode-server",
+    "sharedDataFolderName": ".vscode-shared",
+    "urlProtocol": "vscode",
     "quality": "stable",
     "linkProtectionTrustedDomains": [
       "https://open-vsx.org",
@@ -73,8 +73,8 @@
     ],
     "telemetryOptIn": false,
     "enableTelemetry": false,
-    "reportIssueUrl": "https://github.com/rmyndharis/VSCodroid/issues/new",
-    "licenseUrl": "https://github.com/rmyndharis/VSCodroid/blob/main/LICENSE",
-    "serverLicenseUrl": "https://github.com/rmyndharis/VSCodroid/blob/main/LICENSE"
+    "reportIssueUrl": "https://github.com/CROGNIZANT/vscode/issues/new",
+    "licenseUrl": "https://github.com/CROGNIZANT/vscode/blob/main/LICENSE",
+    "serverLicenseUrl": "https://github.com/CROGNIZANT/vscode/blob/main/LICENSE"
   }
 }

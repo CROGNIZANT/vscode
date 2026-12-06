@@ -1,0 +1,20 @@
+{
+  "displayName": "VS Code Android Bridge",
+  "description": "Commands that reach Android: device folders, browser, SSH keys, storage, about",
+  "command.openFolderFromDevice": "VS Code: Open Folder from Device",
+  "command.openRecentFolder": "VS Code: Open Recent Folder",
+  "command.openInBrowser": "VS Code: Open in Browser",
+  "command.generateSshKey": "VS Code: Generate SSH Key",
+  "command.copySshPublicKey": "VS Code: Copy SSH Public Key",
+  "command.showStorageUsage": "VS Code: Show Storage Usage",
+  "command.manageDeviceFolders": "VS Code: Manage Device Folder Storage",
+  "command.manageTrustedFolders": "VS Code: Manage Trusted Folders",
+  "command.clearCaches": "VS Code: Clear Caches",
+  "command.manageToolchains": "VS Code: Manage Toolchains",
+  "command.toggleExtraKeyRow": "VS Code: Toggle Extra Key Row",
+  "command.uiScale": "VS Code: UI Scale",
+  "command.about": "VS Code: About",
+  "command.copyBugReport": "VS Code: Copy Bug Report",
+  "command.runFile": "VS Code: Run File",
+  "viewsWelcome.explorer.deviceFolder": "To work on a folder in your device's storage, such as one in Documents or Download, open it from the device so that the files other apps saved in it show as well.\n[Open Folder from Device](command:vscode.openFolderFromDevice)"
+}

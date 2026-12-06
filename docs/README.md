@@ -1,4 +1,4 @@
-# VSCodroid Documentation
+# VS Code Documentation
 
 ## Document Index
 

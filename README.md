@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo/vscodroid.png" alt="VS Code Logo" width="150">
+  <img src="docs/logo/vscode.png" alt="VS Code Logo" width="150">
 </p>
 
-<h1 align="center">VS Code</h1>
+<h1 align="center">VS Code <sub>by krish</sub></h1>
 
 <p align="center">
   <strong>VS Code, natively on Android.</strong><br>
@@ -11,12 +11,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CROGNIZANT/vscode/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/rmyndharis/VSCodroid/build.yml?style=flat-square&logo=github&label=CI" alt="CI"></a>
-  <a href="https://github.com/CROGNIZANT/vscode/releases"><img src="https://img.shields.io/github/v/release/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/rmyndharis/VSCodroid?style=flat-square" alt="License"></a>
-  <a href="https://github.com/CROGNIZANT/vscode/stargazers"><img src="https://img.shields.io/github/stars/rmyndharis/VSCodroid?style=flat-square&logo=github" alt="Stars"></a>
-  <a href="https://github.com/CROGNIZANT/vscode/issues"><img src="https://img.shields.io/github/issues/rmyndharis/VSCodroid?style=flat-square" alt="Issues"></a>
-  <a href="https://github.com/sponsors/rmyndharis"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/releases"><img src="https://img.shields.io/github/v/release/CROGNIZANT/vscode?style=flat-square&logo=github" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/CROGNIZANT/vscode?style=flat-square" alt="License"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/stargazers"><img src="https://img.shields.io/github/stars/CROGNIZANT/vscode?style=flat-square&logo=github" alt="Stars"></a>
+  <a href="https://github.com/CROGNIZANT/vscode/issues"><img src="https://img.shields.io/github/issues/CROGNIZANT/vscode?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/CROGNIZANT"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
 <p align="center">
@@ -49,8 +48,8 @@ wait for a laptop,
 wait for better internet,
 wait for better circumstances.
 
-VSCodroid is a refusal of that waiting.
-VSCodroid exists for people with talent, discipline, and ideas, but without access to expensive hardware.
+VS Code is a refusal of that waiting.
+VS Code exists for people with talent, discipline, and ideas, but without access to expensive hardware.
 
 We believe access to software creation should depend on effort and curiosity, not on purchasing power.
 So this project brings a real development environment to Android:
@@ -71,7 +70,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🌍 Why Now?
 
-| Signal                    | Latest data                                                                                                                                          | Why this matters for VSCodroid                                                           |
+| Signal                    | Latest data                                                                                                                                          | Why this matters for VS Code                                                           |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Phone-first world         | In 2024, global smartphone shipments reached **1.24 billion**, while PC shipments were **262.7 million** (about **4.7x** more smartphones than PCs). | Many people will have a phone before they ever own a laptop.                             |
 | Access is still unequal   | In 2025, **6 billion** people are online, but only **23%** of people in low-income countries use the Internet.                                       | Access to coding tools is still uneven, so lower-barrier tooling matters.                |
@@ -98,7 +97,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🤝 Our Promise
 
-- We will keep VSCodroid practical for low-resource conditions, not just high-end setups.
+- We will keep VS Code practical for low-resource conditions, not just high-end setups.
 - We will prioritize reliability and usefulness over hype.
 - We will build in public and listen to learners, contributors, and first-time developers.
 - We will measure success by how many people can start and keep building, not installs alone.
@@ -107,7 +106,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 - **Real VS Code**: Monaco Editor, Workbench UI, Command Palette, and all the features you know.
 - **Extension Support**: Install themes, linters, language support, and more from [Open VSX](https://open-vsx.org).
-- **Interface In Your Language**: The editor's interface follows the phone's language, in thirteen of them (Chinese Simplified and Traditional, Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish), with no language pack to install. The app's own screens are translated too, and so are VSCodroid's own commands, settings and walkthrough; an extension you install from Open VSX carries its own translations or none.
+- **Interface In Your Language**: The editor's interface follows the phone's language, in thirteen of them (Chinese Simplified and Traditional, Czech, French, German, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian, Spanish, Turkish), with no language pack to install. The app's own screens are translated too, and so are VS Code's own commands, settings and walkthrough; an extension you install from Open VSX carries its own translations or none.
 - **Integrated Terminal**: Full bash terminal with real PTY support (tmux, bash line editing and the Node and Python REPLs all work).
 - **Batteries Included**: Node.js, Python 3, Git, npm, SSH, and essential tools bundled out of the box.
 - **Offline-First**: Code without an internet connection. Everything runs locally on your device.
@@ -132,7 +131,7 @@ If you are **ready to learn**, you should be able to **start today**.
 
 ## 🏗 Architecture
 
-VSCodroid runs a local VS Code Server instance on your Android device. The VS Code Web Client renders inside a WebView, and the VS Code Server (Node.js) runs as a native ARM64 process. The app retains a loopback endpoint and relays HTTP and WebSocket traffic to Node through a private filesystem socket.
+VS Code runs a local VS Code Server instance on your Android device. The VS Code Web Client renders inside a WebView, and the VS Code Server (Node.js) runs as a native ARM64 process. The app retains a loopback endpoint and relays HTTP and WebSocket traffic to Node through a private filesystem socket.
 
 ```mermaid
 flowchart TD
@@ -202,7 +201,7 @@ separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss
 ```bash
 # Clone the repository
 git clone https://github.com/CROGNIZANT/vscode.git
-cd VSCodroid
+cd VS Code
 
 # Build the Android app
 (cd android && ./gradlew assembleDebug)
@@ -268,7 +267,7 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 ```bash
 # Get started
 git clone https://github.com/CROGNIZANT/vscode.git
-cd VSCodroid
+cd VS Code
 
 # Read the contributing guide for setup details
 # See CONTRIBUTING.md
@@ -296,12 +295,12 @@ Quick links:
 | [Risk Matrix](docs/08-RISK_MATRIX.md)                                        | Known risks and mitigation strategies                      |
 | [Development Guide](docs/09-DEVELOPMENT_GUIDE.md)                            | Pointer to CONTRIBUTING.md, which carries the build and contribution steps |
 | [Release Plan](docs/10-RELEASE_PLAN.md)                                      | Release strategy, CI/CD, Play Store                        |
-| [User Guide](docs/USER_GUIDE.md)                                             | How to use VSCodroid (keyboard, terminal, extensions, debugging, SSH) |
+| [User Guide](docs/USER_GUIDE.md)                                             | How to use VS Code (keyboard, terminal, extensions, debugging, SSH) |
 | [Milestones](MILESTONES.md)                                                  | Development milestones M0-M6                               |
 | [Glossary](docs/11-GLOSSARY.md)                                              | Terms and definitions                                      |
 | [Implementation Plan](docs/12-IMPLEMENTATION_PLAN.md)                        | Week-by-week task breakdown with dependencies              |
 | [Third-Party Attribution](NOTICE.md)                                         | Licenses for all bundled software                          |
-| [Privacy Policy](https://rmyndharis.github.io/VSCodroid/privacy-policy.html) | Data collection and privacy practices                      |
+| [Privacy Policy](https://github.com/CROGNIZANT/vscode/blob/main/docs/PRIVACY_POLICY.md) | Data collection and privacy practices                      |
 
 ## 🔒 Security
 
@@ -309,26 +308,26 @@ If you discover a security vulnerability, please **do not** open a public issue.
 
 ## ⚖️ Legal
 
-VSCodroid is **not affiliated with or endorsed by Microsoft Corporation**.
+VS Code is **not affiliated with or endorsed by Microsoft Corporation**.
 
 The bundled editor server is built from the MIT-licensed [Code - OSS](https://github.com/microsoft/vscode) source, with this project's Android patches and branding applied before the build. Its licence and third-party notices ship inside the tree, at `android/app/src/main/assets/vscode-reh/LICENSE.txt` and `ThirdPartyNotices.txt`.
 
 - "Visual Studio Code" and "VS Code" are trademarks of Microsoft.
 - Uses [Open VSX](https://open-vsx.org) extension registry, not Microsoft Marketplace.
 - See [NOTICE.md](NOTICE.md) for third-party attribution.
-- See [Privacy Policy](https://rmyndharis.github.io/VSCodroid/privacy-policy.html) for data practices.
+- See [Privacy Policy](https://github.com/CROGNIZANT/vscode/blob/main/docs/PRIVACY_POLICY.md) for data practices.
 
 ## 💖 Support
 
-VSCodroid is free and open source. If it helps you code on the go, you can support its development through [GitHub Sponsors](https://github.com/sponsors/rmyndharis).
+VS Code is free and open source. If it helps you code on the go, you can support its development through [GitHub Sponsors](https://github.com/CROGNIZANT).
 
-<a href="https://github.com/sponsors/rmyndharis"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" height="40"/></a>
+<a href="https://github.com/CROGNIZANT"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" height="40"/></a>
 
 ## 📄 License
 
-VSCodroid's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
+VS Code's **own** source (the Android app, the build scripts, and the bundled configuration) is licensed under the **MIT License**. See [LICENSE](LICENSE).
 
-That licence does not extend to the third-party components VSCodroid downloads or bundles; each carries its own terms, listed in [NOTICE.md](NOTICE.md).
+That licence does not extend to the third-party components VS Code downloads or bundles; each carries its own terms, listed in [NOTICE.md](NOTICE.md).
 
 ---
 
@@ -338,5 +337,5 @@ That licence does not extend to the third-party components VSCodroid downloads o
 </p>
 
 <p align="center">
-  Made with ❤️ for mobile developers everywhere by CROGNIZANT
+  Made with ❤️ for mobile developers everywhere by Krish Singh &amp; VS Code Phone Community
 </p>

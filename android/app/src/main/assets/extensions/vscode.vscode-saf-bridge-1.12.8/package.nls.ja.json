@@ -1,0 +1,20 @@
+{
+  "displayName": "VS Code Android ブリッジ",
+  "description": "Android に届くコマンド: デバイスのフォルダー、ブラウザー、SSH キー、ストレージ、バージョン情報",
+  "command.openFolderFromDevice": "VS Code: デバイスのフォルダーを開く",
+  "command.openRecentFolder": "VS Code: 最近使ったフォルダーを開く",
+  "command.openInBrowser": "VS Code: ブラウザーで開く",
+  "command.generateSshKey": "VS Code: SSH キーを作成",
+  "command.copySshPublicKey": "VS Code: SSH 公開キーをコピー",
+  "command.showStorageUsage": "VS Code: ストレージ使用状況を表示",
+  "command.manageDeviceFolders": "VS Code: デバイスフォルダーのストレージを管理",
+  "command.manageTrustedFolders": "VS Code: 信頼済みのフォルダーを管理",
+  "command.clearCaches": "VS Code: キャッシュを消去",
+  "command.manageToolchains": "VS Code: ツールチェーンの管理",
+  "command.toggleExtraKeyRow": "VS Code: 追加キー行の表示を切り替え",
+  "command.uiScale": "VS Code: UI の拡大率",
+  "command.about": "VS Code: バージョン情報",
+  "command.copyBugReport": "VS Code: バグレポートをコピー",
+  "command.runFile": "VS Code: ファイルを実行",
+  "viewsWelcome.explorer.deviceFolder": "Documents や Download の中のフォルダーなど、デバイスのストレージにあるフォルダーで作業するには、デバイスから開いてください。他のアプリが保存したファイルも表示されます。\n[デバイスのフォルダーを開く](command:vscode.openFolderFromDevice)"
+}

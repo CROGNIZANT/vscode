@@ -40,7 +40,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-MANAGER = ROOT / "android/app/src/main/kotlin/com/vscodroid/setup/ToolchainManager.kt"
+MANAGER = ROOT / "android/app/src/main/kotlin/com/vscode/setup/ToolchainManager.kt"
 EXTENSIONS = ROOT / "android/app/src/main/assets/extensions"
 
 
@@ -70,10 +70,10 @@ def welcome_dir():
         except ValueError:
             return ()
 
-    found = sorted(EXTENSIONS.glob("vscodroid.vscodroid-welcome-*"), key=version)
+    found = sorted(EXTENSIONS.glob("vscode.vscode-welcome-*"), key=version)
     if not found:
         sys.exit(
-            "FAIL no vscodroid.vscodroid-welcome-* directory under "
+            "FAIL no vscode.vscode-welcome-* directory under "
             f"{EXTENSIONS.relative_to(ROOT)}; the Get Started walkthrough and "
             "its illustration would be checked by nothing"
         )

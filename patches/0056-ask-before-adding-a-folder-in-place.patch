@@ -51,11 +51,11 @@ index 00000000..22054287
 +/** What of the page the functions below read: the Android bridge, its token and the page's storage. */
 +export interface IFolderTrustWindow {
 +	AndroidBridge?: { workspaceFoldersTrusted?(token: string, pathsJson: string): boolean };
-+	__vscodroid?: { authToken?: string };
++	__vscode?: { authToken?: string };
 +	localStorage?: { getItem(key: string): string | null; setItem(key: string, value: string): void; removeItem(key: string): void };
 +}
 +
-+const RELOAD_KEY = 'vscodroid.folderTrustReload';
++const RELOAD_KEY = 'vscode.folderTrustReload';
 +
 +/** A reload of the page for folders that joined a workspace in place: the workspace's file, and those folders. */
 +export interface IFolderTrustReload {
@@ -80,7 +80,7 @@ index 00000000..22054287
 +	if (!paths.length) {
 +		return true;
 +	}
-+	const token = target.__vscodroid?.authToken;
++	const token = target.__vscode?.authToken;
 +	if (!token || typeof bridge.workspaceFoldersTrusted !== 'function') {
 +		return false;
 +	}
@@ -339,7 +339,7 @@ index 00000000..86208f75
 +					return paths.every(path => trusted.includes(path));
 +				}
 +			},
-+			__vscodroid: token === null ? {} : { authToken: token },
++			__vscode: token === null ? {} : { authToken: token },
 +			localStorage: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => { stored.set(key, value); }, removeItem: key => { stored.delete(key); } },
 +		};
 +	}
@@ -371,7 +371,7 @@ index 00000000..86208f75
 +	test('a bridge that throws asks', () => {
 +		const target: IFolderTrustWindow = {
 +			AndroidBridge: { workspaceFoldersTrusted() { throw new Error('gone'); } },
-+			__vscodroid: { authToken: 'token' },
++			__vscode: { authToken: 'token' },
 +		};
 +		assert.strictEqual(addedFoldersAreTrusted([folder('/projects/a')], target), false);
 +	});
@@ -410,7 +410,7 @@ index 00000000..86208f75
 +	test('a note that is not a reload is dropped', () => {
 +		for (const raw of ['{', '{"workspace":1,"folders":[]}', '{"workspace":"x","folders":[1]}', 'null']) {
 +			const target = page([]);
-+			target.stored.set('vscodroid.folderTrustReload', raw);
++			target.stored.set('vscode.folderTrustReload', raw);
 +			assert.strictEqual(takeReload(target), undefined, raw);
 +			assert.strictEqual(target.stored.size, 0, raw);
 +		}

@@ -1,0 +1,122 @@
+{
+  "name": "vscode-saf-bridge",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "1.12.8",
+  "publisher": "vscode",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "browser": "./extension.js",
+  "l10n": "./l10n",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode.openFolderFromDevice",
+        "title": "%command.openFolderFromDevice%"
+      },
+      {
+        "command": "vscode.openRecentFolder",
+        "title": "%command.openRecentFolder%"
+      },
+      {
+        "command": "vscode.openInBrowser",
+        "title": "%command.openInBrowser%"
+      },
+      {
+        "command": "vscode.generateSshKey",
+        "title": "%command.generateSshKey%"
+      },
+      {
+        "command": "vscode.copySshPublicKey",
+        "title": "%command.copySshPublicKey%"
+      },
+      {
+        "command": "vscode.showStorageUsage",
+        "title": "%command.showStorageUsage%"
+      },
+      {
+        "command": "vscode.manageDeviceFolders",
+        "title": "%command.manageDeviceFolders%"
+      },
+      {
+        "command": "vscode.manageTrustedFolders",
+        "title": "%command.manageTrustedFolders%"
+      },
+      {
+        "command": "vscode.clearCaches",
+        "title": "%command.clearCaches%"
+      },
+      {
+        "command": "vscode.manageToolchains",
+        "title": "%command.manageToolchains%"
+      },
+      {
+        "command": "vscode.toggleExtraKeyRow",
+        "title": "%command.toggleExtraKeyRow%"
+      },
+      {
+        "command": "vscode.uiScale",
+        "title": "%command.uiScale%"
+      },
+      {
+        "command": "vscode.about",
+        "title": "%command.about%"
+      },
+      {
+        "command": "vscode.copyBugReport",
+        "title": "%command.copyBugReport%"
+      },
+      {
+        "command": "vscode.runFile",
+        "title": "%command.runFile%",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "vscode.runFile",
+          "group": "navigation@0",
+          "when": "resourceLangId =~ /^(javascript|typescript|ruby|java|c|cpp|shellscript)$/ && resourceExtname =~ /^\\.(js|mjs|cjs|ts|mts|cts|rb|java|c|cc|cpp|cxx|c\\+\\+|sh|bash)$/ && resourceScheme =~ /^(file|vscode-remote)$/ && !isInDiffEditor && shellExecutionSupported"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "vscode.runFile",
+          "when": "resourceLangId =~ /^(javascript|typescript|ruby|java|c|cpp|shellscript)$/ && resourceExtname =~ /^\\.(js|mjs|cjs|ts|mts|cts|rb|java|c|cc|cpp|cxx|c\\+\\+|sh|bash)$/ && resourceScheme =~ /^(file|vscode-remote)$/ && !isInDiffEditor && shellExecutionSupported"
+        }
+      ],
+      "statusBar/remoteIndicator": [
+        {
+          "command": "vscode.openFolderFromDevice",
+          "group": "remote_10_vscode_folder"
+        },
+        {
+          "command": "vscode.openRecentFolder",
+          "group": "remote_10_vscode_folder"
+        },
+        {
+          "command": "vscode.toggleExtraKeyRow",
+          "group": "remote_20_vscode_keys"
+        },
+        {
+          "command": "vscode.about",
+          "group": "remote_90_vscode_about"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "explorer",
+        "contents": "%viewsWelcome.explorer.deviceFolder%"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "displayName": "VS Code Android-Brücke",
+  "description": "Befehle, die Android erreichen: Geräteordner, Browser, SSH-Schlüssel, Speicher, Info",
+  "command.openFolderFromDevice": "VS Code: Ordner vom Gerät öffnen",
+  "command.openRecentFolder": "VS Code: Zuletzt verwendeten Ordner öffnen",
+  "command.openInBrowser": "VS Code: Im Browser öffnen",
+  "command.generateSshKey": "VS Code: SSH-Schlüssel erzeugen",
+  "command.copySshPublicKey": "VS Code: Öffentlichen SSH-Schlüssel kopieren",
+  "command.showStorageUsage": "VS Code: Speicherbelegung anzeigen",
+  "command.manageDeviceFolders": "VS Code: Speicher der Geräteordner verwalten",
+  "command.manageTrustedFolders": "VS Code: Vertrauenswürdige Ordner verwalten",
+  "command.clearCaches": "VS Code: Zwischenspeicher leeren",
+  "command.manageToolchains": "VS Code: Toolchains verwalten",
+  "command.toggleExtraKeyRow": "VS Code: Zusatztastenleiste ein- oder ausblenden",
+  "command.uiScale": "VS Code: Skalierung der Oberfläche",
+  "command.about": "VS Code: Info",
+  "command.copyBugReport": "VS Code: Fehlerbericht kopieren",
+  "command.runFile": "VS Code: Datei ausführen",
+  "viewsWelcome.explorer.deviceFolder": "Um mit einem Ordner im Gerätespeicher zu arbeiten, etwa einem Ordner in Documents oder Download, öffnen Sie ihn vom Gerät, damit auch die Dateien angezeigt werden, die andere Apps darin gespeichert haben.\n[Ordner vom Gerät öffnen](command:vscode.openFolderFromDevice)"
+}

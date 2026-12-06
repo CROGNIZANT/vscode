@@ -7,7 +7,7 @@ to Workspace and removing a window's only folder create) in the page's
 IndexedDB, where the app cannot read it, so such a workspace could only
 be refused.
 
-When the construction options carry vscodroidUntitledWorkspacesHome, an
+When the construction options carry vscodeUntitledWorkspacesHome, an
 absolute path the app names, keep untitled workspaces in that directory
 on the remote. An untitled workspace an earlier version kept in the
 page's storage is moved there when it is opened, with its profile
@@ -44,7 +44,7 @@ index 00000000..dbd78fc4
 + * page's own storage.
 + */
 +export function androidUntitledWorkspacesHome(options: object, remoteAuthority: string | undefined): URI | undefined {
-+	const path = (options as { [key: string]: unknown })['vscodroidUntitledWorkspacesHome'];
++	const path = (options as { [key: string]: unknown })['vscodeUntitledWorkspacesHome'];
 +	if (typeof path !== 'string' || !posix.isAbsolute(path) || !remoteAuthority) {
 +		return undefined;
 +	}
@@ -227,8 +227,8 @@ index 00000000..5929f5f1
 +	const authority = '127.0.0.1:1234';
 +	const remote = (path: string) => URI.from({ scheme: Schemas.vscodeRemote, authority, path });
 +	const legacyHome = URI.from({ scheme: Schemas.vscodeUserData, path: '/User/Workspaces' });
-+	const home = remote('/data/user/0/com.vscodroid/files/untitled-workspaces');
-+	const projects = '/data/user/0/com.vscodroid/files/projects';
++	const home = remote('/data/user/0/com.vscode/files/untitled-workspaces');
++	const projects = '/data/user/0/com.vscode/files/projects';
 +
 +	let disposables: DisposableStore;
 +	let fileService: FileService;
@@ -251,14 +251,14 @@ index 00000000..5929f5f1
 +	}
 +
 +	test('the home is the directory the app names, on the remote', () => {
-+		assert.strictEqual(androidUntitledWorkspacesHome({ vscodroidUntitledWorkspacesHome: home.path }, authority)?.toString(), home.toString());
++		assert.strictEqual(androidUntitledWorkspacesHome({ vscodeUntitledWorkspacesHome: home.path }, authority)?.toString(), home.toString());
 +	});
 +
 +	test('without an absolute directory or a remote the home is upstream\'s', () => {
 +		assert.strictEqual(androidUntitledWorkspacesHome({}, authority), undefined);
-+		assert.strictEqual(androidUntitledWorkspacesHome({ vscodroidUntitledWorkspacesHome: 'files/untitled-workspaces' }, authority), undefined);
-+		assert.strictEqual(androidUntitledWorkspacesHome({ vscodroidUntitledWorkspacesHome: 42 }, authority), undefined);
-+		assert.strictEqual(androidUntitledWorkspacesHome({ vscodroidUntitledWorkspacesHome: home.path }, undefined), undefined);
++		assert.strictEqual(androidUntitledWorkspacesHome({ vscodeUntitledWorkspacesHome: 'files/untitled-workspaces' }, authority), undefined);
++		assert.strictEqual(androidUntitledWorkspacesHome({ vscodeUntitledWorkspacesHome: 42 }, authority), undefined);
++		assert.strictEqual(androidUntitledWorkspacesHome({ vscodeUntitledWorkspacesHome: home.path }, undefined), undefined);
 +	});
 +
 +	test('an untitled workspace of an earlier version moves home and opens the same folders', async () => {
