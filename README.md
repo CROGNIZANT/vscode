@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/logo/vscodroid.png" alt="VSCodroid Logo" width="150">
+  <img src="docs/logo/vscodroid.png" alt="VS Code Logo" width="150">
 </p>
 
-<h1 align="center">VSCodroid</h1>
+<h1 align="center">VS Code</h1>
 
 <p align="center">
   <strong>VS Code, natively on Android.</strong><br>
@@ -356,5 +356,5 @@ That licence does not extend to the third-party components VSCodroid downloads o
 </p>
 
 <p align="center">
-  Made with ❤️ for mobile developers everywhere by Yudhi Armyndharis & VSCodroid Community
+  Made with ❤️ for mobile developers everywhere by CROGNIZANT
 </p>

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">VS Code</string>
-    <string name="notification_channel_name">VSCodroid Server</string>
+    <string name="notification_channel_name">VS Code Server</string>
     <string name="notification_channel_description">Keeps the local development server running</string>
-    <string name="notification_title">VSCodroid is running</string>
+    <string name="notification_title">VS Code is running</string>
     <!-- The card the service puts up while first-run setup unpacks. Its own pair
          rather than the server's, because no server is running yet and the whole
          point of the hold is that the process survives a user who leaves. -->
-    <string name="notification_title_setup">VSCodroid is setting up</string>
+    <string name="notification_title_setup">VS Code is setting up</string>
     <string name="notification_text_setup">Unpacking the editor and its tools. This takes a few minutes.</string>
     <string name="notification_text">Local development server active</string>
     <!-- There was a second line here, shown when the server was adopted rather
@@ -25,7 +25,7 @@
     <!-- Shown once the automatic restart budget is spent. Replaces the two
          strings above in the same notification, which then carries no Stop
          action because there is nothing left to stop. -->
-    <string name="notification_title_stopped">VSCodroid server stopped</string>
+    <string name="notification_title_stopped">VS Code server stopped</string>
     <string name="notification_text_stopped">Server crashed repeatedly. Please restart the app.</string>
     <string name="extracting_message">Extracting core files\u2026</string>
 
@@ -172,7 +172,7 @@
     <string name="legal_disclaimer">VSCodroid is built from the MIT-licensed Code - OSS source code.\nNot affiliated with or endorsed by Microsoft Corporation.\n\"Visual Studio Code\" and \"VS Code\" are trademarks of Microsoft.\nUses Open VSX extension registry, not Microsoft Marketplace.</string>
 
     <!-- About dialog -->
-    <string name="about_title">About VSCodroid</string>
+    <string name="about_title">About VS Code</string>
     <string name="about_version_format">Version %s</string>
     <string name="about_licenses">Licenses</string>
     <string name="licenses_title">Open Source Licenses</string>
@@ -478,7 +478,7 @@
          updated, rather than because it is being installed for the first time.
          Distinct from extracting_message so that a user who did not expect a
          wait learns why there is one. -->
-    <string name="status_updating_app">Updating VSCodroid…</string>
+    <string name="status_updating_app">Updating VS Code…</string>
 
     <!-- Opening a device folder. The sync can take a while on a large folder and
          the dialog is not cancellable, so it has to say what is happening.
@@ -576,7 +576,7 @@
     <!-- Shown once on the launch after a crash. The report is quoted into the
          message because the audience is developers, and truncated by the caller
          before it arrives. -->
-    <string name="crash_title">VSCodroid crashed</string>
+    <string name="crash_title">VS Code crashed</string>
     <string name="crash_message">The app crashed in a previous session.\n\n%1$s</string>
     <string name="crash_dismiss">Dismiss</string>
     <string name="crash_copy_report">Copy Report</string>
