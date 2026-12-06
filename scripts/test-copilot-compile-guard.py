@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the Copilot compile stage of build-vscode-oss.sh without a VS Code checkout.
+"""Exercise the Copilot compile stage of build-vscode-oss.sh without a VSCode checkout.
 
     python3 scripts/test-copilot-compile-guard.py
 

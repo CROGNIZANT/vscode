@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check one extracted extension against the VS Code version this build ships.
+"""Check one extracted extension against the VSCode version this build ships.
 
     check-extension.py <extension-dir> <VSCODE_VERSION-file>
 
@@ -35,7 +35,7 @@ def main(ext: pathlib.Path, version_file: pathlib.Path) -> int:
     # Open VSX only ever states a floor here, as ^X.Y.Z or >=X.Y.Z.
     m = re.search(r"(\d+)\.(\d+)\.(\d+)", req)
     if m and target < tuple(int(g) for g in m.groups()):
-        print(f"  FAIL   needs VS Code {req}, this build ships "
+        print(f"  FAIL   needs VSCode {req}, this build ships "
               f"{'.'.join(map(str, target))}; it would never activate")
         return 1
     print(f"  ok     engines.vscode {req or '(unset)'}")

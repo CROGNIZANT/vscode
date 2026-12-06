@@ -2514,7 +2514,7 @@ private val RUN_SOCKET_NAME_REGEX = Regex("^e-[0-9a-f]{32}\\.sock$")
  * rather than from whoever holds the socket, which is what readiness has to rest
  * on before the connection token is sent there.
  *
- * Upstream text, not ours, so a VS Code bump can change it. If one does, no
+ * Upstream text, not ours, so a VSCode bump can change it. If one does, no
  * spawned start ever becomes ready: the process is alive and bound, the poll gives
  * up, and `NodeService.awaitLateReadiness` says so at its notice and keeps asking.
  * That is visible on the first device run after the bump, and
@@ -2629,7 +2629,7 @@ internal val heapOverridePrefsLock = Any()
  * V8 old space than the device can hold beside the renderer. Without this bound the
  * knob would let the app destabilise the DEVICE rather than only the editor, and
  * that failure is invisible from inside the app: Android's low-memory killer works
- * from `oom_score_adj` and does not read V8 flags, so with VS Code in the
+ * from `oom_score_adj` and does not read V8 flags, so with VSCode in the
  * foreground the processes it reaches first belong to somebody else.
  *
  * The floor is what the DERIVED arm hands this same device, so the override

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Launches VS Code on a connected device and clears whatever stands in the way
+# Launches VSCode on a connected device and clears whatever stands in the way
 # until the workbench is actually up.
 #
 #   ./scripts/device-launch.sh              # launch and settle

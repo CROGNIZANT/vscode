@@ -221,7 +221,7 @@ class LocaleCoverageTest {
      * The suffixes here are filenames the editor's extension scanner appends to
      * `package.nls.`, and it appends exactly the id the web client sends it, which
      * is `EditorLocale.languageId` of the served bundle. For Chinese those differ:
-     * vscode-loc names its directories `zh-hans`/`zh-hant` and VS Code's language
+     * vscode-loc names its directories `zh-hans`/`zh-hant` and VSCode's language
      * ids, which every extension names its manifests for, are `zh-cn`/`zh-tw`. A
      * file named the other way is stepped over in silence and the extension shows
      * in English, which is what these files were called until the id and the bundle
@@ -259,9 +259,9 @@ class LocaleCoverageTest {
             "an extension of ours is translated into a different set of languages than the " +
                 "editor is. The editor's own interface and our commands, settings and " +
                 "walkthrough are resolved from two different places, so a language in one " +
-                "and not the other gives a user a translated editor with English VS Code " +
+                "and not the other gives a user a translated editor with English VSCode " +
                 "commands inside it, and nothing else says so. Name the files with the " +
-                "bundle names in $BUNDLE_SCRIPT, not with VS Code language-pack ids.",
+                "bundle names in $BUNDLE_SCRIPT, not with VSCode language-pack ids.",
         )
     }
 
@@ -272,7 +272,7 @@ class LocaleCoverageTest {
         assertEquals(
             expected, pickerLocales(),
             "locales_config.xml and the shipped languages have drifted apart. Android reads " +
-                "that file for Settings > Apps > VS Code > Language, so a name here with " +
+                "that file for Settings > Apps > VSCode > Language, so a name here with " +
                 "nothing behind it offers a user a language the app does not have, and a " +
                 "language missing from here cannot be chosen without changing the whole phone. " +
                 "English belongs here and nowhere else: it is what the untranslated files are " +
@@ -391,7 +391,7 @@ class LocaleCoverageTest {
      */
     @Test
     fun `each language spells the device, the app and the product one way`() {
-        val inflectedName = Regex("""VS Code\p{IsLatin}""")
+        val inflectedName = Regex("""VSCode\p{IsLatin}""")
         val wrong = mutableListOf<String>()
         for (language in everyLanguage()) {
             val found = texts(language)

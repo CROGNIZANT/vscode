@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- VS Code dark theme palette -->
+    <!-- VSCode dark theme palette -->
     <color name="colorPrimary">#007ACC</color>
     <color name="colorPrimaryDark">#005A9E</color>
     <color name="colorAccent">#007ACC</color>

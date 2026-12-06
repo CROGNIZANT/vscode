@@ -31,7 +31,7 @@ class LaunchRepairsConcurrencyTest {
     lateinit var root: File
 
     private val legacyBashrc = """
-        # VS Code bash configuration
+        # VSCode bash configuration
         # Prompt via PROMPT_COMMAND
         __vscode_prompt() {
             echo -n "${'$'}PWD ${'$'} "

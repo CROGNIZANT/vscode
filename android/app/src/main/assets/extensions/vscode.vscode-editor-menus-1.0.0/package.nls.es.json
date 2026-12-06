@@ -1,5 +1,5 @@
 {
-  "displayName": "VS Code Menús del editor",
+  "displayName": "VSCode Menús del editor",
   "description": "Entradas adicionales para el menú contextual del editor",
   "command.selectAll": "Seleccionar todo"
 }

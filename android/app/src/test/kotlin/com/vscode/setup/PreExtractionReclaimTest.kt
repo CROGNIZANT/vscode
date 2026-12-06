@@ -25,7 +25,7 @@ import java.io.File
  * behind it.
  *
  * An upgrade across the pivot carries two trees this version never reads again:
- * the pre-built VS Code Server under `server/vscode-reh`, and the standalone web
+ * the pre-built VSCode Server under `server/vscode-reh`, and the standalone web
  * client under `server/vscode-web`. Together they are hundreds of MB, and
  * removing them is the one thing setup can do to make room for itself.
  *

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse a VS Code source tree where patch 0022's premise no longer holds.
+"""Refuse a VSCode source tree where patch 0022's premise no longer holds.
 
     check-editcontext-sync.py <vscode-source-root>
     check-editcontext-sync.py --self-test

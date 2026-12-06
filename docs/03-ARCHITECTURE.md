@@ -1,6 +1,6 @@
 # Architecture Design Document (ADD)
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 **Standard Reference**: IEEE 1016 (adapted), C4 Model
@@ -17,7 +17,7 @@
 
 ## 1. Architecture Overview
 
-VS Code follows a **local client-server architecture** where both the client (VS Code Web UI) and server (VS Code Server + Node.js) run on the same Android device. The app owns the loopback HTTP and WebSocket endpoint for its process lifetime; `EditorGateway` relays bytes to the editor through a private filesystem socket.
+VSCode follows a **local client-server architecture** where both the client (VSCode Web UI) and server (VSCode Server + Node.js) run on the same Android device. The app owns the loopback HTTP and WebSocket endpoint for its process lifetime; `EditorGateway` relays bytes to the editor through a private filesystem socket.
 
 ```mermaid
 flowchart TD
@@ -25,7 +25,7 @@ flowchart TD
     subgraph SHELL["Kotlin Native Shell"]
       WV["WebView (vscode-web)"]
       UI["Monaco / File Explorer / Panels / Extensions UI"]
-      NODE["Node.js Process (VS Code Server, vscode-reh)"]
+      NODE["Node.js Process (VSCode Server, vscode-reh)"]
       SRV["Extension Host / Terminal (node-pty -> bash) / File System / Search"]
       EXTRA["Extra Key Row (Native Android View)"]
       WV --> UI
@@ -48,7 +48,7 @@ flowchart TD
 
 | Principle | Rationale |
 |-----------|-----------|
-| **Minimal modification to VS Code** | Less maintenance burden, easier to rebase on upstream updates |
+| **Minimal modification to VSCode** | Less maintenance burden, easier to rebase on upstream updates |
 | **Process isolation** | WebView renderer and Node.js are separate processes; one crashing doesn't kill the other |
 | **Localhost-only communication** | No network exposure; the server still requires a connection token, because loopback is not isolated per app on Android |
 | **Native shell for Android integration** | Kotlin handles platform-specific concerns (keyboard, clipboard, lifecycle) |
@@ -63,7 +63,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  USER["Developer (User)"] --> APP["VS Code (Android App)"]
+  USER["Developer (User)"] --> APP["VSCode (Android App)"]
   APP --> OVSX["Open VSX (Extensions Registry)"]
   APP --> GIT["GitHub/GitLab remotes"]
   APP --> PAD["Play Asset Delivery (toolchain packs)"]
@@ -84,7 +84,7 @@ APK is being built, and nothing in the app contacts it on device.
 
 ```mermaid
 flowchart TD
-  subgraph APP["VS Code App"]
+  subgraph APP["VSCode App"]
     subgraph SHELL["Kotlin Native Shell"]
       subgraph UI["UI Container"]
         WEBVIEW["WebView (vscode-web HTML/JS/CSS)"]
@@ -92,7 +92,7 @@ flowchart TD
       end
 
       subgraph SERVER["Server Container"]
-        VSS["VS Code Server (Node.js, vscode-reh)<br/>Extension Host / Terminal Backend / File Service / Search Service"]
+        VSS["VSCode Server (Node.js, vscode-reh)<br/>Extension Host / Terminal Backend / File Service / Search Service"]
         CHILD["Child Processes<br/>bash, one per terminal via node-pty<br/>Language Servers (lazy)"]
       end
 
@@ -123,7 +123,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   subgraph NODEPROC["Node.js Process"]
-    subgraph VSS["VS Code Server (vscode-reh)"]
+    subgraph VSS["VSCode Server (vscode-reh)"]
       HTTP["HTTP Server (Static Assets)"]
       WS["WebSocket Server (RPC Channel)"]
       RA["Remote Authority Connection Handler"]
@@ -167,9 +167,9 @@ owning extension is what frees a slot.
 
 **Status**: Accepted (legal requirement)
 
-**Context**: We need VS Code running as a web server on Android. The MIT `microsoft/vscode` source carries that web-serving layer itself, as the `vscode-reh-web-linux-<arch>` build target. The pre-built server on Microsoft's update CDN is a different artifact under Microsoft's own licence terms, which do not permit modifying it and redistributing it inside an APK.
+**Context**: We need VSCode running as a web server on Android. The MIT `microsoft/vscode` source carries that web-serving layer itself, as the `vscode-reh-web-linux-<arch>` build target. The pre-built server on Microsoft's update CDN is a different artifact under Microsoft's own licence terms, which do not permit modifying it and redistributing it inside an APK.
 
-**Decision**: Build Code - OSS from the MIT source. `scripts/build-vscode-oss.sh` clones `github.com/microsoft/vscode` and checks out the commit in `VSCODE_COMMIT`, not the tag in `VSCODE_VERSION`: a tag can be moved, and a clone by tag would follow it without a word. `VSCODE_VERSION` records which tag that commit belonged to when it was pinned. The script then applies the numbered unified diffs in `patches/` with `git apply` and the product config in `branding/`, then runs `npm run gulp core-ci`, `npm run gulp compile-copilot-extension-build`, and the `vscode-reh-web-linux-<arch>-min-ci` packaging task. The tarball is published once per VS Code version as a `server-<version>` release, and release builds and local builds fetch it with `scripts/fetch-vscode-oss.sh`. The debug build in CI does not: it builds its own tree for the revision through `.github/workflows/codeoss-build.yml`, and `release.yml` refuses a published tree whose build inputs differ from the commit being released (`scripts/check-server-published.py`).
+**Decision**: Build Code - OSS from the MIT source. `scripts/build-vscode-oss.sh` clones `github.com/microsoft/vscode` and checks out the commit in `VSCODE_COMMIT`, not the tag in `VSCODE_VERSION`: a tag can be moved, and a clone by tag would follow it without a word. `VSCODE_VERSION` records which tag that commit belonged to when it was pinned. The script then applies the numbered unified diffs in `patches/` with `git apply` and the product config in `branding/`, then runs `npm run gulp core-ci`, `npm run gulp compile-copilot-extension-build`, and the `vscode-reh-web-linux-<arch>-min-ci` packaging task. The tarball is published once per VSCode version as a `server-<version>` release, and release builds and local builds fetch it with `scripts/fetch-vscode-oss.sh`. The debug build in CI does not: it builds its own tree for the revision through `.github/workflows/codeoss-build.yml`, and `release.yml` refuses a published tree whose build inputs differ from the commit being released (`scripts/check-server-published.py`).
 
 **Rationale**:
 - The MIT source is the artifact we are free to modify and redistribute inside an APK
@@ -192,7 +192,7 @@ owning extension is what frees a slot.
 
 **Rationale**:
 - nodejs-mobile lacks child_process.fork(), node-pty, worker_threads
-- VS Code Extension Host requires child_process.fork() or worker_threads
+- VSCode Extension Host requires child_process.fork() or worker_threads
 - node-pty required for terminal (PTY allocation)
 - Termux has proven this approach works for years
 
@@ -204,7 +204,7 @@ owning extension is what frees a slot.
 
 **Status**: Accepted (legal requirement)
 
-**Context**: VS Code extensions need a marketplace. Microsoft Marketplace ToS prohibits third-party access.
+**Context**: VSCode extensions need a marketplace. Microsoft Marketplace ToS prohibits third-party access.
 
 **Decision**: Use Open VSX (open-vsx.org).
 
@@ -223,7 +223,7 @@ owning extension is what frees a slot.
 
 **Status**: Accepted
 
-**Context**: VS Code Extension Host normally runs as a child process via child_process.fork(). Each child process counts toward Android's 32-process phantom limit.
+**Context**: VSCode Extension Host normally runs as a child process via child_process.fork(). Each child process counts toward Android's 32-process phantom limit.
 
 **Decision**: Patch Extension Host to run as a worker_thread inside the main Node.js process (`patches/0004-exthost-as-worker-thread.patch`). The Pty Host is taken off the same budget the same way (`patches/0003-ptyhost-as-worker-thread.patch`).
 
@@ -243,15 +243,15 @@ owning extension is what frees a slot.
 
 **Status**: Accepted
 
-**Context**: VS Code supports multiple terminal tabs, and every terminal process counts toward Android's 32-process phantom limit. The limit has to be respected without changing what a terminal is.
+**Context**: VSCode supports multiple terminal tabs, and every terminal process counts toward Android's 32-process phantom limit. The limit has to be respected without changing what a terminal is.
 
-**Decision**: Each VS Code terminal spawns bash directly through node-pty on a real PTY (`/dev/pts/*`). `FirstRunSetup` writes a single `bash` profile into the default settings, with `terminal.integrated.defaultProfile.linux` set to `bash` and its `path` taken from `Environment.getTerminalShellPath`. The phantom budget is held down instead by hosting the Extension Host and the Pty Host as worker threads (patches `0003` and `0004`), which are threads rather than processes and so cost nothing against it. tmux stays bundled as a standalone tool a user can run from a terminal; nothing in the terminal path goes through it.
+**Decision**: Each VSCode terminal spawns bash directly through node-pty on a real PTY (`/dev/pts/*`). `FirstRunSetup` writes a single `bash` profile into the default settings, with `terminal.integrated.defaultProfile.linux` set to `bash` and its `path` taken from `Environment.getTerminalShellPath`. The phantom budget is held down instead by hosting the Extension Host and the Pty Host as worker threads (patches `0003` and `0004`), which are threads rather than processes and so cost nothing against it. tmux stays bundled as a standalone tool a user can run from a terminal; nothing in the terminal path goes through it.
 
 **Rationale**:
 - A real PTY is what job control, `isatty`, resize signals and shell integration all need; anything layered in front of bash is another thing that can break them
 - The two worker-thread patches remove two guaranteed phantoms, which is the same saving a multiplexer was meant to buy, without touching the terminal path
 - Terminals are opened a few at a time in practice, and language servers are few, so bash processes are not what pushes the count toward the limit
-- VS Code's terminal profiles map cleanly onto one shell per tab, so nothing has to translate tab lifecycle into session lifecycle
+- VSCode's terminal profiles map cleanly onto one shell per tab, so nothing has to translate tab lifecycle into session lifecycle
 
 **Trade-off**: N terminals are N bash processes, so a user who opens many tabs spends phantom slots on them. tmux is available to anyone who wants session persistence, as an explicit choice rather than a layer under every tab.
 
@@ -279,14 +279,14 @@ owning extension is what frees a slot.
 
 **Status**: Accepted
 
-**Context**: Need a browser engine to render VS Code UI. Options: (a) System WebView, (b) Embedded Chromium (via Chrome Custom Tabs or bundled).
+**Context**: Need a browser engine to render VSCode UI. Options: (a) System WebView, (b) Embedded Chromium (via Chrome Custom Tabs or bundled).
 
 **Decision**: Use standard Android WebView.
 
 **Rationale**:
 - System WebView updates automatically via Play Store
 - No additional binary size (Chromium adds 100MB+)
-- WebView on Android is Chromium-based, supports all VS Code needs
+- WebView on Android is Chromium-based, supports all VSCode needs
 - Minimum WebView 125+: the workbench positions every webview (Markdown preview, extension panels, notebook outputs) with CSS anchor positioning, which Chromium has from 125. Android 13 shipped with 105 and the API 29 and API 30 emulator images carry 91, so a WebView that never updated is below it
 
 **Trade-off**: Dependent on user's WebView version. Mitigation: a runtime version check (`MainActivity.checkWebViewVersion`) warns below the floor. Just below it the editor still opens, but its webviews stay blank; far below it, such as the 91 an API 29 or API 30 image ships with, the workbench bundle does not parse and the page stays blank behind the dialog.
@@ -315,7 +315,7 @@ owning extension is what frees a slot.
 
 **Status**: Accepted
 
-**Context**: VS Code offers toolchains beyond the bundled core: Ruby, Java 25, C/C++ and Codex. Putting them in the base APK would make it very large, and most users want at most one of them. Options: (a) On-demand download from CDN, (b) Play Store install-time asset packs, (c) Play Store on-demand asset packs.
+**Context**: VSCode offers toolchains beyond the bundled core: Ruby, Java 25, C/C++ and Codex. Putting them in the base APK would make it very large, and most users want at most one of them. Options: (a) On-demand download from CDN, (b) Play Store install-time asset packs, (c) Play Store on-demand asset packs.
 
 **Decision**: Use Play Store on-demand asset packs for toolchain delivery, with a toolchain picker UI during first-run.
 
@@ -323,7 +323,7 @@ owning extension is what frees a slot.
 - On-demand packs keep the base module clear of the toolchains entirely. The constraint it is
   measured against is Play's 500 MB compressed cap on the base module, checked by
   `scripts/check-bundle-size.py`; the last measurement, on the v1.11.0 AAB, was 199.6 MiB
-  compressed (659.3 MiB raw), and it moves with every VS Code bump, so re-measure from the
+  compressed (659.3 MiB raw), and it moves with every VSCode bump, so re-measure from the
   AAB rather than quoting a figure
 - User selects needed languages during first-run, so only what they ask for is downloaded
 - `android/toolchain_ruby/build.gradle.kts`, `android/toolchain_java/build.gradle.kts`, `android/toolchain_cpp/build.gradle.kts` and `android/toolchain_codex/build.gradle.kts` each declare `dynamicDelivery { deliveryType.set("on-demand") }`, and `ToolchainRegistry.available` is the single list the picker and the manage screen read
@@ -333,7 +333,7 @@ owning extension is what frees a slot.
 - Every binary the app installs is delivered by Play on a Play install, which keeps the app clear of the policy sentence on downloading executable code
 - Additional languages can be added later by two routes, and there is still no Settings entry:
   the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes (long-press the icon,
-  **Manage toolchains**), and the command palette entry **VS Code: Manage Toolchains**, which
+  **Manage toolchains**), and the command palette entry **VSCode: Manage Toolchains**, which
   the bundled saf-bridge extension contributes and which reaches `ToolchainActivity` through the
   `openToolchainSettings` relay command. `ToolchainActivity` is not exported, so those two are
   all of them
@@ -345,13 +345,13 @@ owning extension is what frees a slot.
 
 ## 5. Communication Patterns
 
-### 5.1 WebView ↔ VS Code Server
+### 5.1 WebView ↔ VSCode Server
 
 ```mermaid
 sequenceDiagram
   participant W as WebView (vscode-web)
   participant G as EditorGateway (127.0.0.1:PORT)
-  participant S as VS Code Server (vscode-reh)
+  participant S as VSCode Server (vscode-reh)
   W->>G: GET / with workspace and connection-token query
   G->>S: Relay HTTP bytes over the private filesystem socket
   S-->>G: Workbench HTML, then requested assets
@@ -362,7 +362,7 @@ sequenceDiagram
   G-->>W: Relay the stream
 ```
 
-**Protocol**: VS Code's built-in `IExtHostRpcProtocol` over WebSocket. Binary frames for efficiency.
+**Protocol**: VSCode's built-in `IExtHostRpcProtocol` over WebSocket. Binary frames for efficiency.
 
 The relay preserves the HTTP `Host` header and WebSocket bytes without parsing or rewriting them. Each editor run listens on its own filesystem socket under app-private storage. Stopping or replacing that backend leaves the public port bound, so another process cannot take over the workbench origin while the app is alive. A start that finds the remembered port busy binds another one for that process only and says so when the editor opens; the remembered port stays the one every later start tries first, and a Stop from the notification gives the temporary one up. With no selected backend, the gateway answers new connections with HTTP 503. A backend restart uses the same public port; a surviving editor remains routed while its exited bootstrap is adopted again.
 
@@ -418,7 +418,7 @@ Readiness and adoption also require a valid listener proof. A compatible version
 flowchart TD
   A["1. User taps key on soft keyboard / Extra Key Row"] --> B["2. Android dispatches KeyEvent to WebView<br/>(Extra Key Row characters, Home/End/PgUp/PgDn<br/>and the trackpad's Left and Right too; its other<br/>command keys and chords go through evaluateJavascript)"]
   B --> C["3. Monaco Editor handles keypress<br/>updates internal model"]
-  C --> D["4. VS Code auto-save or Ctrl+S triggers save"]
+  C --> D["4. VSCode auto-save or Ctrl+S triggers save"]
   D --> E["5. WebSocket: FileService.writeFile(uri, content)"]
   E --> F["6. Node.js fs.writeFile() to app-private storage"]
   F --> G["7. File watcher detects change<br/>updates File Explorer UI"]
@@ -428,10 +428,10 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  A["1. User searches extension in Extensions panel"] --> B["2. VS Code UI sends HTTP request to Open VSX API"]
+  A["1. User searches extension in Extensions panel"] --> B["2. VSCode UI sends HTTP request to Open VSX API"]
   B --> C["3. User clicks Install"]
-  C --> D["4. VS Code downloads .vsix from Open VSX CDN"]
-  D --> E["5. VS Code extracts to extensions directory"]
+  C --> D["4. VSCode downloads .vsix from Open VSX CDN"]
+  D --> E["5. VSCode extracts to extensions directory"]
   E --> F["6. Extension Host loads extension module"]
   F --> G["7. Extension activates<br/>registers commands/providers/etc."]
 ```
@@ -502,7 +502,7 @@ reinstall moves `nativeLibraryDir` and dangles it.
 flowchart TD
   A["/data/data/com.vscode/"] --> B["files/"]
   B --> B1["home/ ($HOME)"]
-  B1 --> B1a[".vscode/ (VS Code data folder)"]
+  B1 --> B1a[".vscode/ (VSCode data folder)"]
   B1a --> B1a1["extensions/ (installed extensions)"]
   B1a --> B1a2["data/Machine/settings.json (remote USER settings: machine facts and server-only keys)"]
   B1a --> B1a3["data/logs/ (remoteagent.log, written by the server;<br/>server.log, the process output mirrored by ServerLog)"]
@@ -514,7 +514,7 @@ flowchart TD
   B2 --> B2b["lib/ (shared libraries)"]
   B2 --> B2c["lib/python3/ (Python stdlib)"]
   B2 --> B2d["share/ (terminfo, etc.)"]
-  B --> B5["server/ (VS Code extracted)"]
+  B --> B5["server/ (VSCode extracted)"]
   B5 --> B5a["vscode-reh/ (server plus the web client it serves)"]
   B5 --> B5b["server.js, process-monitor.js, platform-fix.js, dns-proxy.js, xdg-open.js"]
   B5 --> B5c["editor-server.pid (pid, public port, run identity and private socket path)"]
@@ -559,21 +559,21 @@ managers. Work that has to survive either belongs in a folder opened through the
 | Node.js server | Process death → Kotlin detects via pid monitor → auto-restart |
 | Extension Host | worker_thread crash → restart thread, reload extensions |
 | Terminal | bash exit or PTY failure → the tab reports it; one session per bash, so a failed one leaves the others running |
-| File operations | Node.js fs errors → propagate to VS Code UI as notifications |
+| File operations | Node.js fs errors → propagate to VSCode UI as notifications |
 
 ### 8.2 Logging
 
-Everything the Kotlin side logs ends up in Logcat, and every tag is `VS Code.<class>`:
+Everything the Kotlin side logs ends up in Logcat, and every tag is `VSCode.<class>`:
 `Logger` prepends that prefix to the per-class tag it is handed, so nothing is ever logged
-under the bare `VS Code`. Filter on a full tag, for example
-`adb logcat -s VS Code.ProcessManager`.
+under the bare `VSCode`. Filter on a full tag, for example
+`adb logcat -s VSCode.ProcessManager`.
 
 | Component | Log Destination | Level |
 |-----------|----------------|-------|
-| Kotlin | Logcat, tag `VS Code.<class>` (`VS Code.MainActivity`, `VS Code.ProcessManager`, and so on) | INFO (release), DEBUG (debug) |
-| Node.js server | stdout with stderr merged into it, read by `ProcessManager.startOutputReader`, which both re-logs each line as `[node] ...` under `VS Code.ProcessManager` and appends it to `server.log` through `ServerLog` | the Logcat copy is DEBUG, so debug builds only; the `server.log` copy is written in every build |
+| Kotlin | Logcat, tag `VSCode.<class>` (`VSCode.MainActivity`, `VSCode.ProcessManager`, and so on) | INFO (release), DEBUG (debug) |
+| Node.js server | stdout with stderr merged into it, read by `ProcessManager.startOutputReader`, which both re-logs each line as `[node] ...` under `VSCode.ProcessManager` and appends it to `server.log` through `ServerLog` | the Logcat copy is DEBUG, so debug builds only; the `server.log` copy is written in every build |
 | Extension Host | worker_thread inside the server process (patch `0004`); `ExtensionHostConnection` pipes the worker's stdout and stderr into the server's log service, which writes them to `remoteagent.log` and prints them on the server console, from where the row above carries them into Logcat | INFO into `remoteagent.log` in every build; the Logcat copy is DEBUG, arriving as `[node]` lines |
-| WebView | `VSCodeWebChromeClient.onConsoleMessage` mirrors every console message into Logcat under `VS Code.WebChromeClient`; Chrome DevTools additionally attaches on debug builds | ERROR and WARNING in every build, everything else DEBUG |
+| WebView | `VSCodeWebChromeClient.onConsoleMessage` mirrors every console message into Logcat under `VSCode.WebChromeClient`; Chrome DevTools additionally attaches on debug builds | ERROR and WARNING in every build, everything else DEBUG |
 
 `server.log` is written, `exthost.log` is not. `ProcessManager` holds a `ServerLog` over
 `Environment.getLogsDir` (`filesDir/home/.vscode/data/logs`) and appends every line
@@ -595,7 +595,7 @@ colour probe's own WebView records nothing.
 
 | Config | Location | Format |
 |--------|----------|--------|
-| VS Code settings | ~/.vscode/data/Machine/settings.json (the server rewrites `--user-data-dir` to `<server-data-dir>/data`. The web client parses it as the REMOTE USER settings and merges it **above** the user's own, which live in the WebView's IndexedDB as `vscode-userdata:/User/settings.json`, so this file holds machine facts and server-only keys and never a preference; app preferences are contributed as defaults by the bundled welcome extension. Three readers: the web client with the remote-machine scopes, the server with no scope filter, which is why an APPLICATION-scoped key it owns, `extensions.verifySignature`, does take effect, and `ProcessManager` for the heap ceiling) | JSON |
+| VSCode settings | ~/.vscode/data/Machine/settings.json (the server rewrites `--user-data-dir` to `<server-data-dir>/data`. The web client parses it as the REMOTE USER settings and merges it **above** the user's own, which live in the WebView's IndexedDB as `vscode-userdata:/User/settings.json`, so this file holds machine facts and server-only keys and never a preference; app preferences are contributed as defaults by the bundled welcome extension. Three readers: the web client with the remote-machine scopes, the server with no scope filter, which is why an APPLICATION-scoped key it owns, `extensions.verifySignature`, does take effect, and `ProcessManager` for the heap ceiling) | JSON |
 | product.json | `vscode-reh/product.json`, rewritten by `server.js` on every start from its `productOverrides` | JSON |
 | Environment variables | Set by Kotlin ProcessBuilder | Shell |
 | App preferences | Android SharedPreferences | XML |
@@ -609,9 +609,9 @@ colour probe's own WebView records nothing.
 | Android app | Kotlin, compiled to JVM target 17 | The version AGP 9.3.1 brings (`agp` in `android/gradle/libs.versions.toml`) |
 | Build system | Gradle (Kotlin DSL), pinned by the wrapper and its `distributionSha256Sum` | 9.7.1 (`android/gradle/wrapper/gradle-wrapper.properties`) |
 | UI framework | Android View + WebView | API 29-36 |
-| Node.js | Node.js from Termux's `nodejs-lts` package, installed as `libnode.so` by `scripts/download-node.sh` | Whatever `nodejs-lts` the Termux index names on the day of the build (24.22.3 in v1.11.0's `build-manifest.txt`); the pinned VS Code tag's `remote/.npmrc` `target` names 24.21.0, the same major and so the same `NODE_MODULE_VERSION` |
-| VS Code | Code - OSS, built from MIT source with the diffs in `patches/` | 1.141.2 (pinned in the `VSCODE_VERSION` file at the repo root) |
-| Extension Host | VS Code Extension Host as a worker_thread (patch `0004`); the Pty Host likewise (patch `0003`) | Same as VS Code |
+| Node.js | Node.js from Termux's `nodejs-lts` package, installed as `libnode.so` by `scripts/download-node.sh` | Whatever `nodejs-lts` the Termux index names on the day of the build (24.22.3 in v1.11.0's `build-manifest.txt`); the pinned VSCode tag's `remote/.npmrc` `target` names 24.21.0, the same major and so the same `NODE_MODULE_VERSION` |
+| VSCode | Code - OSS, built from MIT source with the diffs in `patches/` | 1.141.2 (pinned in the `VSCODE_VERSION` file at the repo root) |
+| Extension Host | VSCode Extension Host as a worker_thread (patch `0004`); the Pty Host likewise (patch `0003`) | Same as VSCode |
 | Terminal | node-pty spawning bash on a real PTY (tmux bundled as a standalone tool) | Latest |
 | Toolchain delivery | Play Asset Delivery packs, or `releases/latest` ZIPs for non-Play installs | Ruby, Java 25, C/C++ and Codex |
 | SCM | Git from Termux, as `libgit.so` and `libgit-remote-curl.so` plus `usr/lib/git-core` | Whatever the Termux index names at build time |

@@ -205,7 +205,7 @@ class LoginShellFilesAtomicityTest {
 
         invoke("createWelcomeProject")
 
-        assertTrue(welcome.readText().contains("# Welcome to VS Code"))
+        assertTrue(welcome.readText().contains("# Welcome to VSCode"))
     }
 
     /**
@@ -233,7 +233,7 @@ class LoginShellFilesAtomicityTest {
         blocker.close()
         invoke("createWelcomeProject")
         val delivered = welcome.readText()
-        assertTrue(delivered.startsWith("# Welcome to VS Code\n"))
+        assertTrue(delivered.startsWith("# Welcome to VSCode\n"))
         assertTrue(delivered.contains("`${welcome.parentFile!!.absolutePath}/`"))
         invoke("createWelcomeProject")
         assertEquals(delivered, welcome.readText())

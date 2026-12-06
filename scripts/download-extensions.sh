@@ -65,7 +65,7 @@ apply_tree_rewrites() {
 # Re-derive the pins after bumping VSCODE_VERSION; the comments say what is
 # holding one back.
 #
-# GitLens is deliberately absent. VS Code's own SCM view, inline blame and diff
+# GitLens is deliberately absent. VSCode's own SCM view, inline blame and diff
 # editor cover what this app needs, and GitLens is 22 MB plus a walkthrough and
 # a welcome view on first run. Anyone who wants it can install it from Open VSX.
 #

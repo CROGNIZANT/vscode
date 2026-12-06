@@ -260,7 +260,7 @@ class FirstRunEditorDefaultsTest {
      * fresh profile stops to ask which formatter to use whenever two are active.
      *
      * Scoping `editor.defaultFormatter` per language in `configurationDefaults`
-     * places the choice in VS Code's `DEFAULT` (`defaultOverrides`) layer: Python
+     * places the choice in VSCode's `DEFAULT` (`defaultOverrides`) layer: Python
      * and `ignore` stay untouched, `Machine/settings.json` stays clean so local
      * User and Workspace settings outrank the default, and any formatter entry a
      * person wrote into `Machine/settings.json` survives upgrades untouched.

@@ -1,6 +1,6 @@
 # Testing Strategy
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -8,7 +8,7 @@
 
 ## 1. Testing Philosophy
 
-VS Code has unique testing challenges: it's a hybrid app (Kotlin + WebView + Node.js) that cross-compiles native binaries. Testing must cover all layers and their integration points.
+VSCode has unique testing challenges: it's a hybrid app (Kotlin + WebView + Node.js) that cross-compiles native binaries. Testing must cover all layers and their integration points.
 
 **Principles**:
 - Test the integration boundaries (Kotlin ↔ WebView ↔ Node.js); that's where bugs hide
@@ -240,7 +240,7 @@ Manual test scenarios that verify the full user experience:
 
 | # | Scenario | Steps | Expected Result |
 |---|----------|-------|-----------------|
-| E2E-01 | **First launch** | Install → Open app | Splash screen → Binary extraction → Welcome tab → VS Code ready |
+| E2E-01 | **First launch** | Install → Open app | Splash screen → Binary extraction → Welcome tab → VSCode ready |
 | E2E-02 | **Edit and save file** | Open file → Edit → Ctrl+S | File saved, no data loss |
 | E2E-03 | **Terminal operations** | Open terminal → `node --version` → `git --version` | Correct versions displayed |
 | E2E-04 | **Install extension** | Extensions panel → Search "Material Icon" → Install | Icon theme applies to File Explorer |
@@ -248,7 +248,7 @@ Manual test scenarios that verify the full user experience:
 | E2E-06 | **Git operations** | Terminal → `git init` → create file → `git add` → `git commit` | Git operations succeed |
 | E2E-07 | **Background/foreground** | Open editor → Home button → Wait 5 min → Return | Session preserved, server still running |
 | E2E-08 | **Rotation** | Edit code → Rotate to landscape → Rotate back | No data loss, layout adapts |
-| E2E-09 | **Copy/paste** | Copy text in Chrome → Paste in VS Code editor | Text pastes correctly |
+| E2E-09 | **Copy/paste** | Copy text in Chrome → Paste in VSCode editor | Text pastes correctly |
 | E2E-10 | **Large file** | Open 10,000-line file → Scroll → Search → Edit | No crash, responsive scrolling |
 | E2E-11 | **Phantom process count** | Open editor + 3 terminals + 1 extension with LSP → check `adb shell ps` | The idle count plus one per terminal and one for the language server, well under the 14 at which the monitor calls it a problem |
 | E2E-12 | **Python terminal** | Open terminal → `python3 --version` → `pip install requests` | Correct version, pip works |
@@ -297,7 +297,7 @@ Manual test scenarios that verify the full user experience:
 | Font scaling | Native UI (not WebView) respects system font size setting | Change system font scale to 1.3x |
 | Color contrast | Native UI elements meet WCAG AA contrast ratio (4.5:1) | Accessibility Scanner app |
 
-> **Note**: WebView accessibility (VS Code UI) is managed by VS Code itself and the Chromium WebView engine. Native accessibility testing focuses on the Android shell: Extra Key Row, splash screen, dialogs, notifications, and Toolchain Manager UI.
+> **Note**: WebView accessibility (VSCode UI) is managed by VSCode itself and the Chromium WebView engine. Native accessibility testing focuses on the Android shell: Extra Key Row, splash screen, dialogs, notifications, and Toolchain Manager UI.
 
 **Manual is not the same as unguarded** for the extra key row. The rows above are the
 whole-app sweep; `KeyRowAccessibilityInstrumentedTest` (§3.2) already pins that one

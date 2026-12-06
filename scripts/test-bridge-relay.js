@@ -970,7 +970,7 @@ async function main() {
     // it: the URL must be navigated in place and must never reach the bridge,
     // whose localhost branch hands it to the system browser, where the server
     // answers a request with no connection token "Forbidden." and the editor is
-    // left under VS Code's own popup-blocked message.
+    // left under VSCode's own popup-blocked message.
     const ownWindow = windowOpen('', ORIGIN + '/?ew=true');
     assert.strictEqual(
         ownWindow.calls.bridge, 0,
@@ -1474,7 +1474,7 @@ async function main() {
     }
 
     const PRIVATE = '/storage/emulated/0/Documents/client-project\n';
-    const REPORT = '=== VS Code Bug Report ===\n' + PRIVATE + '--- Server Log (last 200 lines) ---\n';
+    const REPORT = '=== VSCode Bug Report ===\n' + PRIVATE + '--- Server Log (last 200 lines) ---\n';
     let onScreenWhenAsked = 0;
     const copied = await bugReport(REPORT, (items) => {
         onScreenWhenAsked = shownDocs.length;

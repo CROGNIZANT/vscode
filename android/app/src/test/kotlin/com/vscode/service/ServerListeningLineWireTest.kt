@@ -11,7 +11,7 @@ import java.io.File
  *
  * `ProcessManager.probeReadiness` refuses to call a spawned start ready until the
  * output reader has seen [SERVER_LISTENING_LINE], which `server-main.js` prints
- * from its listen callback. The text is upstream's, not ours, so a VS Code bump can
+ * from its listen callback. The text is upstream's, not ours, so a VSCode bump can
  * change it, and the Kotlin side would then wait for a sentence nobody prints:
  * every spawned start alive and bound, the poll giving up, the slow-start notice
  * shown, and the editor never loaded. `HeldPortReadinessTest` cannot see that,

@@ -917,7 +917,7 @@ class NodeService : Service() {
      * connection token, which made every probe against it wrong while the server
      * was serving perfectly. The same change one endpoint over leaves a process
      * that is alive, bound and serving while [ProcessManager.probeReadiness]
-     * answers false forever; so does a VS Code bump that rewords the listening
+     * answers false forever; so does a VSCode bump that rewords the listening
      * line that probe waits for (`SERVER_LISTENING_LINE`), which
      * `verify-server-tree.py` checks the packaged tree for at build time.
      *
@@ -1195,7 +1195,7 @@ class NodeService : Service() {
      *
      * This branch used to log and raise [onServerError], which is null until an
      * activity binds and a Toast afterwards, so on a headless crash loop it
-     * reached nobody, and the notification went on reading "VS Code is running"
+     * reached nobody, and the notification went on reading "VSCode is running"
      * over a server that had stopped five attempts ago.
      *
      * The notification is rewritten through `startForeground` rather than posted
@@ -1237,7 +1237,7 @@ class NodeService : Service() {
      * relaunch is a no-op: `startForegroundService` reaches a body that is
      * skipped, nothing is started, and the editor waits for a readiness callback
      * that nothing will fire. That is the state a failed start used to leave --
-     * for the life of the process, with the notification still reading "VS Code
+     * for the life of the process, with the notification still reading "VSCode
      * is running" and offering to Stop a server that does not exist. The only way
      * out was to press that Stop, or to force-stop the app.
      *

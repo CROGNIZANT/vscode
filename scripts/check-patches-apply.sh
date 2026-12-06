@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Do the Android adaptations in patches/ still apply to upstream VS Code?
+# Do the Android adaptations in patches/ still apply to upstream VSCode?
 #
 # The pinned commit is already covered: build-vscode-oss.sh applies every patch
 # and set -e fails the build when one stops fitting. What nothing covered is the
@@ -10,7 +10,7 @@
 # Without this, the answer arrives all at once, in the middle of a bump, months
 # after the upstream change that caused it. docs/08-RISK_MATRIX.md budgets five
 # to ten days a month for exactly that, and lists "CI job that attempts to apply
-# patches to latest VS Code" as its own mitigation.
+# patches to latest VSCode" as its own mitigation.
 #
 # Applied cumulatively and in order, the way the build does it, rather than
 # checked one at a time against a pristine tree. That is not a stylistic choice:

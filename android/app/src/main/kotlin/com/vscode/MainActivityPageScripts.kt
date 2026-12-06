@@ -97,7 +97,7 @@ internal fun MainActivity.injectBridgeToken() {
 }
 
 /**
- * Injects CSS into VS Code for round-corner device safe areas.
+ * Injects CSS into VSCode for round-corner device safe areas.
  *
  * Pads the Activity Bar, Status Bar, title bar, side bar and panel by CSS
  * `env(safe-area-inset-*)`, with a 0px fallback. In practice each of those
@@ -129,7 +129,7 @@ internal fun MainActivity.injectSafeAreaCSS() {
             var style = document.createElement('style');
             style.id = 'vscode-safe-area-css';
             style.textContent = [
-                '/* VS Code: Safe area padding for round-corner devices */',
+                '/* VSCode: Safe area padding for round-corner devices */',
                 '.part.activitybar {',
                 '  padding-left: env(safe-area-inset-left, 0px);',
                 '  padding-top: env(safe-area-inset-top, 0px);',
@@ -647,7 +647,7 @@ internal fun MainActivity.injectKeyboardGuard() {
             // guard did for those targets and for every other one, so it is
             // where this change leaves them rather than something it
             // introduces; the alternative is a selector that has to name
-            // each of them and be corrected on every VS Code bump that
+            // each of them and be corrected on every VSCode bump that
             // renames one.
             //
             // The terminal is text in the same way: a tap on it is how the
@@ -1501,7 +1501,7 @@ internal fun MainActivity.injectKeyboardGuard() {
  *
  * The same shadow root is why the keybinding labels in that menu could not
  * be styled from the page: the host is created with `:host { all: initial }`
- * and copies only VS Code's own menu CSS into itself, so the stylesheet
+ * and copies only VSCode's own menu CSS into itself, so the stylesheet
  * [injectTouchTargetCSS] installs never reaches it (measured:
  * `#vscode-touch-css` absent from the root, its 40px floor not applied,
  * the label `display: block`). A sheet adopted by the shadow root is the
@@ -2836,7 +2836,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
             var s = document.createElement('style');
             s.id = 'vscode-touch-css';
             s.textContent = [
-                '/* VS Code: Enlarged touch targets for touch input */',
+                '/* VSCode: Enlarged touch targets for touch input */',
                 '@media (pointer: coarse) {',
                 // NO height floor on a row, tab or status entry, deliberately.
                 // Three used to be here and all three were measured on an API 36
@@ -2932,7 +2932,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
                 // `font-size` declarations in workbench.css, this build registers
                 // no window zoom action and ignores `window.zoomLevel`, and
                 // `WebSettings.textZoom` is pinned at 100. What does reach it is
-                // VS Code: UI Scale, which scales the whole page through its
+                // VSCode: UI Scale, which scales the whole page through its
                 // viewport (addUiScaleScript). These sizes are the 100% it scales.
                 //
                 // Measured on an API 37 emulator through the DevTools protocol, at
@@ -3139,7 +3139,7 @@ internal fun MainActivity.injectTouchTargetCSS() {
 
 /**
  * Overrides window.open() to route external URLs through AndroidBridge.
- * VS Code web's link handling (Markdown preview, "Open in Browser") calls window.open(),
+ * VSCode web's link handling (Markdown preview, "Open in Browser") calls window.open(),
  * which is blocked by shouldOverrideUrlLoading. This intercepts at the JS level instead.
  */
 internal fun MainActivity.injectWindowOpenOverride() {
@@ -3666,7 +3666,7 @@ internal fun MainActivity.injectBridgeRelay() {
                         ch.postMessage({
                             id: d.id, ok: false,
                             error: 'The installed Android System WebView cannot scale the interface. ' +
-                                'Update it from Google Play, then reopen VS Code.'
+                                'Update it from Google Play, then reopen VSCode.'
                         });
                     } else if (d.cmd === 'openExternalUrl') {
                         // The only branch here whose bridge method can decline. Every
@@ -3717,7 +3717,7 @@ internal fun MainActivity.injectBridgeRelay() {
                         // worth most.
                         ch.postMessage({
                             id: d.id, ok: false,
-                            error: 'VS Code does not know the command ' + d.cmd
+                            error: 'VSCode does not know the command ' + d.cmd
                         });
                     }
                 } catch(err) {
@@ -3760,7 +3760,7 @@ internal fun MainActivity.injectMemoryPressureHandler() {
             window.__vscodeMemoryHandlerActive = true;
             window.__vscode = window.__vscode || {};
             window.__vscode.onLowMemory = function(level) {
-                console.warn('[VS Code] Memory pressure: level=' + level);
+                console.warn('[VSCode] Memory pressure: level=' + level);
             };
         })();
         """.trimIndent(),

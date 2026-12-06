@@ -13,7 +13,7 @@ import java.io.File
  * what a restore is, turns it off and leaves the rest of the file alone.
  *
  * What counts as the setting is what platform-fix.js reads as it, which is how
- * VS Code builds its settings from a file: three spellings, and every one of
+ * VSCode builds its settings from a file: three spellings, and every one of
  * them has to come out off, or the engine starts on the new phone with no notice.
  * `EngineConsentSetupRunTest` runs the setup that calls this.
  */
@@ -28,7 +28,7 @@ class EngineConsentRestoreTest {
     }
 
     @Test
-    fun `every spelling VS Code reads as the top-level key is turned off`() {
+    fun `every spelling VSCode reads as the top-level key is turned off`() {
         for ((label, before, after) in listOf(
             Triple("a single line", "{\"$key\": true}", "{\"$key\": false}"),
             Triple("a byte order mark", "﻿{\"$key\": true}", "﻿{\"$key\": false}"),
@@ -91,7 +91,7 @@ class EngineConsentRestoreTest {
     }
 
     @Test
-    fun `what VS Code does not read as the setting is left as it is`() {
+    fun `what VSCode does not read as the setting is left as it is`() {
         for ((label, text) in listOf(
             "off" to "{\n    \"$key\": false\n}\n",
             "absent" to "{\n    \"update.mode\": \"none\"\n}\n",
@@ -101,7 +101,7 @@ class EngineConsentRestoreTest {
             "inside a language block" to "{\n    \"[python]\": {\n        \"$key\": true\n    }\n}\n",
             "quoted inside another value" to "{\n    \"note\": \"\\\"$key\\\": true\"\n}\n",
             "not an object" to "[{\"$key\": true}]\n",
-            "a dot inside a nested key, which VS Code does not split" to
+            "a dot inside a nested key, which VSCode does not split" to
                 "{\n    \"vscode\": { \"antigravity.runEngine\": true }\n}\n",
             "inside an array under the setting's parent" to "{\n    \"vscode.antigravity\": [ { \"runEngine\": true } ]\n}\n",
             "a word that only starts like true" to "{\n    \"$key\": trueish\n}\n",
@@ -139,7 +139,7 @@ class EngineConsentRestoreTest {
     }
 
     /**
-     * A line comment ends at a CR as well as at an LF, as it does in VS Code's scanner and in
+     * A line comment ends at a CR as well as at an LF, as it does in VSCode's scanner and in
      * platform-fix.js, which reads the same file to start the engine. Ended only at an LF, a file
      * whose lines end in a bare CR had everything after its first comment read as that comment: the
      * setting on the next line was on for platform-fix.js and was not found here, so a restore left

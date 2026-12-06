@@ -192,7 +192,7 @@ class KeyMappingTest {
         /**
          * An absent entry is not a dead key. [KeyMapping.getKeyDefOrLetter]
          * derives the fields from the first character, so a missing "F2" is sent
-         * as `KeyF` with keyCode 70, which VS Code resolves as the letter F, and
+         * as `KeyF` with keyCode 70, which VSCode resolves as the letter F, and
          * "Home" is sent as `KeyH`.
          *
          * All three fields are pinned. `keyCode` is what a keybinding resolves
@@ -229,7 +229,7 @@ class KeyMappingTest {
     inner class PunctuationCoverageTest {
 
         /**
-         * A comma reaches VS Code only if the event carries `Comma`/188. Deriving the
+         * A comma reaches VSCode only if the event carries `Comma`/188. Deriving the
          * fields from the character gives `''`/44, which matches no binding, so Ctrl+,
          * did nothing. This is the specific case behind that.
          */

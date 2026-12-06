@@ -1,5 +1,5 @@
 {
-  "displayName": "VS Code エディターのメニュー",
+  "displayName": "VSCode エディターのメニュー",
   "description": "エディターのコンテキスト メニューに追加する項目",
   "command.selectAll": "すべてを選択"
 }

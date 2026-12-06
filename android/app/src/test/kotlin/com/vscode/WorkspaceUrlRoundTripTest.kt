@@ -425,7 +425,7 @@ class WorkspaceUrlRoundTripTest {
      * The workbench builds a second window's URL from its own origin and
      * pathname and puts no connection token on it. Handed to the system browser,
      * which is where every other `window.open` goes, the server answers it
-     * "Forbidden.", and the editor is left under VS Code's own popup-blocked
+     * "Forbidden.", and the editor is left under VSCode's own popup-blocked
      * dialog. A device has one window, so the answer is to navigate in place.
      *
      * Read from the source because the override is a JavaScript string evaluated
@@ -453,7 +453,7 @@ class WorkspaceUrlRoundTripTest {
         }
         assertTrue(override.contains("return window")) {
             "the override answers falsy for a window it did handle, and the caller " +
-                "reads `!!window.open(...)`, so VS Code draws its popup-blocked " +
+                "reads `!!window.open(...)`, so VSCode draws its popup-blocked " +
                 "message over a navigation that is working"
         }
         val guard = override.indexOf("url.charAt(root.length)")
@@ -469,7 +469,7 @@ class WorkspaceUrlRoundTripTest {
      *
      * Both halves of the closed-folder work rest on one string the shipped
      * bundle chooses: `ew=true` on a URL built from `document.location.origin`.
-     * A VS Code bump that renames the parameter, or builds the URL from
+     * A VSCode bump that renames the parameter, or builds the URL from
      * somewhere other than our origin, makes [emptyWindowUrl] match nothing and
      * the same-origin branch match nothing, silently and in both directions.
      *
@@ -655,7 +655,7 @@ class WorkspaceUrlRoundTripTest {
      * nothing else, so a workspace can only ever be reached through the folder
      * holding it. Nothing connected the two: the folder opened as a folder, and
      * the workspace inside it was reachable only by knowing to find the file in
-     * the explorer and press a button on it. Desktop VS Code offers this itself,
+     * the explorer and press a button on it. Desktop VSCode offers this itself,
      * and the browser workbench does not carry that code, so the shell is the
      * only side that can.
      */

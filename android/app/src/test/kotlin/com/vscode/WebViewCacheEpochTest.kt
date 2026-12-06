@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test
  * The WebView's HTTP cache is dropped once per build, before the first page.
  *
  * The server sends its static files with a one-year `max-age` and no validator,
- * under a path that changes only with the VS Code commit, and an app update
+ * under a path that changes only with the VSCode commit, and an app update
  * re-extracts that tree in place. Measured on an API 33 emulator: after an update,
  * `workbench.css` came out of the cache while the server held the new file, so the
  * mobile CSS the server build appends to it never reached an install that had

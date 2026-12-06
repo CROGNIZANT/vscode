@@ -114,7 +114,7 @@ class ExtensionManifestCaseTest {
         val dir = "vscode.vscode-welcome-1.2.0"
         writeExtensionPackage(dir, publisher = "vscode", name = "vscode-welcome", version = "1.2.0")
         manifestFile.writeText(
-            """[{"identifier":{"id":"VS Code.vscode-welcome"},"relativeLocation":"$dir","metadata":{"isBuiltin":true}}]""",
+            """[{"identifier":{"id":"VSCode.vscode-welcome"},"relativeLocation":"$dir","metadata":{"isBuiltin":true}}]""",
         )
 
         reconcile(

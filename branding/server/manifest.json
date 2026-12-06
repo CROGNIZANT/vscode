@@ -1,6 +1,6 @@
 {
-	"name": "VS Code",
-	"short_name": "VS Code",
+	"name": "VSCode",
+	"short_name": "VSCode",
 	"start_url": "/",
 	"lang": "en-US",
 	"display": "standalone",

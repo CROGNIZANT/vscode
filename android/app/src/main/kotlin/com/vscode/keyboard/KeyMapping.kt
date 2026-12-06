@@ -19,7 +19,7 @@ object KeyMapping {
         // Navigation and function keys. Each needs a row of its own here rather
         // than the [getKeyDefOrLetter] fallback, which derives the fields from
         // the first character: "F2" would be sent as KeyF with keyCode 70, which
-        // VS Code resolves as the letter F, and "Home" as KeyH.
+        // VSCode resolves as the letter F, and "Home" as KeyH.
         "Home" to KeyDef("Home", "Home", 36),
         "End" to KeyDef("End", "End", 35),
         "PageUp" to KeyDef("PageUp", "PageUp", 33),
@@ -129,7 +129,7 @@ object KeyMapping {
      * The same table as a JS object literal, keyed by character, with each value the
      * triple `[code, keyCode, requiresShift]` and the flag as 0 or 1.
      *
-     * The soft keyboard reaches VS Code through a `beforeinput` listener rather than
+     * The soft keyboard reaches VSCode through a `beforeinput` listener rather than
      * through [getKeyDefOrLetter], so that path has no way to read these definitions
      * from Kotlin. It is handed this instead: see
      * [KeyInjector.setupModifierInterceptor]. Both input paths then answer from one

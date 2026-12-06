@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * VS Code Server Bootstrap
- * Launches VS Code Server (vscode-reh) with VS Code configuration.
+ * VSCode Server Bootstrap
+ * Launches VSCode Server (vscode-reh) with VSCode configuration.
  */
 
 const path = require('path');
@@ -42,7 +42,7 @@ if (SOCKET_PATH) {
 // package a previous start pinned into it, for the same idempotence.
 const CALLBACK_INTENT = /#Intent;scheme=vscode;(?:package=[A-Za-z0-9._]+;)?end/;
 
-// Which external addresses open without the "Do you want VS Code to open the
+// Which external addresses open without the "Do you want VSCode to open the
 // external website?" confirmation.
 //
 // github.com is not a convenience. The GitHub sign-in this build tries first is the
@@ -138,9 +138,9 @@ const RENAMED_THEMES = {
     'Default Dark+': 'Dark+',
     'Default Light+': 'Light+',
     'Experimental Dark': 'Dark 2026',
-    'VS Code Dark': 'Dark 2026',
+    'VSCode Dark': 'Dark 2026',
     'Experimental Light': 'Light 2026',
-    'VS Code Light': 'Light 2026',
+    'VSCode Light': 'Light 2026',
 };
 
 /**
@@ -278,8 +278,8 @@ const CHILD_KILL_AFTER_SIGTERM_MS = 700;
 // is built from the port, and why it has to be is written beside it; nothing else
 // here depends on it, and the comment used to say that of the whole object.
 const productOverrides = {
-    nameShort: 'VS Code',
-    nameLong: 'VS Code',
+    nameShort: 'VSCode',
+    nameLong: 'VSCode',
     applicationName: 'vscode',
     dataFolderName: '.vscode',
     quality: 'stable',
@@ -347,8 +347,8 @@ if (!fs.existsSync(rehEntryPoint)) {
         './scripts/fetch-vscode-oss.sh && ./scripts/package-assets.sh builds it.');
     process.exit(1);
 } else {
-    // Launch VS Code Server
-    log('info', `Starting VS Code Server on http://${HOST}:${PORT}`);
+    // Launch VSCode Server
+    log('info', `Starting VSCode Server on http://${HOST}:${PORT}`);
 
     // Inject product overrides
 
@@ -1022,7 +1022,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     }
 
     // platform-fix.js is in NODE_OPTIONS, which is how this process and the
-    // server get it, but VS Code deletes NODE_OPTIONS from the extension host's
+    // server get it, but VSCode deletes NODE_OPTIONS from the extension host's
     // environment before starting it. The extension host takes the server's
     // execArgv instead, so the preload rides there as well; it is what lets the
     // Jupyter extension signal the processes its kernels started. Not loaded
@@ -1060,7 +1060,7 @@ if (!fs.existsSync(rehEntryPoint)) {
         if (!server) process.exit(128 + os.constants.signals.SIGTERM);
         server.kill('SIGTERM');
         const escalate = setTimeout(() => {
-            log('warn', 'VS Code Server did not exit; sending SIGKILL');
+            log('warn', 'VSCode Server did not exit; sending SIGKILL');
             server.kill('SIGKILL');
         }, CHILD_KILL_AFTER_SIGTERM_MS);
         if (escalate.unref) escalate.unref();
@@ -1125,10 +1125,10 @@ if (!fs.existsSync(rehEntryPoint)) {
         clearPidFile();
         if (signal) {
             const signum = os.constants.signals[signal] || 0;
-            log('warn', `VS Code Server killed by ${signal}`);
+            log('warn', `VSCode Server killed by ${signal}`);
             process.exit(128 + signum);
         }
-        log('info', `VS Code Server exited with code ${code}`);
+        log('info', `VSCode Server exited with code ${code}`);
         process.exit(code ?? 0);
     });
 
@@ -1143,7 +1143,7 @@ if (!fs.existsSync(rehEntryPoint)) {
     }
 
     server.on('error', (err) => {
-        log('error', `Failed to start VS Code Server: ${err.message}`);
+        log('error', `Failed to start VSCode Server: ${err.message}`);
         process.exit(1);
     });
 }

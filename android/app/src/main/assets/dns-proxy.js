@@ -17,7 +17,7 @@
  * all and retried until it gave up.
  *
  * Both proxy shapes are implemented because HTTPS_PROXY is exported to the whole
- * server process, and VS Code's own proxy resolver reads it too: CONNECT for
+ * server process, and VSCode's own proxy resolver reads it too: CONNECT for
  * TLS, and forwarding for a request that arrives as an absolute URI. Node's own
  * http/https modules ignore these variables, but that is a statement about
  * Node's modules and not about extension code, which is the mistake this
@@ -50,7 +50,7 @@
  * per-app isolated -- any installed app can connect to another app's loopback
  * port -- so an unauthenticated forwarder here is reachable by every app on the
  * device, and would let any of them make arbitrary outbound connections that
- * appear to come from VS Code. The random port only raises the cost of
+ * appear to come from VSCode. The random port only raises the cost of
  * finding it. Hence Basic proxy auth with a token minted per boot: the
  * credentials ride in the proxy URL, which is how every standard proxy client
  * already learns them, so nothing downstream needs to know this exists.

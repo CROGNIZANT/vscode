@@ -35,7 +35,7 @@ MANIFEST = REPO / "wheelhouse.json"
 LIB_DIR = REPO / "android/app/src/main/assets/usr/lib"
 RELEASES = "https://github.com/CROGNIZANT/vscode/releases/download"
 
-# Where a person looks for what pip is pointed at, and where the software VS Code re-hosts is credited.
+# Where a person looks for what pip is pointed at, and where the software VSCode re-hosts is credited.
 DOCUMENTS = ("docs/USER_GUIDE.md", "NOTICE.md", "docs/LEGAL_NOTICES.md")
 
 

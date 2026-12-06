@@ -24,7 +24,7 @@ import sys
 AARCH64 = 0xB7
 MACHINES = {0x3E: "x86-64", AARCH64: "aarch64", 0x28: "arm", 0xF3: "riscv"}
 
-# The paths VS Code loads by name. server.js:57 forks the first, rewrites the
+# The paths VSCode loads by name. server.js:57 forks the first, rewrites the
 # second on every start, and the Search service execs into the third.
 REQUIRED = [
     "out/server-main.js",
@@ -59,7 +59,7 @@ REQUIRED = [
     # the condition that a copy of the licence travels with the copy, and
     # NOTICE.md tells the reader the full text ships inside the server tree.
     # The same .moduleignore that patch 0010 edits decides which of that
-    # package's files survive the build, path by path, so a VS Code bump can
+    # package's files survive the build, path by path, so a VSCode bump can
     # drop this one with nothing in this repository having changed. Presence
     # is not enough here either; the contents are read further down.
     "extensions/copilot/node_modules/@github/copilot/LICENSE.md",
@@ -564,7 +564,7 @@ def main(tree):
     except (OSError, ValueError) as e:
         check(False, "product.json is readable JSON", str(e))
     if product is not None:
-        check(product.get("nameLong") == "VS Code", "product.json is branded",
+        check(product.get("nameLong") == "VSCode", "product.json is branded",
               f"nameLong = {product.get('nameLong')!r}")
         # workbench.js hardcodes *.vscode-cdn.net and the WebView cannot reach it;
         # the template being absent is what makes the Kotlin-side interception the
@@ -704,7 +704,7 @@ def main(tree):
     # The line readiness waits for. ProcessManager.probeReadiness refuses to call
     # a spawned start ready until the output reader has seen this sentence,
     # which server-main.js prints from its listen callback; the text is
-    # upstream's, so a VS Code bump can change it, and the Kotlin side would
+    # upstream's, so a VSCode bump can change it, and the Kotlin side would
     # then wait for a line nobody prints: every start alive and bound, the poll
     # giving up, the editor never loaded. ServerListeningLineWireTest asks the
     # same question and skips only in local checkouts without a fetched server.
@@ -826,7 +826,7 @@ def main(tree):
     except OSError as e:
         check(False, "workbench.css is readable", str(e))
     if css is not None:
-        check("VS Code: Mobile-friendly" in css,
+        check("VSCode: Mobile-friendly" in css,
               "workbench.css carries the mobile menu overrides",
               "the Mobile CSS append did not run")
         check('aria-label="Manage"' not in css,
@@ -931,13 +931,13 @@ def main(tree):
     except OSError as e:
         check(False, "callback.html is readable", str(e))
     if page is not None:
-        # The VS Code logo travelled in this page as a 150 KB base64 PNG, and the
+        # The VSCode logo travelled in this page as a 150 KB base64 PNG, and the
         # page is rendered in the user's own browser at the end of every extension
         # sign-in, so the image is displayed and redistributed rather than merely
         # present. This is the half of the strip that runs on the fetch side,
         # where nothing else would notice a tarball built before that stage.
         check("data:image" not in page, "callback.html embeds no image",
-              "this is upstream's VS Code logo; it cannot be redistributed here")
+              "this is upstream's VSCode logo; it cannot be redistributed here")
 
     # The minify task ends every bundle with a sourceMappingURL comment naming
     # main.vscode-cdn.net. The .map files it points at are filtered out of the
@@ -1022,7 +1022,7 @@ def main(tree):
     # screen and after installing an extension.
     #
     # Asserted as absences of the exact strings patches 0006 and 0011 rewrite, not
-    # as a sweep for "VS Code": 140 other shipped strings mention Microsoft's
+    # as a sweep for "VSCode": 140 other shipped strings mention Microsoft's
     # product nominatively, describing its extension API and its gallery, and
     # renaming those would make them false. See the header of patches/0011.
     if page is not None:
@@ -1052,14 +1052,14 @@ def main(tree):
     except OSError as e:
         check(False, "nls.messages.js is readable", str(e))
     if messages is not None:
-        for phrase in ("Welcome to VS Code",
+        for phrase in ("Welcome to VSCode",
                        "Welcome to Visual Studio Code",
                        "reload Visual Studio Code",
-                       "reloading VS Code",
-                       "Get Started with VS Code for the Web",
-                       "Setup VS Code Web",
-                       "VS Code accessible",
-                       "Setup VS Code Accessibility"):
+                       "reloading VSCode",
+                       "Get Started with VSCode for the Web",
+                       "Setup VSCode Web",
+                       "VSCode accessible",
+                       "Setup VSCode Accessibility"):
             check(phrase not in messages, f"no shipped string says {phrase!r}",
                   "patch 0011 no longer covers it, or upstream reintroduced it elsewhere")
 

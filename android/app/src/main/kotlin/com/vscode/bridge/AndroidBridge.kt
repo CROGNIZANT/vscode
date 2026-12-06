@@ -774,12 +774,12 @@ class AndroidBridge(
      * Opens a URL outside the editor. Any URL. Says whether it did.
      *
      * There is no allow-list, and its absence is the product decision rather than
-     * an omission. VS Code is a development environment: a link can point at a
+     * an omission. VSCode is a development environment: a link can point at a
      * LAN dev server on plain http, a private registry, a staging host, or a
      * scheme belonging to another tool on the device. A list of permitted shapes
      * refuses the work this app exists for, and it did -- `http://192.168.1.50:5173`
      * was refused here while the same URL followed as a link opened, because the
-     * two routes had different rules and the workbench chooses the route: VS Code
+     * two routes had different rules and the workbench chooses the route: VSCode
      * sends "Open in Browser" through `window.open`, which `MainActivity` relays
      * to this method, while an ordinary link navigation reaches
      * `VSCodeWebViewClient.shouldOverrideUrlLoading`, which filtered nothing.
@@ -1176,7 +1176,7 @@ class AndroidBridge(
     }
 
     /**
-     * Clears caches (npm, tmp, crash logs, VS Code logs). The bytes freed arrive
+     * Clears caches (npm, tmp, crash logs, VSCode logs). The bytes freed arrive
      * by [replyId], as the decimal spelling of a Long.
      *
      * It deletes trees, so it takes as long as the disk is big; see
@@ -1267,7 +1267,7 @@ class AndroidBridge(
 
     /**
      * The bug report [CrashReporter.generateBugReport] builds, which the bundled
-     * saf-bridge extension opens in an editor for **VS Code: Copy Bug Report**.
+     * saf-bridge extension opens in an editor for **VSCode: Copy Bug Report**.
      * Empty only when the session token is refused: a report always has its header.
      */
     @JavascriptInterface

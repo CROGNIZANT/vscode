@@ -816,7 +816,7 @@ internal fun workspaceTargetAfterLookup(
  * folder, and the `.code-workspace` sitting in it was reachable only by knowing
  * to find the file in the explorer and press the button on it. That is the gap
  * behind "I cannot find a way to open an existing workspace", and it is the
- * shell's to close, because desktop VS Code offers this from code the browser
+ * shell's to close, because desktop VSCode offers this from code the browser
  * workbench does not carry (no `contains a workspace file` string exists in the
  * bundle).
  *
@@ -985,7 +985,7 @@ internal fun rememberedFolderToReopen(
  * Lifted out of `MainActivity.checkConnectionHealth` so that what it probes can
  * be asserted without an Activity. That matters more than it looks: the previous
  * version of this script also searched every `.monaco-dialog-box` for the words
- * "reconnect" and "lost", which reads as a check on VS Code's reconnection
+ * "reconnect" and "lost", which reads as a check on VSCode's reconnection
  * dialog and is really a check on the display language. Under a language pack
  * the substrings are translated, the match never fires, and a broken connection
  * is reported healthy, with no error, and only for the users not reading
@@ -999,12 +999,12 @@ internal fun connectionHealthProbe(): String =
         try {
             var req = indexedDB.open('vscode-web-db');
             req.onerror = function() {
-                console.warn('[VS Code] IndexedDB broken, reloading');
+                console.warn('[VSCode] IndexedDB broken, reloading');
                 window.location.reload();
             };
             req.onsuccess = function() { req.result.close(); };
         } catch(e) {
-            console.warn('[VS Code] IndexedDB exception, reloading');
+            console.warn('[VSCode] IndexedDB exception, reloading');
             window.location.reload();
             return 'reload:idb-exception';
         }
@@ -1013,7 +1013,7 @@ internal fun connectionHealthProbe(): String =
     """.trimIndent()
 
 /**
- * Applies the size chosen with **VS Code: UI Scale** to every workbench page,
+ * Applies the size chosen with **VSCode: UI Scale** to every workbench page,
  * as the page is parsed.
  *
  * Nothing in the workbench scales its own chrome: `editor.fontSize` and the
@@ -1109,7 +1109,7 @@ internal fun uiScaleScript(): String =
             requestAnimationFrame(function() {
                 requestAnimationFrame(function() {
                     if (s === current && s !== 1 && !tookEffect(s)) {
-                        console.warn('[VS Code] UI scale ' + s + ' did not take effect, back to 100%');
+                        console.warn('[VSCode] UI scale ' + s + ' did not take effect, back to 100%');
                         localStorage.removeItem(KEY);
                         current = 1;
                         apply(1);
@@ -1205,7 +1205,7 @@ internal fun loadingPageHtml(background: Int, message: String): String {
     return """<html><head><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"></head>
            <body style="background:${"#%06x".format(background and 0xFFFFFF)};color:${if (light) "#616161" else "#aaa"};font-family:sans-serif;
            display:flex;align-items:center;justify-content:center;height:100vh;margin:0;">
-           <div style="text-align:center"><h2 style="color:${if (light) "#333" else "#ccc"};">VS Code</h2>
+           <div style="text-align:center"><h2 style="color:${if (light) "#333" else "#ccc"};">VSCode</h2>
            <p>${escapeHtml(message)}</p></div></body></html>"""
 }
 

@@ -161,7 +161,7 @@ class KeyPageConfigTest {
             // A key the table does not name is not a dead key. KeyInjector
             // resolves through KeyMapping.getKeyDefOrLetter, which derives the
             // event fields from the first character, so an unmapped "F2" is sent
-            // as KeyF with keyCode 70 and VS Code resolves it as the letter F.
+            // as KeyF with keyCode 70 and VSCode resolves it as the letter F.
             // The three modifiers never reach the injector;
             // ExtraKeyRow.handleKeyAction consumes them itself.
             //

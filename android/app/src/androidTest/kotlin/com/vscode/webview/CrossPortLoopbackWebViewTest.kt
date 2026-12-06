@@ -42,7 +42,7 @@ import kotlin.concurrent.thread
  * Real Android WebView verification of [VSCodeWebViewClient.interceptCrossPortLoopback].
  *
  * Exercises the production [VSCodeWebView.configure] settings (leaving third-party
- * cookies disabled) and a three-level frame tree mirroring VS Code's extension webviews
+ * cookies disabled) and a three-level frame tree mirroring VSCode's extension webviews
  * (`http://127.0.0.1:<editorPort>` -> `https://test-webview.vscode-cdn.net` -> subframe
  * targeting `http://127.0.0.1:<otherPort>`). Proves on a real Chromium WebView that:
  * - the SHA-256-CSP redirect script preserves `#fragment` values (including special

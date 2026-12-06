@@ -77,16 +77,16 @@ MIN_COVERAGE = 0.45
 
 # What the branding patches renamed in English, kept renamed in translation.
 # `patches/0011` rewrites a handful of `localize()` calls so the interface says
-# VS Code where Code - OSS says Visual Studio Code; a translated bundle would
+# VSCode where Code - OSS says Visual Studio Code; a translated bundle would
 # put the trademark back, in the exact strings that were changed to remove it.
 # Only those positions are touched: the other 140-odd mentions in the English
 # array are upstream's own and already ship as they are.
-BRANDED = "VS Code"
+BRANDED = "VSCode"
 
 # Matched with the spaces loose and the last word optional, because neither is
 # reliable. vscode-loc writes the product name with U+00A0 between the words in
 # several languages, and some translations drop "Code" entirely: Polish renders
-# the English "Welcome to VS Code" as "Program Visual Studio, Zapraszamy!".
+# the English "Welcome to VSCode" as "Program Visual Studio, Zapraszamy!".
 # A pattern anchored on the full name left the mark standing in exactly the
 # strings the branding patch took it out of. Longest alternative first, so the
 # full name is not left half replaced by the short one.
@@ -177,7 +177,7 @@ if __name__ == "__main__":
     #
     # A bundle only means anything against the English array it was built from:
     # the workbench reads `_VSCODE_NLS_MESSAGES` by position, so a directory
-    # holding some bundles built for one VS Code version and some for another
+    # holding some bundles built for one VSCode version and some for another
     # renders every string after the first inserted or deleted message under the
     # wrong control, in the languages left over. Nothing downstream can tell.
     # This script is the only thing that ever holds the array and a translation
@@ -204,7 +204,7 @@ if __name__ == "__main__":
         # Asked of the result, never of TRADEMARK again: build() has already
         # replaced every match, so searching for one afterwards can only find
         # nothing, and a translation spelling the name some other way passed.
-        # A branded string that does not say VS Code after substitution
+        # A branded string that does not say VSCode after substitution
         # either kept the mark in a form the pattern misses or dropped the name.
         unbranded = [
             index for index, english in enumerate(messages)

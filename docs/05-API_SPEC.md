@@ -1,6 +1,6 @@
 # API & Interface Specification
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -8,13 +8,13 @@
 
 ## 1. Internal APIs Overview
 
-VS Code has three interface boundaries:
+VSCode has three interface boundaries:
 
 ```mermaid
 flowchart TD
   K["Kotlin Native Shell"] <--> |"A: Android Bridge (JavascriptInterface)"| W["WebView (vscode-web)"]
-  W <--> |"B: VS Code Remote Protocol<br/>HTTP + WebSocket"| G["EditorGateway<br/>app-owned loopback endpoint"]
-  G <--> |"Private filesystem socket"| N["Node.js Process (VS Code Server, vscode-reh)"]
+  W <--> |"B: VSCode Remote Protocol<br/>HTTP + WebSocket"| G["EditorGateway<br/>app-owned loopback endpoint"]
+  G <--> |"Private filesystem socket"| N["Node.js Process (VSCode Server, vscode-reh)"]
   K <--> |"C: Process Management<br/>stdout"| N
   K <--> |"C: HTTP readiness and ownership checks"| G
 ```
@@ -224,21 +224,21 @@ list of **18** command names. Grep `d.cmd ===` in `MainActivityPageScripts.kt` f
 Two of them reach no bridge method. `getUiScale` and `setUiScale` are answered by the
 page itself, since the UI scale is the page's own viewport kept in its localStorage:
 the document-start script `addUiScaleScript` registers leaves the hook they call, and
-**VS Code: UI Scale** sends both.
+**VSCode: UI Scale** sends both.
 
 A method absent from that list is unreachable from any extension however correctly it is
 registered, which is why the toolchain install, removal and cancel calls have no callers.
 `openToolchainSettings` is on the list and now has a sender as well: the bundled
-saf-bridge extension contributes **VS Code: Manage Toolchains**, so the Toolchains
+saf-bridge extension contributes **VSCode: Manage Toolchains**, so the Toolchains
 screen has a route from inside the editor and the launcher long-press shortcut is one of
 two ways in rather than the only one. `generateBugReport` has one too:
-**VS Code: Copy Bug Report** opens its answer in an untitled editor and copies what that
+**VSCode: Copy Bug Report** opens its answer in an untitled editor and copies what that
 editor holds when the user chooses Copy.
 
 Adding a method to `AndroidBridge` does not publish it; the relay branch is a second,
 separate edit. Forgetting it is now reported rather than silent: the chain's final branch
 answers an unrecognised command with `ok:false` and the text
-`VS Code does not know the command <name>`. Before that, the caller's promise died on
+`VSCode does not know the command <name>`. Before that, the caller's promise died on
 its own deadline and blamed the platform with "Bridge timeout: is the app running on
 Android?", after five seconds, or after two minutes for a storage command.
 
@@ -314,7 +314,7 @@ fun openExternalUrl(url: String, authToken: String): String  // note: token LAST
 // 127.0.0.1 and localhost, and a plain VIEW intent for the rest, loopback https
 // included, which is what a dev server on this device needs.
 // Used by: every http(s) URL the workbench opens outside itself, extension
-// sign-ins included, and the bundled "VS Code: Open in Browser" command
+// sign-ins included, and the bundled "VSCode: Open in Browser" command
 // through the relay. The workbench's default external opener calls
 // window.open, and MainActivity.injectWindowOpenOverride routes that call here.
 //
@@ -352,7 +352,7 @@ fun onBackPressed(authToken: String): Boolean
 // evaluateJavascript round trip that used to reach this method is left.
 // Documented rather than dropped because deleting it is an API break the
 // bridge/spec gate holds both sides to; a page must not read a `false` here as
-// "VS Code declined to handle back".
+// "VSCode declined to handle back".
 
 @JavascriptInterface
 fun minimizeApp(authToken: String)
@@ -482,7 +482,7 @@ fun getStorageBreakdown(authToken: String, replyId: String): String
 
 @JavascriptInterface
 fun clearCaches(authToken: String, replyId: String): String
-// Clears npm-cache, pip's cache, tmp dir, crash logs, Python bytecode, VS Code logs, and
+// Clears npm-cache, pip's cache, tmp dir, crash logs, Python bytecode, VSCode logs, and
 // toolchain staging directories no download is using
 // ANSWERS BY replyId. Returns "" once the deletion has started; anything else is
 // a refusal decided before it started.
@@ -586,7 +586,7 @@ while the workbench runs in the WebView.
 
 ```mermaid
 sequenceDiagram
-  participant W as WebView (VS Code)
+  participant W as WebView (VSCode)
   participant K as Kotlin
   participant C as Chrome Custom Tabs
   participant P as Identity provider
@@ -772,7 +772,7 @@ fun cancelToolchainInstall(name: String, authToken: String)  // note: token LAST
 fun openToolchainSettings(authToken: String)
 // Starts ToolchainActivity. Reachable over the relay as `openToolchainSettings`,
 // and the bundled saf-bridge extension sends it: the command palette entry
-// "VS Code: Manage Toolchains". The launcher long-press shortcut that
+// "VSCode: Manage Toolchains". The launcher long-press shortcut that
 // SplashActivity.publishToolchainShortcut publishes is the other route.
 // ToolchainActivity is still not exported, so those two are all of them.
 ```
@@ -794,7 +794,7 @@ fun manageTrustedFolders(authToken: String)
 // other trusted folder covers, to forget any of them; a forgotten folder is asked
 // about again the next time it is opened.
 // Changes nothing on its own. Reachable over the relay as `manageTrustedFolders`;
-// the bundled saf-bridge extension sends it from VS Code: Manage Trusted Folders.
+// the bundled saf-bridge extension sends it from VSCode: Manage Trusted Folders.
 ```
 
 #### Full Screen
@@ -815,16 +815,16 @@ fun toggleExtraKeyRow(authToken: String): Boolean
 // choice across restarts. Returns true when the row is now hidden; false when the
 // token is refused, which reads as "shown". Reachable over the relay as
 // `toggleExtraKeyRow`; the bundled saf-bridge extension sends it from
-// VS Code: Toggle Extra Key Row.
+// VSCode: Toggle Extra Key Row.
 ```
 
 ---
 
-## 3. (B) VS Code Remote Protocol
+## 3. (B) VSCode Remote Protocol
 
-This is VS Code's built-in protocol. VS Code uses it as-is (no modifications needed).
+This is VSCode's built-in protocol. VSCode uses it as-is (no modifications needed).
 
-### 3.1 HTTP Endpoints (Served by VS Code Server)
+### 3.1 HTTP Endpoints (Served by VSCode Server)
 
 | Endpoint                  | Method | Description                                  |
 | ------------------------- | ------ | -------------------------------------------- |
@@ -841,17 +841,17 @@ This is VS Code's built-in protocol. VS Code uses it as-is (no modifications nee
 | ------------------------ | ---------------------------------------------- |
 | `ws://127.0.0.1:PORT/ws` | Main RPC channel between web client and server |
 
-**Protocol**: VS Code's `IExtHostRpcProtocol`, binary-framed messages with JSON-RPC semantics.
+**Protocol**: VSCode's `IExtHostRpcProtocol`, binary-framed messages with JSON-RPC semantics.
 
 > **Unverified, and flagged rather than reworded.** The `/ws` path and the protocol name
 > above come from the original design notes. Neither can be checked from this repository:
 > the server tree is a build artifact fetched by `scripts/fetch-vscode-oss.sh` and is not
 > committed, and nothing on the Kotlin side names a WebSocket path; the WebView is
-> pointed at the root URL and VS Code's own client opens the socket. Confirm against
+> pointed at the root URL and VSCode's own client opens the socket. Confirm against
 > `src/vs/server/node/` at the pinned tag before relying on either. The rest of this
 > section was checked against shipped code; this table was not.
 
-**Message types** (handled by VS Code internally):
+**Message types** (handled by VSCode internally):
 
 - File system operations (read, write, stat, readdir, watch)
 - Extension Host RPC (activate, deactivate, API calls)
@@ -1022,7 +1022,7 @@ thread(name = "node-watchdog") {
 **The restart is bounded, which this sketch does not show.** `NodeService` allows
 `MAX_RESTARTS = 5` (`hasRestartBudget`), with exponential backoff from
 `RESTART_DELAY_MS = 2000` shifted up to `MAX_BACKOFF_SHIFT = 4`. When the budget is
-spent the app stops trying and says so: the notification switches to "VS Code server
+spent the app stops trying and says so: the notification switches to "VSCode server
 stopped" / "Server crashed repeatedly. Please restart the app." and loses its Stop
 action, because there is no longer anything to stop. A reader taking the loop above at
 face value would expect an unlimited restart loop and would not know that user-visible
@@ -1032,9 +1032,9 @@ end state exists.
 
 ## 5. Extension Integration API
 
-### 5.1 Open VSX Gallery API (used by VS Code UI)
+### 5.1 Open VSX Gallery API (used by VSCode UI)
 
-VS Code's built-in extension marketplace UI uses these endpoints. **Configured at
+VSCode's built-in extension marketplace UI uses these endpoints. **Configured at
 runtime by `assets/server.js`, not at build time**. This section used to say
 "product.json", which points at the one place changing it does not work:
 
@@ -1061,7 +1061,7 @@ Two things a reader editing this needs, both of which the old rendering hid:
   Dropping `controlUrl` or `nlsBaseUrl` from this block does not inherit them; it
   removes them.
 
-> The request *methods* are not stated here on purpose. VS Code's gallery client decides
+> The request *methods* are not stated here on purpose. VSCode's gallery client decides
 > them and its source is not in this repository, so nothing here can settle whether
 > `extensionquery` is a GET or a POST. The three URLs above are verifiable and verified;
 > the verbs are not.
@@ -1109,7 +1109,7 @@ flowchart TD
   T --> T3["ms-python.python"]
   T --> T4["dbaeumer.vscode-eslint"]
   T --> T5["bradlc.vscode-tailwindcss"]
-  O --> O1["vscode.vscode-saf-bridge (the 15 VS Code: commands)"]
+  O --> O1["vscode.vscode-saf-bridge (the 15 VSCode: commands)"]
   O --> O2["vscode.vscode-welcome (Get Started walkthrough)"]
   O --> O3["vscode.vscode-process-monitor"]
   O --> O4["vscode.vscode-serve-network (LAN address of a dev server on this device)"]
@@ -1264,7 +1264,7 @@ Exit codes:
 | ---- | ------------------- | ------------------------------------------ |
 | E101 | WEBVIEW_CRASH       | WebView renderer process crashed           |
 | E102 | WEBVIEW_TOO_OLD     | WebView version below minimum (Chrome 125) |
-| E103 | WEBVIEW_LOAD_FAILED | Failed to load VS Code UI from localhost   |
+| E103 | WEBVIEW_LOAD_FAILED | Failed to load VSCode UI from localhost   |
 
 ### 7.3 Binary Errors
 

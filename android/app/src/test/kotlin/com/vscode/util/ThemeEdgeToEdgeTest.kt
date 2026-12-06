@@ -41,11 +41,11 @@ class ThemeEdgeToEdgeTest {
                 "pass by reading nothing",
         )
         val text = themes.readText()
-        // The app's theme, not Theme.VS Code.LightStart beside it. Bounded to it
+        // The app's theme, not Theme.VSCode.LightStart beside it. Bounded to it
         // rather than scanning the file, so another style cannot answer for this one.
-        val style = Regex("""<style\s+name="Theme\.VS Code".*?</style>""", RegexOption.DOT_MATCHES_ALL)
+        val style = Regex("""<style\s+name="Theme\.VSCode".*?</style>""", RegexOption.DOT_MATCHES_ALL)
             .find(text)
-        assertTrue(style != null, "Theme.VS Code is not declared in themes.xml")
+        assertTrue(style != null, "Theme.VSCode is not declared in themes.xml")
         return Regex("""<item\s+name="([^"]+)"\s*>([^<]*)</item>""")
             .findAll(style!!.value)
             .associate { it.groupValues[1] to it.groupValues[2].trim() }
@@ -60,7 +60,7 @@ class ThemeEdgeToEdgeTest {
         // attribute rather than a broken parser. This says which it is.
         assertTrue(
             items.size >= 5,
-            "only ${items.size} items were parsed out of Theme.VS Code, so the " +
+            "only ${items.size} items were parsed out of Theme.VSCode, so the " +
                 "pattern is not matching the file. Parsed: $items",
         )
 
@@ -79,7 +79,7 @@ class ThemeEdgeToEdgeTest {
         ).forEach { (name, expected) ->
             assertEquals(
                 expected, items[name],
-                "Theme.VS Code no longer sets $name to $expected. " +
+                "Theme.VSCode no longer sets $name to $expected. " +
                     "drawBehindSystemBars() deliberately does not set it from code, " +
                     "because Play flags the setter, so the theme is the only thing " +
                     "holding it and there is nothing else to catch this.",

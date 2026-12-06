@@ -137,7 +137,7 @@ class PromptDirectoryTest {
     @Test
     fun `a v2 block already on the device is brought up to date`() {
         bashrc.writeText(
-            "# VS Code bash configuration\n" + PROMPT_BLOCK_V2 +
+            "# VSCode bash configuration\n" + PROMPT_BLOCK_V2 +
                 "\n\nexport PROJECTS_DIR='${projects.path}'\n",
         )
 
@@ -162,7 +162,7 @@ class PromptDirectoryTest {
             # readline which bytes take no width; without them Ctrl+L and any wrapped line
             # redraw over the prompt. An earlier build printed the prompt straight out of
             # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
-            # rather than a PTY: readline could not measure that at all, and VS Code's
+            # rather than a PTY: readline could not measure that at all, and VSCode's
             # shell integration ended up wrapping an empty string.
             __vscode_prompt() {
                 local dir="${'$'}PWD"

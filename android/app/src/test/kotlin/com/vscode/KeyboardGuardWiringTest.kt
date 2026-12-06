@@ -20,7 +20,7 @@ import java.io.File
  * Mostly source-level, and that is the limit worth stating. Two cases read the
  * packaged `workbench.js` wherever the server tree is present, the selector
  * and the read-only marker, and those catch the workbench renaming either in a
- * VS Code bump; where the tree is absent they are skipped, and what catches a
+ * VSCode bump; where the tree is absent they are skipped, and what catches a
  * rename then is the device row in `docs/DEVICE_TEST_CHECKLIST.md` (KB-21),
  * which is why that row exists.
  */

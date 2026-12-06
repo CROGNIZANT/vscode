@@ -1,5 +1,5 @@
 {
-  "displayName": "VS Code ネットワークで公開",
+  "displayName": "VSCode ネットワークで公開",
   "description": "このデバイスで動いている開発サーバーに他のデバイスから接続するためのアドレスを表示します",
-  "command.serveOnNetwork": "VS Code: ネットワークで公開"
+  "command.serveOnNetwork": "VSCode: ネットワークで公開"
 }

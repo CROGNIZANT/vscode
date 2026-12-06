@@ -11,7 +11,7 @@ keeps running, it keeps counting against Android's phantom-process budget, and
 the view built to explain exactly that shows it as 'other'.
 
 That already happened. The list carried 'css-languageserver',
-'html-languageserver' and 'json-languageserver' while the processes VS Code
+'html-languageserver' and 'json-languageserver' while the processes VSCode
 actually launches are cssServerMain.js, htmlServerMain.js and jsonServerMain.js,
 so the three servers most likely to be running were the three the monitor could
 not see. Nothing reported it, because a pattern that matches nothing looks

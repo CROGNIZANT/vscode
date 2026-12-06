@@ -92,19 +92,19 @@ class AlertDialogContrastTest {
         }
 
         // Theme wires both AppCompat and Material3 AlertDialog overlays to the AA button style
-        val appTheme = styleItems("src/main/res/values/themes.xml", "Theme.VS Code")
-        assertEquals("@style/ThemeOverlay.VS Code.AlertDialog", appTheme["alertDialogTheme"])
-        assertEquals("@style/ThemeOverlay.VS Code.MaterialAlertDialog", appTheme["materialAlertDialogTheme"])
+        val appTheme = styleItems("src/main/res/values/themes.xml", "Theme.VSCode")
+        assertEquals("@style/ThemeOverlay.VSCode.AlertDialog", appTheme["alertDialogTheme"])
+        assertEquals("@style/ThemeOverlay.VSCode.MaterialAlertDialog", appTheme["materialAlertDialogTheme"])
 
-        for (overlayName in listOf("ThemeOverlay.VS Code.AlertDialog", "ThemeOverlay.VS Code.MaterialAlertDialog")) {
+        for (overlayName in listOf("ThemeOverlay.VSCode.AlertDialog", "ThemeOverlay.VSCode.MaterialAlertDialog")) {
             val overlay = styleItems("src/main/res/values/themes.xml", overlayName)
             assertEquals("@color/colorDialogButtonText", overlay["colorPrimary"])
-            assertEquals("@style/Widget.VS Code.Button.Dialog", overlay["buttonBarPositiveButtonStyle"])
-            assertEquals("@style/Widget.VS Code.Button.Dialog", overlay["buttonBarNegativeButtonStyle"])
-            assertEquals("@style/Widget.VS Code.Button.Dialog", overlay["buttonBarNeutralButtonStyle"])
+            assertEquals("@style/Widget.VSCode.Button.Dialog", overlay["buttonBarPositiveButtonStyle"])
+            assertEquals("@style/Widget.VSCode.Button.Dialog", overlay["buttonBarNegativeButtonStyle"])
+            assertEquals("@style/Widget.VSCode.Button.Dialog", overlay["buttonBarNeutralButtonStyle"])
         }
 
-        val buttonStyle = styleItems("src/main/res/values/themes.xml", "Widget.VS Code.Button.Dialog")
+        val buttonStyle = styleItems("src/main/res/values/themes.xml", "Widget.VSCode.Button.Dialog")
         assertEquals("@color/dialog_button_text", buttonStyle["android:textColor"])
 
         // The button's colour list keeps that colour, and a disabled button (Forget with nothing

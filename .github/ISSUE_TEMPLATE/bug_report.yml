@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug to help us improve VS Code
+description: Report a bug to help us improve VSCode
 title: '[Bug] '
 labels: [bug]
 body:
@@ -21,8 +21,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: VS Code Version
-      description: '"VS Code: About" in the Command Palette shows it, and so does Android Settings > Apps > VS Code.'
+      label: VSCode Version
+      description: '"VSCode: About" in the Command Palette shows it, and so does Android Settings > Apps > VSCode.'
       placeholder: 1.12.0
     validations:
       required: true
@@ -37,5 +37,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: 'Run "VS Code: Copy Bug Report" from the Command Palette and paste the result. Read it first: the server log can name your files and folders.'
+      description: 'Run "VSCode: Copy Bug Report" from the Command Palette and paste the result. Read it first: the server log can name your files and folders.'
       render: text

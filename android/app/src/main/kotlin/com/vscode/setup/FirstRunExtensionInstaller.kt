@@ -444,7 +444,7 @@ internal fun FirstRunSetup.listedExtensionIds(manifestFile: File): Set<String>? 
     return try {
         val entries = JSONArray(manifestFile.readText())
         // Lowercased to meet the record: manifestEntryFor writes ids from the
-        // lowercased package.json halves, and VS Code's own gallery ids are
+        // lowercased package.json halves, and VSCode's own gallery ids are
         // lowercase, but nothing here should depend on the second.
         (0 until entries.length()).mapNotNullTo(mutableSetOf()) { i ->
             entries.getJSONObject(i).optJSONObject("identifier")?.optString("id")

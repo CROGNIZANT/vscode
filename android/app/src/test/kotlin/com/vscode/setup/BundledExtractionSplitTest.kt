@@ -483,7 +483,7 @@ class BundledExtractionSplitTest {
     /**
      * A fetched extension the user removed is not unpacked again.
      *
-     * VS Code's uninstall deletes the directory with the manifest entry, so on
+     * VSCode's uninstall deletes the directory with the manifest entry, so on
      * the next upgrade the directory is absent and presence alone answered
      * "unpack". `bundledIdsToRelist` then declined to list it, deliberately, and
      * no sweep removes a name this build bundles: 29 MiB of Python extension,

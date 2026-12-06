@@ -234,7 +234,7 @@ internal fun failedUnpackMustBeRemoved(
  * whole remedy: the copy the user chose is the one that runs either way.
  *
  * A fetched extension is skipped for a second reason: the user removed it.
- * VS Code's uninstall deletes the directory and the manifest entry together,
+ * VSCode's uninstall deletes the directory and the manifest entry together,
  * so on the next upgrade the directory is absent and presence alone said
  * "unpack". [bundledIdsToRelist] then declined to list it, on purpose, so the
  * copy was dead on arrival and nothing swept it, since every sweep leaves a
@@ -520,7 +520,7 @@ internal fun supersededBundledPipDistInfo(
  * Two cases arrive here looking exactly alike -- no manifest entry, and a
  * directory on disk with a `package.json` in it:
  *
- *  - the user uninstalled a bundled extension. VS Code removes the entry *and*
+ *  - the user uninstalled a bundled extension. VSCode removes the entry *and*
  *    the directory, so re-listing it would undo that choice on every upgrade.
  *    [bundledDirsToExtract] now declines to recreate that directory when the
  *    manifest can be read, so this arm is reached for the copy an earlier

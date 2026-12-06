@@ -171,7 +171,7 @@ for (const [label, modulePath, source, wantOsType, wantOs, wantWarn] of [
 }
 
 // The extension host is a worker started with the server's execArgv and an
-// environment VS Code has stripped of NODE_OPTIONS, which is why server.js
+// environment VSCode has stripped of NODE_OPTIONS, which is why server.js
 // passes the preload there. A worker given it in execArgv has the hook.
 const workerMain = path.join(tmp, 'worker-host.js');
 const workerExt = `${EXTENSIONS}/ms-toolsai.jupyter-2025.9.1/dist/extension.node.js`;
@@ -1204,7 +1204,7 @@ const throughLinker = (call, home) => {
     return [BIONIC_LINKER, [file, ...args], { ...rest[0], env: routedEnv(file, { home }) }, ...rest.slice(1)];
 };
 
-// The file is read as VS Code builds its settings from it: comments and trailing commas out, strings kept,
+// The file is read as VSCode builds its settings from it: comments and trailing commas out, strings kept,
 // the keys of the root object split at their dots into a tree in file order (so the dotted key, the key
 // written as an object under `vscode.antigravity` and the fully nested form all name the setting, and a
 // later key replaces what an earlier one made), and a file that does not parse turns nothing on.
@@ -1223,7 +1223,7 @@ for (const [label, text, on] of [
     ['a scalar where the parent should be, then the key', '{\n    "vscode": 1,\n    "vscode.antigravity.runEngine": true\n}\n', false],
     ['the key, then the same setting written false as an object', '{\n    "vscode.antigravity.runEngine": true,\n    "vscode.antigravity": { "runEngine": false }\n}\n', false],
     ['the key, then its first segment replaced by an empty object', '{\n    "vscode.antigravity.runEngine": true,\n    "vscode": {}\n}\n', false],
-    ['a dot inside a nested key, which VS Code does not split', '{\n    "vscode": { "antigravity.runEngine": true }\n}\n', false],
+    ['a dot inside a nested key, which VSCode does not split', '{\n    "vscode": { "antigravity.runEngine": true }\n}\n', false],
     ['brackets nested far past what a settings file holds', '{\n    "vscode.antigravity.runEngine": true,\n    "x": ' + '['.repeat(20000) + ']'.repeat(20000) + '\n}\n', false],
     ['a string broken across lines', '{\n    "a": "x\ny",\n    "vscode.antigravity.runEngine": true\n}\n', false],
     ['a file past a megabyte', '{\n    "vscode.antigravity.runEngine": true,\n    "x": "' + 'x'.repeat(1 << 20) + '"\n}\n', false],
@@ -1253,9 +1253,9 @@ for (const [label, text, on] of [
     const call = [engineIn(home), HUB_ARGS, SPAWN_OPTIONS];
     const got = spawnedUnder(call, { home });
     if (on) {
-        assert.strictEqual(got[0], BIONIC_LINKER, `${label}: VS Code reads the setting as on and the engine's hub was not started`);
+        assert.strictEqual(got[0], BIONIC_LINKER, `${label}: VSCode reads the setting as on and the engine's hub was not started`);
     } else {
-        assert.deepStrictEqual(got, call, `${label}: VS Code reads the setting as off and the engine's hub was started`);
+        assert.deepStrictEqual(got, call, `${label}: VSCode reads the setting as off and the engine's hub was started`);
         assert.strictEqual(fs.existsSync(path.join(home, '.vscode/antigravity-hub.json')), false, `${label}: a note was kept for an engine that was not started`);
     }
     checked++;
@@ -1838,8 +1838,8 @@ for (const [label, how, call, want] of [
     checked++;
 }
 
-// The gate's own reading, for the process monitor extension to compare with what VS Code shows: the file it
-// reads, and whether it reads the setting as on. A file VS Code reads with an error it works around (a missing
+// The gate's own reading, for the process monitor extension to compare with what VSCode shows: the file it
+// reads, and whether it reads the setting as on. A file VSCode reads with an error it works around (a missing
 // comma) is off here.
 {
     const GATE_MAIN = path.join(tmp, 'gate-main.js');
@@ -1926,7 +1926,7 @@ assert.strictEqual(
     "frame-ancestors 'self' http://127.0.0.1:* vscode-webview: vscode-file: https://*.vscode-cdn.net; report-uri https://example.test/r",
     'the policy that names vscode-webview: was not widened to this app\'s webview origin, or something else in it changed',
 );
-assert.strictEqual(hubRun.plainCsp, "frame-ancestors 'self'; report-uri https://example.test/r", 'a policy that does not ask for VS Code webviews was widened');
+assert.strictEqual(hubRun.plainCsp, "frame-ancestors 'self'; report-uri https://example.test/r", 'a policy that does not ask for VSCode webviews was widened');
 assert.strictEqual(hubRun.engineSawHost, `127.0.0.1:${hubRun.back}`, 'the engine saw a Host that is not its own');
 assert.ok(/^HTTP\/1\.1 101 /.test(hubRun.echo) && hubRun.echo.endsWith('PING'), 'a WebSocket upgrade did not tunnel through');
 assert.strictEqual(hubRun.afterExit, 'ECONNREFUSED', 'the relay kept answering after the engine ended');
@@ -2336,7 +2336,7 @@ setTimeout(() => done('still running'), 4000);
     }
     // The engine the extension host started has no parent to wait for it once the server that ran the host is
     // gone, so a server that exits on its own, or is stopped with SIGTERM as the app does, ends the engine in the
-    // note. The server has no handler for SIGTERM of its own (a VS Code server installs one only for its exit
+    // note. The server has no handler for SIGTERM of its own (a VSCode server installs one only for its exit
     // diagnostics): it dies of the signal at once and runs no exit handler, so the script gives it none either
     // and must leave it dying of the signal, not exiting with a code. The engine is made after the server has
     // started, so the end can only be the exit's or the signal's.

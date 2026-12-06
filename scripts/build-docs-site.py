@@ -44,7 +44,7 @@ PAGES = [
         "output": SITE / "guide.html",
         "title": "User guide",
         "description": (
-            "How to use VS Code: the editor, the terminal, extensions, Git and "
+            "How to use VSCode: the editor, the terminal, extensions, Git and "
             "SSH, on-demand toolchains, and what Android does not allow."
         ),
         "nav": "guide",
@@ -53,14 +53,14 @@ PAGES = [
         "source": ROOT / "docs/PRIVACY_POLICY.md",
         "output": SITE / "privacy-policy.html",
         "title": "Privacy policy",
-        "description": "What VS Code stores, what it sends, and to whom.",
+        "description": "What VSCode stores, what it sends, and to whom.",
         "nav": "privacy",
     },
     {
         "source": ROOT / "CHANGELOG.md",
         "output": SITE / "changelog.html",
         "title": "Release notes",
-        "description": "What changed in each release of VS Code.",
+        "description": "What changed in each release of VSCode.",
         # Not in the header: it has room for three links on a phone.
         "nav": "changelog",
     },
@@ -171,7 +171,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(page["title"])} | VS Code</title>
+<title>{html.escape(page["title"])} | VSCode</title>
 <meta name="description" content="{html.escape(page["description"])}">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0e1116">
@@ -188,7 +188,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
   <div class="wrap">
     <a class="brand" href="./">
       <img src="assets/vscode.png" alt="" width="128" height="128">
-      VS Code
+      VSCode
     </a>
     <nav class="site-nav" aria-label="Main">
 {nav}
@@ -211,7 +211,7 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
       <div>
         <a class="brand" href="./">
           <img src="assets/vscode.png" alt="" width="128" height="128">
-          VS Code
+          VSCode
         </a>
       </div>
       <nav class="footer-links" aria-label="Footer">
@@ -224,8 +224,8 @@ def shell(page: dict, body: str, entries: "list[tuple[str, str]]") -> str:
       </nav>
     </div>
     <p class="disclaimer">
-      VS Code is not affiliated with or endorsed by Microsoft Corporation.
-      "Visual Studio Code" and "VS Code" are trademarks of Microsoft. Built from
+      VSCode is not affiliated with or endorsed by Microsoft Corporation.
+      "Visual Studio Code" and "VSCode" are trademarks of Microsoft. Built from
       the MIT-licensed Code&nbsp;-&nbsp;OSS source code, and using the Open VSX
       extension registry rather than the Microsoft Marketplace.
     </p>

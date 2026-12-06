@@ -58,8 +58,8 @@
     "nodejsArtifactFeed"
   ],
   "set": {
-    "nameShort": "VS Code",
-    "nameLong": "VS Code",
+    "nameShort": "VSCode",
+    "nameLong": "VSCode",
     "applicationName": "vscode",
     "dataFolderName": ".vscode",
     "serverApplicationName": "vscode-server",

@@ -210,7 +210,7 @@ class WorkspaceTrustWiringTest {
     }
 
     @Test
-    fun `the editor server still starts without VS Code's own workspace trust`() {
+    fun `the editor server still starts without VSCode's own workspace trust`() {
         val server = File("src/main/assets/server.js").readText()
         assertEquals(1, Regex("""'--disable-workspace-trust',""").findAll(server).count()) {
             "the flag is what lets ESLint and Python activate in any folder; the app asks on its own side"

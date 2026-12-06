@@ -72,7 +72,7 @@ def git_head() -> str:
     The gap this closes was measured on a release draft: ten assets, and no way
     to tell which commit produced them. The tag had been moved, so reading it
     back answered for the new target rather than for the build, and this file
-    recorded VS Code's commit but never the app's. Recovering it took the run's
+    recorded VSCode's commit but never the app's. Recovering it took the run's
     headSha from the Actions API, which outlives neither the run nor the repo.
 
     The toplevel is compared rather than trusted, because `git rev-parse` walks
@@ -167,7 +167,7 @@ def resolved_entries() -> list[tuple[str, str, str]]:
 
 def collect() -> list[str]:
     lines = [
-        "# VS Code build manifest",
+        "# VSCode build manifest",
         "# What this build resolved. A record, not a lock -- see",
         "# scripts/write-build-manifest.py for why.",
         "",

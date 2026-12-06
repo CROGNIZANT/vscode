@@ -36,7 +36,7 @@ So two keys are added to each of those objects, taken from the parent:
 
 Not a patch under `patches/`: that directory is applied to the microsoft/vscode
 source with `git apply`, and js-debug is not in it. It arrives as a built
-extension the VS Code build downloads, so the edit belongs where the tree is
+extension the VSCode build downloads, so the edit belongs where the tree is
 assembled, in the same family as `patch-default-shell.py`.
 
 The edit is anchored on `ELECTRON_RUN_AS_NODE:"1"` inside an `env:{...}` that

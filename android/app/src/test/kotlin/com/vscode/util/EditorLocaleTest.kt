@@ -125,7 +125,7 @@ class EditorLocaleTest {
     }
 
     /**
-     * The name that leaves the app is VS Code's language id, not our bundle name.
+     * The name that leaves the app is VSCode's language id, not our bundle name.
      *
      * `_VSCODE_NLS_LANGUAGE` is not only what the workbench reports as
      * `vscode.env.language`: it is argument zero of `scanExtensions`, and the
@@ -137,17 +137,17 @@ class EditorLocaleTest {
      * extension's commands and settings were English.
      *
      * The eleven others are asserted too, because the mapping must not invent a
-     * difference where there is none: those bundle names already ARE VS Code ids.
+     * difference where there is none: those bundle names already ARE VSCode ids.
      */
     @Test
-    fun `Chinese announces the VS Code language id, and nothing else changes`() {
+    fun `Chinese announces the VSCode language id, and nothing else changes`() {
         assertEquals("zh-cn", EditorLocale.languageId("zh-hans"))
         assertEquals("zh-tw", EditorLocale.languageId("zh-hant"))
 
         for (same in listOf("cs", "de", "es", "fr", "it", "ja", "ko", "pl", "pt-br", "ru", "tr")) {
             assertEquals(
                 same, EditorLocale.languageId(same),
-                "`$same` is already the id VS Code uses; remapping it would send the " +
+                "`$same` is already the id VSCode uses; remapping it would send the " +
                     "extension scanner looking for a manifest nobody writes",
             )
         }

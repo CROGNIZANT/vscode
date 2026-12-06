@@ -12,7 +12,7 @@ set -euo pipefail
 # from the MIT source by .github/workflows/build-vscode-oss.yml, with this
 # repository's patches and branding applied before the build.
 #
-# The expensive part (cloning VS Code and running gulp) happens once per VS
+# The expensive part (cloning VSCode and running gulp) happens once per VS
 # Code version in that workflow, so a release or a local build only downloads and
 # checks the result. build.yml builds its own tree through codeoss-build.yml and
 # hands it here as VSCODE_OSS_URL, to be checked the same way.
@@ -556,7 +556,7 @@ echo "=== ripgrep ==="
 # packaged as lib*.so in jniLibs, which Android extracts into nativeLibraryDir
 # with execute permission. FirstRunSetup.setupRipgrepVscodeSymlink then symlinks
 # node_modules/@vscode/ripgrep-universal/bin/linux-arm64/rg at it, which is the
-# path VS Code's search service looks for. That path moved in 1.133 -- the
+# path VSCode's search service looks for. That path moved in 1.133 -- the
 # package used to be @vscode/ripgrep with a single bin/rg.
 #
 # libripgrep.so is gitignored, so this is its only source in a clean checkout:

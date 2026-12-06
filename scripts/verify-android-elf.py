@@ -69,7 +69,7 @@ ANDROID_INTERP = "/system/bin/linker64"
 #
 # Empty. The last entry, @microsoft/mxc-sdk's bin/arm64/lxc-exec, is removed by
 # build-vscode-oss.sh's Prune stage along with the rest of that directory, so
-# any glibc executable a VS Code bump brings in now fails the sweep.
+# any glibc executable a VSCode bump brings in now fails the sweep.
 FOREIGN_INTERP_ALLOWED = set()
 
 # Provided by the system on every supported device, so they never need bundling.
@@ -466,7 +466,7 @@ def alignment_sweep(root: pathlib.Path) -> int:
         return 1
     # An allowlist entry has to earn its place by winning for a real file.
     # Entries are paths inside a tree the app build does not build and fetches
-    # whole, so a VS Code bump can move or drop one without a word; the
+    # whole, so a VSCode bump can move or drop one without a word; the
     # entry then sits there waving through whatever later lands at that exact
     # path, which is the one thing the sweep is looking for. Reported after the
     # walk rather than at the entry, because only the whole walk knows what
@@ -481,7 +481,7 @@ def alignment_sweep(root: pathlib.Path) -> int:
     # examined and nothing about what they are, so 11.9 MiB of x86-64 ripgrep and
     # tgrep sat in an arm64 APK behind a reassuring number for as long as this
     # mode has existed. Naming them makes a new foreign-ABI payload visible on
-    # the build that first carries it, which is the VS Code bump that fetched it.
+    # the build that first carries it, which is the VSCode bump that fetched it.
     for path, why in skipped:
         print(f"  skip   {path} ({why})")
     stale_note = ""

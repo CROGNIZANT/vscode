@@ -6,7 +6,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Shared helper for instrumented tests that need the VS Code server to be running.
+ * Shared helper for instrumented tests that need the VSCode server to be running.
  *
  * Provides:
  * - [markSetupComplete] writes the setup version and package timestamp prefs so

@@ -767,7 +767,7 @@ function textBox(page, { value = '', className = 'input', tagName = 'TEXTAREA', 
  * shorter, or the whole text if it changed in place; and the terminal's own
  * blur handler, which empties the textarea, and its keyup handler, which
  * gives the textarea the focus for any key but a modifier. A key the
- * workbench takes (`workbench`, as VS Code's custom key handler does for a
+ * workbench takes (`workbench`, as VSCode's custom key handler does for a
  * command it keeps from the shell, which it is asked again for the keyup)
  * goes no further. Ctrl and a letter is sent as its control code and Alt and a key as Esc then the key. `sent` is what reaches the shell.
  */

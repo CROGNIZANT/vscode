@@ -880,7 +880,7 @@ class SafReconcileDeletionsTest {
 
     @Test
     fun `the record is kept beside the mirror, not inside it`() {
-        // Anything inside the mirror is inside the folder VS Code opens: it shows up in
+        // Anything inside the mirror is inside the folder VSCode opens: it shows up in
         // the explorer, in search, and in the write-back's own event stream.
         deviceFolderHolding("a.txt" to "kept")
         sync()

@@ -35,7 +35,7 @@ import java.io.File
  * is never created, so no entry can be built for it, so its id fell out of the
  * record. Nothing is visible on that upgrade, because the user's own copy
  * carries the entry. It becomes visible one upgrade later: they uninstall their
- * copy, VS Code removes the entry and the directory together, and the next
+ * copy, VSCode removes the entry and the directory together, and the next
  * upgrade unpacks the bundled version, finds no entry, no dropped entry, and no
  * record of ever having bundled the id, so it lists it again and the uninstall
  * is undone.
@@ -185,7 +185,7 @@ class BundledIdRecordTest {
         stageTheirNewerInstall()
         extractBundledExtensions()
 
-        // VS Code removes the entry and the directory together.
+        // VSCode removes the entry and the directory together.
         assertTrue(File(extensionsDir, theirsDir).deleteRecursively(), "could not remove their copy")
         manifestFile.writeText("[]")
 

@@ -133,10 +133,10 @@ class TruncatedRepairRetryTest {
      * else; any other text after the first line is theirs ([a bashrc the person wrote after our first line is
      * left as it is]).
      */
-    private val cutShort = "# VS Code bash configuration\n# >>> vscode prompt v4 >>>\n# PROMPT_COMMAND computes"
+    private val cutShort = "# VSCode bash configuration\n# >>> vscode prompt v4 >>>\n# PROMPT_COMMAND computes"
 
     /** The first line, and a text of the person's own after it: the same shape, and not ours to replace. */
-    private val theirs = "# VS Code bash configuration\nPROJECTS_DIR=\$HOME/code\nalias ll='ls -l'\n"
+    private val theirs = "# VSCode bash configuration\nPROJECTS_DIR=\$HOME/code\nalias ll='ls -l'\n"
 
     /**
      * The header proves a cut-short copy of ours only when nothing follows it but the beginning of what this
@@ -181,7 +181,7 @@ class TruncatedRepairRetryTest {
     /** Longer or shorter, a cut of the unfenced prompt v1.0.0 wrote is still a copy of ours. */
     @Test
     fun `a cut of the prompt v1_0_0 wrote is repaired as well`() {
-        val own = "# VS Code bash configuration\n# Prompt via PROMPT_COMMAND (readline can't show PS1 on pipe stdin)\n__vscode_prompt() {\n    local dir=\"\$PWD\"\n"
+        val own = "# VSCode bash configuration\n# Prompt via PROMPT_COMMAND (readline can't show PS1 on pipe stdin)\n__vscode_prompt() {\n    local dir=\"\$PWD\"\n"
         bashrc.writeText(own)
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
@@ -230,7 +230,7 @@ class TruncatedRepairRetryTest {
      */
     @Test
     fun `the copy kept aside holds the bytes of the file`() {
-        val stock = ("# VS Code bash configuration\n" + PROMPT_BLOCK).toByteArray()
+        val stock = ("# VSCode bash configuration\n" + PROMPT_BLOCK).toByteArray()
         val arrow = stock.indices.first { stock[it] == 0xE2.toByte() && stock[it + 1] == 0x86.toByte() }
         val own = stock.copyOf(arrow + 2)
         bashrc.writeBytes(own)
@@ -267,8 +267,8 @@ class TruncatedRepairRetryTest {
      */
     @Test
     fun `a second repair keeps the text an earlier one set aside`() {
-        val first = "# VS Code bash configuration\n# >>> vscode prompt"
-        val second = "# VS Code bash configuration\n# >>> vscode prompt v4 >>>"
+        val first = "# VSCode bash configuration\n# >>> vscode prompt"
+        val second = "# VSCode bash configuration\n# >>> vscode prompt v4 >>>"
         val aside = File(filesDir, "home/.vscode/bashrc.before-repair")
         bashrc.writeText(first)
         FirstRunSetup(context).repairTruncatedSetupFiles()
@@ -285,8 +285,8 @@ class TruncatedRepairRetryTest {
     @Test
     fun `an earlier text moves to a free name when the name of its time is taken`() {
         val aside = File(filesDir, "home/.vscode/bashrc.before-repair")
-        val first = "# VS Code bash configuration\n# >>> vscode prompt"
-        val second = "# VS Code bash configuration\n# >>> vscode prompt v4 >>>"
+        val first = "# VSCode bash configuration\n# >>> vscode prompt"
+        val second = "# VSCode bash configuration\n# >>> vscode prompt v4 >>>"
         bashrc.writeText(first)
         FirstRunSetup(context).repairTruncatedSetupFiles()
         val taken = File(aside.path + "." + aside.lastModified()).apply { writeText("held by an earlier move") }
@@ -348,7 +348,7 @@ class TruncatedRepairRetryTest {
 
     @Test
     fun `a header with nothing after it is replaced with no copy kept`() {
-        bashrc.writeText("# VS Code bash configuration\n")
+        bashrc.writeText("# VSCode bash configuration\n")
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -375,7 +375,7 @@ class TruncatedRepairRetryTest {
     /** The same cut after the first block: the header was written and the rest of the text was not. */
     @Test
     fun `a header followed by NUL bytes is replaced with no copy kept`() {
-        bashrc.writeBytes("# VS Code bash configuration\n".toByteArray() + ByteArray(200))
+        bashrc.writeBytes("# VSCode bash configuration\n".toByteArray() + ByteArray(200))
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
 
@@ -420,7 +420,7 @@ class TruncatedRepairRetryTest {
     @ParameterizedTest
     @ValueSource(ints = [0, 1, 2])
     fun `a cut of the prompt an earlier release wrote is repaired too`(index: Int) {
-        val whole = "# VS Code bash configuration\n".toByteArray() + LEGACY_PROMPT_BLOCKS[index].toByteArray(Charsets.ISO_8859_1)
+        val whole = "# VSCode bash configuration\n".toByteArray() + LEGACY_PROMPT_BLOCKS[index].toByteArray(Charsets.ISO_8859_1)
         val own = whole.copyOf(whole.size / 2)
         bashrc.writeBytes(own)
 
@@ -526,7 +526,7 @@ class TruncatedRepairRetryTest {
         File(filesDir, "usr/lib/node_modules/npm/bin").mkdirs()
         File(filesDir, "usr/lib/node_modules/npm/bin/npm-cli.js").writeText("//")
 
-        val header = "# VS Code bash configuration\n"
+        val header = "# VSCode bash configuration\n"
         bashrc.writeText(header)
         val blocker = block(bashrc)
         val setup = FirstRunSetup(context)
@@ -646,7 +646,7 @@ class TruncatedRepairRetryTest {
         val target = File(filesDir, "dotfiles/bashrc").apply { parentFile.mkdirs() }
         val ours = ownBashrcText(target)
         val cut = ours.substring(0, ours.indexOf("export PROJECTS_DIR") / 2)
-        assertTrue(cut.startsWith("# VS Code bash configuration\n# >>>"), "the cut does not reach the prompt block")
+        assertTrue(cut.startsWith("# VSCode bash configuration\n# >>>"), "the cut does not reach the prompt block")
         target.writeText(cut)
 
         FirstRunSetup(context).repairTruncatedSetupFiles()
@@ -659,7 +659,7 @@ class TruncatedRepairRetryTest {
     @Test
     fun `a linked bashrc that is only the header is still rewritten through the link`() {
         val target = File(filesDir, "dotfiles/bashrc").apply { parentFile.mkdirs() }
-        target.writeText("# VS Code bash configuration\n")
+        target.writeText("# VSCode bash configuration\n")
         Files.createSymbolicLink(bashrc.toPath(), target.toPath())
 
         FirstRunSetup(context).repairTruncatedSetupFiles()

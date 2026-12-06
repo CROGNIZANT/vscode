@@ -46,7 +46,7 @@ import org.junit.jupiter.api.Test
  * The app's other exit, `AndroidBridge.openExternalUrl`, now agrees with it. It
  * used to disagree: an allow-list there permitted `https:`, `mailto:` and `http:`
  * to localhost only, so the same click on the same URL opened or silently did
- * nothing depending on whether VS Code routed it as a navigation or through
+ * nothing depending on whether VSCode routed it as a navigation or through
  * `window.open`. The list is gone (see `UrlAllowlistWiringTest`, which now pins
  * its absence) and the two exits answer the same way.
  *

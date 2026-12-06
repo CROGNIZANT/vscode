@@ -199,8 +199,8 @@ class SetupFailureCauseTest {
                 "bin/some/very/deep/nested/directory/structure/rg: " +
                 "open failed: ENOSPC (No space left on device)"
         assertTrue(serverMsg.length > FirstRunSetup.DETAIL_LIMIT)
-        val serverFailure = FirstRunSetup.describeFailure("Extracting VS Code Server…", IOException(serverMsg))
-        assertEquals("Extracting VS Code Server", serverFailure.step)
+        val serverFailure = FirstRunSetup.describeFailure("Extracting VSCode Server…", IOException(serverMsg))
+        assertEquals("Extracting VSCode Server", serverFailure.step)
         assertTrue(
             serverFailure.detail.endsWith(": open failed: ENOSPC (No space left on device)") ||
                 serverFailure.detail.endsWith(": ENOSPC (No space left on device)"),
@@ -209,7 +209,7 @@ class SetupFailureCauseTest {
         assertTrue(serverFailure.detail.contains("…"))
 
         val singleColonMsg = "could not unpack vscode-reh: " + "x".repeat(FirstRunSetup.DETAIL_LIMIT)
-        val singleColonFailure = FirstRunSetup.describeFailure("Extracting VS Code Server…", IOException(singleColonMsg))
+        val singleColonFailure = FirstRunSetup.describeFailure("Extracting VSCode Server…", IOException(singleColonMsg))
         assertTrue(
             singleColonFailure.detail.startsWith("IOException: could not unpack vscode-reh: "),
             "a message with a single colon and an overlong tail must not slice the step name: ${singleColonFailure.detail}",

@@ -419,7 +419,7 @@ private val CREDENTIAL_PATHS_IN_HOME = listOf(
  * The open folder as a resource root, or null if publishing it would publish
  * something that must stay unreadable.
  *
- * The workspace has to be a root: VS Code's own `localResourceRoots` includes
+ * The workspace has to be a root: VSCode's own `localResourceRoots` includes
  * it, and without it a markdown preview cannot show an image sitting next to
  * the file being previewed. It cannot be a *static* root, because the user
  * chooses it: opening the home directory would publish the SSH key, which is
@@ -1460,13 +1460,13 @@ class VSCodeWebViewClient(
     }
 
     /**
-     * Intercepts requests to VS Code CDN domains and redirects them to the local server.
+     * Intercepts requests to VSCode CDN domains and redirects them to the local server.
      * On the app's own loopback origin it answers the secret storage key request and
      * the translated interface bundles itself, and leaves the rest to the server.
      *
-     * VS Code's web client has hardcoded CDN URLs (e.g. *.vscode-cdn.net) for webview
+     * VSCode's web client has hardcoded CDN URLs (e.g. *.vscode-cdn.net) for webview
      * content, extension resources, etc. Since we run offline on localhost, we rewrite
-     * these to fetch from the local VS Code Server instead.
+     * these to fetch from the local VSCode Server instead.
      *
      * CDN path format:  /{quality}/{commit}/{path}
      * Local path format: /{quality}-{commit}/static/{path}
@@ -1633,7 +1633,7 @@ class VSCodeWebViewClient(
     }
 
     /**
-     * Carries the URL, because this is the only notice Kotlin gets when VS Code
+     * Carries the URL, because this is the only notice Kotlin gets when VSCode
      * switches folders on its own: it navigates this WebView without going
      * through us, so the URL is the only truthful record of the open workspace.
      *
@@ -1820,7 +1820,7 @@ class VSCodeWebViewClient(
 
     companion object {
         private const val TAG = "WebViewClient"
-        /** VS Code assets are versioned by commit hash: safe to cache forever. */
+        /** VSCode assets are versioned by commit hash: safe to cache forever. */
         private const val CACHE_IMMUTABLE = "public, max-age=31536000, immutable"
 
         /**
@@ -2372,7 +2372,7 @@ class VSCodeWebViewClient(
          * Handles three types of *.vscode-cdn.net requests:
          * 1. main.vscode-cdn.net: Microsoft resources → empty JSON
          * 2. *.vscode-resource.vscode-cdn.net: extension webview resources → local file or 404
-         * 3. HASH.vscode-cdn.net: VS Code static assets → rewrite to localhost
+         * 3. HASH.vscode-cdn.net: VSCode static assets → rewrite to localhost
          *
          * [connectionToken] is asked rather than read once by the caller, because
          * the third arm waits for it, for up to [tokenWaitMs]: a parameter only so
@@ -2754,7 +2754,7 @@ class VSCodeWebViewClient(
                     return notFound("Access denied")
                 }
                 // Local file resource: serve directly from filesystem.
-                // Both "file" and "vscode-remote" schemes use local paths in VS Code
+                // Both "file" and "vscode-remote" schemes use local paths in VSCode
                 // since the server runs on the same device.
                 // Through resourceOutcome so the decision is a value rather than a
                 // log line. Refusing and serving both end in a WebResourceResponse,

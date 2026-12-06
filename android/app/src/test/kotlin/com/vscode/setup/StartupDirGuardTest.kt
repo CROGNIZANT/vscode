@@ -23,7 +23,7 @@ import java.io.File
 /**
  * That `.bashrc` moves a shell only when nobody chose where it should start.
  *
- * bash runs `.bashrc` for every interactive shell, including the ones VS Code
+ * bash runs `.bashrc` for every interactive shell, including the ones VSCode
  * started in a directory it picked, so the unguarded `cd` that used to end the
  * file overrode the folder right-clicked in the explorer, an extension's
  * `createTerminal({cwd})`, the `terminal.integrated.cwd` setting, and the
@@ -116,7 +116,7 @@ class StartupDirGuardTest {
 
         assertEquals(
             workspace.canonicalPath, endsUpIn(workspace),
-            "the shell was moved out of the directory VS Code started it in, which " +
+            "the shell was moved out of the directory VSCode started it in, which " +
                 "is what the explorer's Open in Integrated Terminal relies on",
         )
     }
@@ -174,7 +174,7 @@ class StartupDirGuardTest {
      */
     private fun writeLegacyBashrc(): ByteArray {
         val text = """
-            # VS Code bash configuration
+            # VSCode bash configuration
 
             export PROJECTS_DIR='${projects.path}'
             alias ll='ls -la'
@@ -227,7 +227,7 @@ class StartupDirGuardTest {
     @Test
     fun `a device on the v1 block is moved to v2`() {
         val text = """
-            # VS Code bash configuration
+            # VSCode bash configuration
 
             export PROJECTS_DIR='${projects.path}'
 

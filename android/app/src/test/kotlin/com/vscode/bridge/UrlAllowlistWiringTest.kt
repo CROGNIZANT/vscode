@@ -30,11 +30,11 @@ import org.junit.jupiter.params.provider.ValueSource
  * lookalike host slipping past. That was careful work against the wrong
  * requirement.
  *
- * VS Code is a development environment and everything has to be reachable. The
+ * VSCode is a development environment and everything has to be reachable. The
  * list refused the work the app exists for, and it did so asymmetrically, which
  * is how it was found: `http://192.168.1.50:5173` opened when followed as a link,
  * because `VSCodeWebViewClient.shouldOverrideUrlLoading` has never filtered
- * anything, and was silently dropped when VS Code sent the same click through
+ * anything, and was silently dropped when VSCode sent the same click through
  * `window.open`, which `MainActivity` relays to `openExternalUrl`. Same gesture,
  * same URL, two outcomes, one of them saying nothing at all.
  *

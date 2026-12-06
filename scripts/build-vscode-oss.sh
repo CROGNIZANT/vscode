@@ -6,7 +6,7 @@ set -euo pipefail
 # Two ways in, and they are not interchangeable. build-vscode-oss.yml runs this
 # directly on an arm64 runner with nothing mounted, so every path here has to
 # resolve from the script's own location. Locally it runs inside the image from
-# docker/codeoss-build.Dockerfile, which supplies the Node from VS Code's .nvmrc
+# docker/codeoss-build.Dockerfile, which supplies the Node from VSCode's .nvmrc
 # and the native toolchain.
 #
 # ⚠️ A reused work volume is faster and lies. It carries the previous run's
@@ -322,7 +322,7 @@ du -sh node_modules remote/node_modules 2>/dev/null | sed 's/^/  /'
 # outcome. Before Branding because that stage's restore list must not name this
 # file (see the note there).
 step "Callback page"
-# The OAuth callback page carries the VS Code logo as a base64 PNG on a single
+# The OAuth callback page carries the VSCode logo as a base64 PNG on a single
 # 150 KB line of CSS. That page is rendered by the user's own browser at the
 # end of every extension sign-in, so the image is redistributed and displayed
 # rather than merely present.
@@ -432,7 +432,7 @@ for key in ("nameLong", "applicationName", "urlProtocol"):
 PY
 
     # gulpfile.reh.ts's packageTask copies these four into the reh-web package as
-    # they are. Upstream they are Microsoft's VS Code icon and name, which must not
+    # they are. Upstream they are Microsoft's VSCode icon and name, which must not
     # travel with this app. The filenames are fixed by that same gulp task.
     #
     # Fatal, not a warning. "Keeping upstream" here means shipping Microsoft's
@@ -459,7 +459,7 @@ PY
     if [ ! -f "$BRANDING/workbench/code-icon.svg" ] || [ ! -f "$BRANDING/workbench/letterpress.svg" ]; then
         echo "  ERROR: $BRANDING/workbench is incomplete" >&2
         echo "  code-icon.svg is the titlebar mark and letterpress.svg the empty-editor" >&2
-        echo "  watermark. Upstream's are the VS Code logo, which is copyrighted and" >&2
+        echo "  watermark. Upstream's are the VSCode logo, which is copyrighted and" >&2
         echo "  cannot travel in this APK. Both files are required." >&2
         exit 1
     fi
@@ -477,7 +477,7 @@ PY
         local src="$1" dest="$2"
         if [ ! -f "$SRC/$dest" ]; then
             echo "  ERROR: $dest is not in this source tree" >&2
-            echo "  Upstream renamed or moved it. Copying over it would leave the VS Code" >&2
+            echo "  Upstream renamed or moved it. Copying over it would leave the VSCode" >&2
             echo "  logo in the bundle and write a stray file nothing reads. Point this" >&2
             echo "  line at the new path, or drop it if the artwork is gone." >&2
             exit 1
@@ -1039,7 +1039,7 @@ if [ ! -f "$WORKBENCH_CSS" ]; then
 fi
 cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 
-/* VS Code: Mobile-friendly hamburger menu overrides */
+/* VSCode: Mobile-friendly hamburger menu overrides */
 .menubar-menu-items-holder { min-width: 280px !important; }
 .monaco-menu .monaco-action-bar.vertical .action-item { min-height: 44px !important; }
 .monaco-menu .monaco-action-bar.vertical .action-menu-item { height: auto !important; min-height: 44px !important; }
@@ -1067,7 +1067,7 @@ cat >> "$WORKBENCH_CSS" << 'CSSEOF'
 .settings-editor .setting-item-control.select-container,
 .settings-editor .setting-item-control select { max-width: 100%; }
 CSSEOF
-grep -q "VS Code: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
+grep -q "VSCode: Mobile-friendly" "$WORKBENCH_CSS" || { echo "  ERROR: append did not land" >&2; exit 1; }
 echo "  appended mobile menu overrides to workbench.css"
 
 step "Debug adapter"
@@ -1080,7 +1080,7 @@ step "Debug adapter"
 #
 # Here rather than in patches/, because that directory is applied to the
 # microsoft/vscode source with `git apply` and js-debug is not in it: it arrives
-# as a built extension the VS Code build downloads. Same family as
+# as a built extension the VSCode build downloads. Same family as
 # patch-default-shell.py, which rewrites another downloaded artifact's idea of
 # where the system is.
 python3 "$SCRIPT_DIR/patch-js-debug-env.py" "$OUT"
@@ -1151,10 +1151,10 @@ def check(label, ok, detail=""):
 # product.json's own branding is checked by verify-server-tree.py, which runs on
 # both sides of the pivot. What is left here needs the branding directory, so it
 # can only run at build time.
-check("manifest.json is branded", manifest.get("name") == "VS Code",
+check("manifest.json is branded", manifest.get("name") == "VSCode",
       f"name = {manifest.get('name')!r}")
 
-# Locks the key set. A VS Code bump that adds, drops or renames a product.json
+# Locks the key set. A VSCode bump that adds, drops or renames a product.json
 # key has to be looked at deliberately; silently inheriting one is how a CDN
 # URL or a telemetry endpoint slips back in.
 keys = sorted(product)
@@ -1193,7 +1193,7 @@ PY
     # The artwork inside the workbench bundle, held to the same bar, and this is
     # the half that was missing. resources/server was checked and the workbench
     # was not, so a build that produced upstream's code-icon.svg (559 bytes, the
-    # VS Code mark) passed Verify green while the Branding stage printed the path
+    # VSCode mark) passed Verify green while the Branding stage printed the path
     # as branded. That shipped once, and the only thing that noticed was a person
     # looking at the editor.
     #

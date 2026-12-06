@@ -1,5 +1,5 @@
 /**
- * VS Code Process Monitor
+ * VSCode Process Monitor
  *
  * Scans /proc to count and classify the processes this app's uid owns, marks
  * the language servers among them idle once their CPU time has sat still, and

@@ -355,7 +355,7 @@ internal class ToolchainHttpDownloader(private val manager: ToolchainManager) {
                 conn.connectTimeout = HTTP_TIMEOUT_MS
                 conn.readTimeout = HTTP_TIMEOUT_MS
                 conn.instanceFollowRedirects = false
-                conn.setRequestProperty("User-Agent", "VS Code")
+                conn.setRequestProperty("User-Agent", "VSCode")
                 conn.setRequestProperty("Accept-Encoding", "identity")
                 requestHeaders.forEach { (name, value) -> conn.setRequestProperty(name, value) }
 
@@ -507,7 +507,7 @@ internal class ToolchainHttpDownloader(private val manager: ToolchainManager) {
             conn.readTimeout = HTTP_TIMEOUT_MS
             conn.instanceFollowRedirects = false
             conn.requestMethod = "HEAD"
-            conn.setRequestProperty("User-Agent", "VS Code")
+            conn.setRequestProperty("User-Agent", "VSCode")
             val code = conn.responseCode
             return when {
                 code in 300..399 ->
@@ -553,7 +553,7 @@ internal class ToolchainHttpDownloader(private val manager: ToolchainManager) {
             conn.readTimeout = HTTP_TIMEOUT_MS
             conn.instanceFollowRedirects = false
             conn.requestMethod = "HEAD"
-            conn.setRequestProperty("User-Agent", "VS Code")
+            conn.setRequestProperty("User-Agent", "VSCode")
             val code = conn.responseCode
             return when {
                 code in 200..399 -> true

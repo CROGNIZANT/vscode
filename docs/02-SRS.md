@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS)
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 **Standard Reference**: IEEE 830 (adapted)
@@ -11,11 +11,11 @@
 
 ### 1.1 Purpose
 
-This document specifies the functional and non-functional requirements for VS Code, a port of Visual Studio Code to Android. It serves as the contract between product vision and implementation.
+This document specifies the functional and non-functional requirements for VSCode, a port of Visual Studio Code to Android. It serves as the contract between product vision and implementation.
 
 ### 1.2 Scope
 
-VS Code is a standalone Android application that runs VS Code locally on Android devices. It consists of a Kotlin native shell, a WebView-based VS Code frontend, and a Node.js-based VS Code server backend.
+VSCode is a standalone Android application that runs VSCode locally on Android devices. It consists of a Kotlin native shell, a WebView-based VSCode frontend, and a Node.js-based VSCode server backend.
 
 ### 1.3 Definitions
 
@@ -27,15 +27,15 @@ See [Glossary](./11-GLOSSARY.md).
 
 ### 2.1 Product Perspective
 
-VS Code is a standalone Android application that brings VS Code to mobile devices. It is built from [Code - OSS](https://github.com/microsoft/vscode) (the MIT-licensed VS Code source) directly: `scripts/build-vscode-oss.sh` clones that source at the commit pinned in `VSCODE_COMMIT` (the tag it belonged to is recorded in `VSCODE_VERSION`), applies the unified diffs in `patches/`, and builds the `vscode-reh-web-linux-arm64` target, which serves the workbench over HTTP and WebSocket. VS Code adds a native Android shell (Kotlin) that hosts the VS Code web client in a WebView and manages a bundled Node.js process that runs the VS Code server, all on localhost.
+VSCode is a standalone Android application that brings VSCode to mobile devices. It is built from [Code - OSS](https://github.com/microsoft/vscode) (the MIT-licensed VSCode source) directly: `scripts/build-vscode-oss.sh` clones that source at the commit pinned in `VSCODE_COMMIT` (the tag it belonged to is recorded in `VSCODE_VERSION`), applies the unified diffs in `patches/`, and builds the `vscode-reh-web-linux-arm64` target, which serves the workbench over HTTP and WebSocket. VSCode adds a native Android shell (Kotlin) that hosts the VSCode web client in a WebView and manages a bundled Node.js process that runs the VSCode server, all on localhost.
 
 Building from source rather than adapting a pre-built server is a licence constraint, not a preference: the server artifact on Microsoft's update CDN is published under terms that do not permit modifying and redistributing it, so `scripts/verify-server-tree.py` fails any tree whose `LICENSE.txt` is not the MIT one. [code-server](https://github.com/coder/code-server) was evaluated as a base and is not used; none of its patches are carried here.
 
-VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actual VS Code codebase running locally on the device.
+VSCode is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actual VSCode codebase running locally on the device.
 
 ### 2.2 Product Functions (High-Level)
 
-1. **Code Editing**: Full VS Code Workbench with Monaco Editor
+1. **Code Editing**: Full VSCode Workbench with Monaco Editor
 2. **Extension Support**: Install and run extensions from Open VSX
 3. **Integrated Terminal**: Bash shell with Node.js, Python, and Git
 4. **Mobile UX**: Extra Key Row, clipboard bridge, touch optimization
@@ -45,7 +45,7 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 ### 2.3 User Characteristics
 
 - **Primary users**: Software developers who code on Android devices (phone or tablet)
-- **Technical level**: Intermediate to advanced (familiar with VS Code, terminal, git)
+- **Technical level**: Intermediate to advanced (familiar with VSCode, terminal, git)
 - **Usage context**: Commuting, traveling, or using Android as primary dev device
 - See [PRD § User Personas](./01-PRD.md#5-user-personas) for detailed profiles
 
@@ -61,11 +61,11 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 
 | Assumption | Impact if Wrong |
 |-----------|----------------|
-| Android WebView (Chrome 125+) supports all VS Code UI features | May need to bundle Chromium (~100MB more) |
+| Android WebView (Chrome 125+) supports all VSCode UI features | May need to bundle Chromium (~100MB more) |
 | Termux Node.js patches apply to current LTS | May need to create patches from scratch |
 | Open VSX has sufficient extension coverage | Users may be frustrated by missing extensions |
-| The diffs in `patches/` keep applying across VS Code updates | Rebase effort increases significantly |
-| 4GB RAM devices can run VS Code server + WebView | May need to raise minimum requirement |
+| The diffs in `patches/` keep applying across VSCode updates | Rebase effort increases significantly |
+| 4GB RAM devices can run VSCode server + WebView | May need to raise minimum requirement |
 | Google Play Store allows .so-bundled binaries | Need alternative distribution (GitHub, F-Droid) |
 | Google Play accepts a terminal that runs user-built programs through the system linker, as the Termux build on Play does | Confine the exec interceptor to sideloaded installs, or remove it, and keep GitHub as the distribution for that capability |
 
@@ -77,7 +77,7 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 
 | ID | Requirement | Priority | Milestone |
 |----|------------|----------|-----------|
-| FR-EDIT-01 | System SHALL render VS Code Workbench UI in Android WebView | P0 | M1 |
+| FR-EDIT-01 | System SHALL render VSCode Workbench UI in Android WebView | P0 | M1 |
 | FR-EDIT-02 | System SHALL support Monaco Editor features: syntax highlighting, multi-cursor, auto-complete, code folding | P0 | M1 |
 | FR-EDIT-03 | System SHALL support opening, editing, and saving text files | P0 | M1 |
 | FR-EDIT-04 | System SHALL support multiple editor tabs with tab management | P0 | M1 |
@@ -95,7 +95,7 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 | FR-FS-02 | System SHALL support create, rename, delete, move operations on files and folders | P0 | M1 |
 | FR-FS-03 | System SHALL default the workspace to `filesDir/projects`, internal storage, on a new install, and SHALL keep `getExternalFilesDir(null)/projects` for an install that already has that directory or whose `~/projects` link points there (`Environment.getProjectsDir`), except on Android 10, where it never follows that directory because any app holding the storage permission can create it there. Shared storage cannot hold a symbolic link, which broke `npm install` there. Both are app-private in the sense that matters here, no storage permission reaches either; both are wiped by Clear Data, and the shared-storage one is reachable over MTP on some devices | P0 | M0 |
 | FR-FS-04 | System SHALL support opening folders as workspace root | P0 | M1 |
-| FR-FS-05 | System SHALL support multi-root workspaces. A `.code-workspace` opens, survives a relaunch and is written back when it sits in a device folder (`workbenchTarget`, `workbenchUrl`, `MainActivity`). Two limits are deliberate and neither is a defect to file: the Android picker cannot select one, because it is `ACTION_OPEN_DOCUMENT_TREE` and that returns a directory only; and roots spanning two device folders are not synchronised simultaneously, because exactly one folder is watched at a time (`watchedSafFolder`, `SafSyncEngine.startWatching`). A root outside any copied device folder does not resolve, and the workbench draws it in the warning colour with a `!`; a root inside a second previously copied device folder resolves in `saf-mirrors/`, so `MainActivity` shows `saf_workspace_multiple_folders` once per workspace generation when `publishWorkspaceRoots` spans two or more device-folder copies, telling the user that edits in the unwatched copies stay inside VS Code until those folders are opened directly. This row read as unqualified until 2026-08-30, when the shell could not name a workspace at all | P2 | M2 |
+| FR-FS-05 | System SHALL support multi-root workspaces. A `.code-workspace` opens, survives a relaunch and is written back when it sits in a device folder (`workbenchTarget`, `workbenchUrl`, `MainActivity`). Two limits are deliberate and neither is a defect to file: the Android picker cannot select one, because it is `ACTION_OPEN_DOCUMENT_TREE` and that returns a directory only; and roots spanning two device folders are not synchronised simultaneously, because exactly one folder is watched at a time (`watchedSafFolder`, `SafSyncEngine.startWatching`). A root outside any copied device folder does not resolve, and the workbench draws it in the warning colour with a `!`; a root inside a second previously copied device folder resolves in `saf-mirrors/`, so `MainActivity` shows `saf_workspace_multiple_folders` once per workspace generation when `publishWorkspaceRoots` spans two or more device-folder copies, telling the user that edits in the unwatched copies stay inside VSCode until those folders are opened directly. This row read as unqualified until 2026-08-30, when the shell could not name a workspace at all | P2 | M2 |
 | FR-FS-06 | System SHOULD support accessing files from external storage via SAF | P2 | M4 |
 | FR-FS-07 | System SHALL handle file watching for external changes | P1 | M1 |
 
@@ -144,7 +144,7 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 | FR-MUX-02 | Extra Key Row Ctrl/Alt keys SHALL act as toggles (tap to activate, tap again to deactivate) | P1 | M2 |
 | FR-MUX-03 | System SHALL inject key events from Extra Key Row into WebView | P1 | M2 |
 | FR-MUX-04 | Extra Key Row SHALL show/hide based on soft keyboard visibility | P1 | M2 |
-| FR-MUX-05 | System SHALL bridge Android clipboard to VS Code clipboard service | P1 | M2 |
+| FR-MUX-05 | System SHALL bridge Android clipboard to VSCode clipboard service | P1 | M2 |
 | FR-MUX-06 | Android back sends the app to the background, and nothing else. It does not close a panel or a dialog first: `MainActivity.setupBackNavigation` asks the page nothing, because no patch, bundled extension or injected script ever installed a page-side handler to answer. Esc on the extra key row is what dismisses editor UI | P1 | M2 |
 | FR-MUX-07 | System SHALL support portrait and landscape orientations | P1 | M2 |
 | FR-MUX-08 | System SHALL support split-screen / multi-window mode | P2 | M2 |
@@ -162,9 +162,9 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 | FR-DEV-04a | System SHALL bundle tmux in APK as a standalone tool. The editor's terminals are not wrapped in it: the default profile `FirstRunSetup` writes points at bash, and each terminal spawns bash directly through node-pty on a real PTY. The phantom-process saving comes from running the Extension Host and ptyHost as `worker_thread`s | P1 | M1 |
 | FR-DEV-05 | System SHALL deliver Ruby, Java 25, C/C++ and Codex toolchains as on-demand asset packs. Delivery is not Play-only: `ToolchainManager` reads the installing package name and, for any install that did not come from Play, downloads the same toolchains as ZIPs over HTTPS from this project's GitHub Releases, verified against a published sha256 manifest | P2 | M3 |
 | FR-DEV-06 | A package manager CLI (`vscode pkg`) is not built. No such command exists in the app or on the device; additional packages are the user's own business through the terminal. The design it would start from is `docs/04-TECHNICAL_SPEC.md` §8, and it sits on the post-release roadmap | P2 | Post-release |
-| FR-DEV-07 | Prompting for a toolchain by file type is out of scope: nothing watches which files are opened. Discovery is by the welcome walkthrough, which names Ruby, Java 25 and C/C++ and points at the picker, and by the title bar's Run button, which offers the toolchain a Ruby, Java, C or C++ file needs when it is missing, on a tap and not by watching files. The picker is also reachable from the app icon's **Manage toolchains** shortcut and from the **VS Code: Manage Toolchains** command | P3 | M3 |
+| FR-DEV-07 | Prompting for a toolchain by file type is out of scope: nothing watches which files are opened. Discovery is by the welcome walkthrough, which names Ruby, Java 25 and C/C++ and points at the picker, and by the title bar's Run button, which offers the toolchain a Ruby, Java, C or C++ file needs when it is missing, on a tap and not by watching files. The picker is also reachable from the app icon's **Manage toolchains** shortcut and from the **VSCode: Manage Toolchains** command | P3 | M3 |
 | FR-DEV-08 | System SHALL provide Language Picker UI during first-run for selecting toolchains to install | P1 | M3 |
-| FR-DEV-09 | System SHALL allow installing additional toolchains later from the app icon's **Manage toolchains** launcher shortcut (`SplashActivity.publishToolchainShortcut`), matching FR-DEV-07 above, or from the Command Palette entry **VS Code: Manage Toolchains**, which the bundled SAF bridge extension registers and which sends the `openToolchainSettings` bridge command. There is still no Settings entry, and `ToolchainActivity` is not exported | P2 | M3 |
+| FR-DEV-09 | System SHALL allow installing additional toolchains later from the app icon's **Manage toolchains** launcher shortcut (`SplashActivity.publishToolchainShortcut`), matching FR-DEV-07 above, or from the Command Palette entry **VSCode: Manage Toolchains**, which the bundled SAF bridge extension registers and which sends the `openToolchainSettings` bridge command. There is still no Settings entry, and `ToolchainActivity` is not exported | P2 | M3 |
 
 ### 3.8 Application Lifecycle (FR-LIFE)
 
@@ -213,7 +213,7 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 > NFR-RES-03, the second half of NFR-RES-04, NFR-RES-05 and NFR-RES-07 carry measured
 > figures, not targets. Verify them against `assets/process-monitor.js`, the AAB itself,
 > `BuildConfig.EXTRACTED_ASSET_BYTES` and `ProcessManager.heapCeilingForDevice` rather than
-> this table: the extracted tree moves with every VS Code bump, and the heap ceiling is
+> this table: the extracted tree moves with every VSCode bump, and the heap ceiling is
 > derived per device because a flat cap leaves 3-4 GB phones nothing to work with.
 
 > **NFR-RES-07a replaced a guarantee with a user responsibility, and that is the point of
@@ -277,8 +277,8 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 |----|------------|--------|----------|
 | NFR-USE-01 | Time to first edit (new user) | < 30 seconds from app open | P1 |
 | NFR-USE-02 | Discoverable Extra Key Row | Visible and intuitive without tutorial | P1 |
-| NFR-USE-03 | Standard VS Code keybindings | All common shortcuts work via Extra Key Row | P1 |
-| NFR-USE-04 | Consistent with desktop VS Code behavior | Familiar to VS Code users | P0 |
+| NFR-USE-03 | Standard VSCode keybindings | All common shortcuts work via Extra Key Row | P1 |
+| NFR-USE-04 | Consistent with desktop VSCode behavior | Familiar to VSCode users | P0 |
 
 ### 4.7 Legal & Compliance (NFR-LEGAL)
 
@@ -318,7 +318,7 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 | Constraint | Details |
 |-----------|---------|
 | System WebView version | Depends on user's device, minimum Chrome 125 |
-| No SharedWorker support | Some VS Code features may be limited |
+| No SharedWorker support | Some VSCode features may be limited |
 | localStorage quota | ~10MB per origin, sufficient for settings |
 | WebView renderer crashes | Independent of app process, must handle recovery |
 
@@ -340,17 +340,17 @@ VS Code is NOT a cloud IDE, a Termux wrapper, or a custom editor. It is the actu
 Detailed in [API Spec § Android Bridge API](./05-API_SPEC.md#2-a-android-bridge-api).
 
 - Android native: Extra Key Row, status bar, Foreground Service notification
-- WebView: VS Code Workbench (as built from the Code - OSS source, with the diffs in `patches/`)
+- WebView: VSCode Workbench (as built from the Code - OSS source, with the diffs in `patches/`)
 
 ### 6.2 Software Interfaces
 
 | Interface | Type | Description |
 |-----------|------|-------------|
-| WebView ↔ VS Code Server | HTTP + WebSocket | Localhost-only, standard VS Code remote protocol |
+| WebView ↔ VSCode Server | HTTP + WebSocket | Localhost-only, standard VSCode remote protocol |
 | Kotlin ↔ WebView | JavascriptInterface | Bridge for clipboard, file picker, navigation |
 | Kotlin ↔ Node.js | Process stdin/stdout + HTTP | Process management and health check |
-| VS Code ↔ Open VSX | HTTPS REST API | Extension search, download, metadata |
-| VS Code ↔ GitHub | HTTPS + OAuth | Source control push/pull |
+| VSCode ↔ Open VSX | HTTPS REST API | Extension search, download, metadata |
+| VSCode ↔ GitHub | HTTPS + OAuth | Source control push/pull |
 
 ### 6.3 Hardware Interfaces
 
@@ -370,7 +370,7 @@ Detailed in [API Spec § Android Bridge API](./05-API_SPEC.md#2-a-android-bridge
 | Data | Location | Backup |
 |------|----------|--------|
 | User workspace files | App-private storage or SAF-accessed external | User responsibility |
-| VS Code settings | App-private storage / .vscode/ | Sync via Settings Sync extension |
+| VSCode settings | App-private storage / .vscode/ | Sync via Settings Sync extension |
 | Installed extensions | App-private storage | Re-downloadable |
 | Git config & SSH keys | App-private storage ~/ | User responsibility |
 | On-demand toolchains | App-private storage | Re-downloadable |
@@ -379,7 +379,7 @@ Detailed in [API Spec § Android Bridge API](./05-API_SPEC.md#2-a-android-bridge
 
 | Data | Location | Clearable |
 |------|----------|-----------|
-| WebView cache | App cache directory, `webview_vscode` | Dropped by the app on the first launch after each update (`MainActivity.dropCacheLeftByEarlierBuild`); otherwise only through Android's own Clear cache or Clear storage, since `VS Code: Clear Caches` does not reach it |
+| WebView cache | App cache directory, `webview_vscode` | Dropped by the app on the first launch after each update (`MainActivity.dropCacheLeftByEarlierBuild`); otherwise only through Android's own Clear cache or Clear storage, since `VSCode: Clear Caches` does not reach it |
 | Extension marketplace cache | App cache directory | Yes |
 | Node.js module cache | App-private node_modules | Yes |
 
@@ -397,7 +397,7 @@ Detailed in [API Spec § Android Bridge API](./05-API_SPEC.md#2-a-android-bridge
 
 ### M1 (Core) Acceptance
 
-- [ ] VS Code Workbench UI renders completely in WebView
+- [ ] VSCode Workbench UI renders completely in WebView
 - [ ] Can type code with syntax highlighting
 - [ ] Can install an extension from Open VSX
 - [ ] Extension activates and functions (theme applies, linter runs)
@@ -410,7 +410,7 @@ Detailed in [API Spec § Android Bridge API](./05-API_SPEC.md#2-a-android-bridge
 
 - [ ] Extra Key Row visible above soft keyboard
 - [ ] Ctrl+S, Ctrl+P, Ctrl+Shift+P work via Extra Key Row
-- [ ] Copy/paste works between VS Code and other apps
+- [ ] Copy/paste works between VSCode and other apps
 - [ ] App works in portrait, landscape, split-screen
 - [ ] App recovers from WebView crash within 5 seconds
 - [ ] Android back button navigates correctly

@@ -246,7 +246,7 @@ __vscode_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "vscode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscode: https://rmyndharis.github.io/VS Code/guide.html#python-packages-written-in-c" >&2
+        echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODE_PIP_NOTED-}" ] && return 0
@@ -255,7 +255,7 @@ __vscode_pip_explain() {
     echo "vscode: a package failed to build. If it has a part written in C, it cannot" >&2
     echo "vscode: be built here: this device has no C compiler and cannot run one." >&2
     echo "vscode: Pure Python packages install." >&2
-    echo "vscode: https://rmyndharis.github.io/VS Code/guide.html#python-packages-written-in-c" >&2
+    echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
 }
 """)
 
@@ -367,7 +367,7 @@ __vscode_pip_explain() {
     if [ -n "${'$'}__tk" ]; then
         echo "vscode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscode: https://rmyndharis.github.io/VS Code/guide.html#python-packages-written-in-c" >&2
+        echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODE_PIP_NOTED-}" ] && return 0
@@ -376,7 +376,7 @@ __vscode_pip_explain() {
     echo "vscode: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
     echo "vscode: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
     echo "vscode: Check pip's error output for the cause." >&2
-    echo "vscode: https://rmyndharis.github.io/VS Code/guide.html#python-packages-written-in-c" >&2
+    echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
 }
 """)
 
@@ -505,7 +505,7 @@ internal val LEGACY_PROMPT_BLOCK_V2_1_1 = latin1Spelling(
 # readline which bytes take no width; without them Ctrl+L and any wrapped line
 # redraw over the prompt. An earlier build printed the prompt straight out of
 # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
-# rather than a PTY @@EM@@ readline could not measure that at all, and VS Code's
+# rather than a PTY @@EM@@ readline could not measure that at all, and VSCode's
 # shell integration ended up wrapping an empty string.
 __vscode_prompt() {
     local dir="${'$'}PWD"
@@ -541,7 +541,7 @@ internal val LEGACY_PROMPT_BLOCK_V2_1_2 = latin1Spelling(
 # readline which bytes take no width; without them Ctrl+L and any wrapped line
 # redraw over the prompt. An earlier build printed the prompt straight out of
 # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
-# rather than a PTY: readline could not measure that at all, and VS Code's
+# rather than a PTY: readline could not measure that at all, and VSCode's
 # shell integration ended up wrapping an empty string.
 __vscode_prompt() {
     local dir="${'$'}PWD"
@@ -577,7 +577,7 @@ internal val LEGACY_PROMPT_BLOCK_V3 = latin1Spelling(
 # readline which bytes take no width; without them Ctrl+L and any wrapped line
 # redraw over the prompt. An earlier build printed the prompt straight out of
 # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
-# rather than a PTY: readline could not measure that at all, and VS Code's
+# rather than a PTY: readline could not measure that at all, and VSCode's
 # shell integration ended up wrapping an empty string.
 __vscode_prompt() {
     local dir="${'$'}PWD"

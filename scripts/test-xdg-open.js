@@ -3,7 +3,7 @@
  *
  * Node's "open a browser" helpers spawn the literal command `xdg-open`, and until
  * this file shipped nothing on the device answered to that name. What it sends is
- * the message VS Code's own remote CLI sends for `--openExternal`, over the socket
+ * the message VSCode's own remote CLI sends for `--openExternal`, over the socket
  * the extension host publishes as VSCODE_IPC_HOOK_CLI, so the shape below is not
  * ours to choose: a field renamed here is a URL the editor drops on the floor.
  *

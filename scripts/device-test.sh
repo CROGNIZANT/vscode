@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VS Code Device Test Suite
+# VSCode Device Test Suite
 # Automated tests run against a connected Android device via adb.
 # macOS bash 3.2 compatible (no associative arrays, no `timeout` command).
 #
@@ -41,7 +41,7 @@
 #     tree to be released, with the server fetched and packaged first);
 #   * after changing scripts/download-*.sh or scripts/build-*.sh, which decide
 #     what gets bundled;
-#   * after a Node, Python or VS Code version bump;
+#   * after a Node, Python or VSCode version bump;
 #   * after touching MainActivity, SplashActivity, NodeService, ProcessManager,
 #     FirstRunSetup, SafSyncEngine or SafStorageManager -- --instrumented, which
 #     is the only thing that runs them on a device. The JVM suite reaches parts
@@ -424,7 +424,7 @@ NATIVE_LIB_DIR=""
 DATA_DIR=""  # resolved after device check via run-as pwd
 
 # ── Header ─────────────────────────────────────────────────────────
-printf "\n${BOLD}${CYAN}=== VS Code Device Test Suite ===${RESET}\n\n"
+printf "\n${BOLD}${CYAN}=== VSCode Device Test Suite ===${RESET}\n\n"
 
 # ═══════════════════════════════════════════════════════════════════
 # --self-check: can this suite still read what it asserts?
@@ -899,7 +899,7 @@ ELAPSED=0
 SETUP_OK=false
 
 while [ $ELAPSED -lt $SETUP_TIMEOUT ]; do
-    LOGCAT=$($ADB logcat -d -s VS Code.SplashActivity:I VS Code.FirstRunSetup:I 2>/dev/null)
+    LOGCAT=$($ADB logcat -d -s VSCode.SplashActivity:I VSCode.FirstRunSetup:I 2>/dev/null)
     if echo "$LOGCAT" | grep -qF -e "$SETUP_DONE_FIRST_RUN" -e "$SETUP_DONE_LATER_RUN"; then
         SETUP_OK=true
         break
@@ -952,7 +952,7 @@ READY_OK=false
 GAVE_UP=false
 
 while [ -n "$READY_TIMEOUT" ] && [ $ELAPSED -lt "$READY_TIMEOUT" ]; do
-    LOGCAT=$($ADB logcat -d -s VS Code.NodeService:I VS Code.ProcessManager:I 2>/dev/null)
+    LOGCAT=$($ADB logcat -d -s VSCode.NodeService:I VSCode.ProcessManager:I 2>/dev/null)
     # Extract port from "Server is ready on port NNNN"
     PORT_LINE=$(echo "$LOGCAT" | grep -o "$SERVER_READY_ON_PORT [0-9]*" | tail -1)
     if [ -n "$PORT_LINE" ]; then
@@ -1333,7 +1333,7 @@ vlog "$(echo "$PROC_LIST" | head -5)"
 # Test 21: extensions_manifest
 EXT_JSON=$($ADB shell run-as "$PKG" cat "files/home/.vscode/extensions/extensions.json" 2>/dev/null || true)
 if echo "$EXT_JSON" | grep -q '"identifier"'; then
-    # grep -c counts matching *lines*, and VS Code rewrites this file as a single
+    # grep -c counts matching *lines*, and VSCode rewrites this file as a single
     # line, so it reported 1 no matter how many extensions were installed, which
     # reads as a catastrophic loss when comparing two runs. Count occurrences.
     EXT_COUNT=$(echo "$EXT_JSON" | grep -o '"identifier"' | wc -l | tr -d ' ')

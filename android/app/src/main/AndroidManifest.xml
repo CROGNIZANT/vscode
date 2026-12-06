@@ -57,7 +57,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
-        android:theme="@style/Theme.VS Code"
+        android:theme="@style/Theme.VSCode"
         tools:targetApi="34">
 
         <!-- Splash screen: shown during setup (first-run extraction, the
@@ -136,21 +136,21 @@
             android:name=".SplashActivity"
             android:exported="true"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|screenLayout|smallestScreenSize|uiMode"
-            android:theme="@style/Theme.VS Code">
+            android:theme="@style/Theme.VSCode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Main editor activity: hosts WebView with VS Code UI -->
+        <!-- Main editor activity: hosts WebView with VSCode UI -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|screenLayout|smallestScreenSize|uiMode|density"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.VS Code">
+            android:theme="@style/Theme.VSCode">
 
             <!-- Extension callback relay: vscode://callback?data=... -->
             <!-- Bridges localStorage gap between Chrome (callback.html) and WebView -->
@@ -166,7 +166,7 @@
                  Two of them used to advertise this app for about twenty source-file
                  extensions, and nothing ever opened one: handleIntent() called
                  window.__vscode.onFileOpen, which has had no consumer since the
-                 initial commit. Choosing VS Code from "Open with" brought up the
+                 initial commit. Choosing VSCode from "Open with" brought up the
                  editor on the default folder with no file, no message and nothing in
                  the log to attach to a bug report.
 
@@ -184,7 +184,7 @@
             android:name=".ToolchainActivity"
             android:exported="false"
             android:parentActivityName=".MainActivity"
-            android:theme="@style/Theme.VS Code" />
+            android:theme="@style/Theme.VSCode" />
 
         <!-- Node.js server service: runs the Code - OSS server locally -->
         <service

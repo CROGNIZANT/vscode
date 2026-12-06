@@ -16,7 +16,7 @@
  *
  * The URL travels over the CLI socket the editor is already listening on. The
  * extension host publishes it as VSCODE_IPC_HOOK_CLI, every process an extension
- * spawns inherits it, and `{"type":"openExternal"}` is the same message VS Code's
+ * spawns inherits it, and `{"type":"openExternal"}` is the same message VSCode's
  * own remote CLI sends for `--openExternal`. From there the editor calls
  * `env.openExternal`, which reaches the page, the `window.open` override, the
  * Android bridge and a Custom Tab. Nothing new is invented to carry it.

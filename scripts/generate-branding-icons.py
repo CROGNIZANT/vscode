@@ -2,7 +2,7 @@
 """Renders the web-client branding icons from the Android launcher icon.
 
 The server ships resources/server/{code-192.png,code-512.png,favicon.ico} to the
-browser as the PWA icon set. Upstream those are Microsoft's VS Code icon, which
+browser as the PWA icon set. Upstream those are Microsoft's VSCode icon, which
 is copyrighted and cannot travel with this app, so they are regenerated here from
 our own adaptive launcher icon.
 

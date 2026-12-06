@@ -1,6 +1,6 @@
 # Implementation Plan
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -27,7 +27,7 @@
 > Three capabilities below are plans the app does not ship, so read them as plan rather
 > than description:
 >
-> - **"Open with VS Code" file-type intent filters** (M2-T6). `AndroidManifest.xml` declares no
+> - **"Open with VSCode" file-type intent filters** (M2-T6). `AndroidManifest.xml` declares no
 >   VIEW filter for `file://` or `content://`, and says why in their place: a `content://` URI has
 >   no POSIX path and the server only ever sees POSIX paths, so the file has to be materialised
 >   locally, at which point saving writes to a copy and the edits never reach the file that was
@@ -52,7 +52,7 @@
 
 ## 1. Overview
 
-This document translates the VS Code documentation suite (PRD, SRS, Architecture, Technical Spec, Milestones) into an actionable, week-by-week implementation plan with explicit task dependencies, file inventories, and validation checkpoints.
+This document translates the VSCode documentation suite (PRD, SRS, Architecture, Technical Spec, Milestones) into an actionable, week-by-week implementation plan with explicit task dependencies, file inventories, and validation checkpoints.
 
 ### 1.1 Guiding Principles
 
@@ -71,7 +71,7 @@ This document translates the VS Code documentation suite (PRD, SRS, Architecture
 
 ```mermaid
 gantt
-  title VS Code Implementation Timeline
+  title VSCode Implementation Timeline
   dateFormat YYYY-MM-DD
   axisFormat %b %d
   tickInterval 1month
@@ -87,9 +87,9 @@ gantt
     WebSocket validation               :done, m0t7, after m0t6, 1d
     M0 gate                            :milestone, m0gate, after m0t7, 0d
 
-  section M1 - VS Code Core
+  section M1 - VSCode Core
     Fork code-server + patches         :done, m1t1, after m0gate, 5d
-    VS Code in WebView                 :done, m1t2, after m1t1, 3d
+    VSCode in WebView                 :done, m1t2, after m1t1, 3d
     node-pty cross-compile             :done, m1t3, after m0gate, 4d
     Git cross-compile                  :done, m1t4, after m0gate, 3d
     bash + tmux cross-compile          :done, m1t5, after m0gate, 3d
@@ -166,7 +166,7 @@ flowchart LR
     A3 --> A4["M5: Toolchain asset packs"]
   end
 
-  subgraph WS2["Stream B: VS Code Integration"]
+  subgraph WS2["Stream B: VSCode Integration"]
     B1["code-server fork"] --> B2["Patches"] --> B3["vscode-web + vscode-reh"]
     B3 --> B4["Extensions"] --> B5["M5: worker_thread patch"]
   end
@@ -329,7 +329,7 @@ android/
 - [ ] `./gradlew assembleDebug` succeeds
 - [ ] APK installs on ARM64 device
 - [ ] App launches and shows blank WebView
-- [ ] Logcat shows "VS Code" tag
+- [ ] Logcat shows "VSCode" tag
 
 ---
 
@@ -650,9 +650,9 @@ android/app/src/main/assets/
 
 ---
 
-## 4. M1: VS Code Core
+## 4. M1: VSCode Core
 
-**Goal**: VS Code Workbench running in WebView with extensions, terminal, and Git.
+**Goal**: VSCode Workbench running in WebView with extensions, terminal, and Git.
 **Duration**: 3 weeks (15 working days critical path, 30 person-days across 3 parallel streams)
 **Entry criteria**: All M0 gate criteria passed
 
@@ -660,7 +660,7 @@ android/app/src/main/assets/
 
 ```mermaid
 flowchart TD
-  M1T1["M1-T1: Fork code-server + patches<br/>5 days"] --> M1T2["M1-T2: VS Code in WebView<br/>3 days"]
+  M1T1["M1-T1: Fork code-server + patches<br/>5 days"] --> M1T2["M1-T2: VSCode in WebView<br/>3 days"]
   M1T3["M1-T3: node-pty cross-compile<br/>4 days"] --> M1T6["M1-T6: Terminal + tmux<br/>4 days"]
   M1T4["M1-T4: Git cross-compile<br/>3 days"] --> M1T7["M1-T7: Git bundling + SCM<br/>2 days"]
   M1T5["M1-T5: bash + tmux cross-compile<br/>3 days"] --> M1T6
@@ -677,7 +677,7 @@ flowchart TD
 
 ---
 
-#### M1-T1: Fork code-server + Build VS Code
+#### M1-T1: Fork code-server + Build VSCode
 
 **Effort**: 5 days | **Dependencies**: M0 gate passed | **Critical path**
 
@@ -685,13 +685,13 @@ flowchart TD
 
 ```
 server/                             (git submodule → code-server fork)
-├── lib/vscode/                     (VS Code source, managed by code-server)
+├── lib/vscode/                     (VSCode source, managed by code-server)
 ├── patches/                        (code-server's patches)
 └── ci/dev/patch-vscode.sh          (code-server's patch script)
 
 patches/
 ├── code-server/
-│   ├── product.diff                (branding → "VS Code", Open VSX URLs)
+│   ├── product.diff                (branding → "VSCode", Open VSX URLs)
 │   ├── disable-telemetry.diff
 │   ├── disable-update-check.diff
 │   ├── marketplace.diff            (Open VSX integration)
@@ -719,11 +719,11 @@ scripts/
 
 2. **Day 2 (apply and customize patches)**:
    - Run `./ci/dev/patch-vscode.sh` to apply code-server patches
-   - Create `patches/code-server/product.diff` with VS Code branding:
+   - Create `patches/code-server/product.diff` with VSCode branding:
      ```json
      {
-       "nameShort": "VS Code",
-       "nameLong": "VS Code",
+       "nameShort": "VSCode",
+       "nameLong": "VSCode",
        "applicationName": "vscode",
        "dataFolderName": ".vscode",
        "extensionsGallery": {
@@ -737,7 +737,7 @@ scripts/
    - Create `scripts/apply-patches.sh` (as specified in Tech Spec §6.2)
 
 3. **Day 3 (build vscode-web)**:
-   - Install VS Code dependencies: `cd server/lib/vscode && yarn`
+   - Install VSCode dependencies: `cd server/lib/vscode && yarn`
    - Build web client: `yarn gulp vscode-web-min`
    - Verify output in `out-vscode-web/`
 
@@ -765,7 +765,7 @@ scripts/
 
 ---
 
-#### M1-T2: VS Code Running in WebView
+#### M1-T2: VSCode Running in WebView
 
 **Effort**: 3 days | **Dependencies**: M1-T1
 
@@ -779,21 +779,21 @@ android/app/src/main/assets/
 
 android/app/src/main/kotlin/com/vscode/
 ├── service/
-│   ├── NodeService.kt           (update to launch VS Code server)
+│   ├── NodeService.kt           (update to launch VSCode server)
 │   └── ProcessManager.kt        (update server launch command)
 ├── setup/
 │   └── FirstRunSetup.kt         (asset extraction on first run)
-└── MainActivity.kt              (update to load VS Code)
+└── MainActivity.kt              (update to load VSCode)
 ```
 
 **Implementation steps**:
 
-1. **FirstRunSetup.kt** (extract VS Code assets):
+1. **FirstRunSetup.kt** (extract VSCode assets):
    - Check if `files/server/vscode-reh/` exists
    - If not, extract from APK assets to app-private storage
    - Create required directories: `home/`, `home/.vscode/`, `home/.vscode/extensions/`
    - Track extraction version for future upgrades
-   - Configure VS Code settings (`settings.json`):
+   - Configure VSCode settings (`settings.json`):
      ```json
      {
        "terminal.integrated.profiles.linux": {
@@ -806,7 +806,7 @@ android/app/src/main/kotlin/com/vscode/
 
 2. **server.js**, the bootstrap script (see Tech Spec §3.1):
    - Parse command-line arguments
-   - Set up VS Code product.json overrides
+   - Set up VSCode product.json overrides
    - Launch vscode-reh server entry point
    - Expose `/healthz` endpoint
    - Serve vscode-web static files
@@ -827,13 +827,13 @@ android/app/src/main/kotlin/com/vscode/
    )
    ```
 
-4. **MainActivity.kt** (load VS Code):
+4. **MainActivity.kt** (load VSCode):
    - Wait for server ready
    - `webView.loadUrl("http://localhost:$port/")`
 
 **Acceptance criteria**:
 
-- [ ] VS Code Workbench UI renders in WebView
+- [ ] VSCode Workbench UI renders in WebView
 - [ ] Monaco Editor loads and is interactive (typing works)
 - [ ] Command Palette opens (F1 or via menu)
 - [ ] File Explorer panel visible
@@ -962,23 +962,23 @@ android/app/src/main/kotlin/com/vscode/
     └── Environment.kt              (add SHELL, TERMINFO, etc.)
 
 patches/vscode/
-└── terminal-tmux.diff              (VS Code terminal → tmux integration)
+└── terminal-tmux.diff              (VSCode terminal → tmux integration)
 ```
 
 **Implementation steps**:
 
 1. **Day 1** (verify node-pty works with bash):
-   - Load `libnode_pty.so` in VS Code server
+   - Load `libnode_pty.so` in VSCode server
    - Configure terminal to use `libbash.so` as shell
-   - Test: open terminal in VS Code → bash prompt appears
+   - Test: open terminal in VSCode → bash prompt appears
 
 2. **Day 2** (tmux integration):
    - Configure tmux as terminal multiplexer layer
-   - VS Code terminal tabs → tmux sessions
+   - VSCode terminal tabs → tmux sessions
    - Single tmux process manages all terminal sessions
 
 3. **Day 3** (create `terminal-tmux.diff` patch):
-   - Modify VS Code's terminal service to route through tmux
+   - Modify VSCode's terminal service to route through tmux
    - Handle session create/destroy/resize
 
 4. **Day 4** (test and verify phantom process count):
@@ -988,7 +988,7 @@ patches/vscode/
 
 **Acceptance criteria**:
 
-- [ ] Terminal opens in VS Code with bash shell
+- [ ] Terminal opens in VSCode with bash shell
 - [ ] Multiple terminal tabs work via tmux
 - [ ] Only 1 tmux process regardless of terminal tab count
 - [ ] Terminal supports colors, cursor movement, interactive programs
@@ -1014,14 +1014,14 @@ android/app/src/main/kotlin/com/vscode/
 2. `FirstRunSetup.setupGitCore()` (create symlinks for git-core helper binaries):
    - Extract `assets/usr/lib/git-core/` to app-private storage on first run
    - Create symlinks: `git` → `libgit.so`, plus helper binaries (`git-remote-https`, `git-upload-pack`, etc.)
-3. Verify Git works in VS Code terminal
-4. Verify VS Code SCM panel detects Git and shows status
+3. Verify Git works in VSCode terminal
+4. Verify VSCode SCM panel detects Git and shows status
 5. Test: `git init` → create file → `git add` → `git commit` → SCM panel reflects
 
 **Acceptance criteria**:
 
-- [ ] `git --version` works in VS Code terminal
-- [ ] VS Code SCM panel shows repository status
+- [ ] `git --version` works in VSCode terminal
+- [ ] VSCode SCM panel shows repository status
 - [ ] `git init`, `git add`, `git commit` work from terminal
 - [ ] SCM panel updates after git operations
 
@@ -1105,7 +1105,7 @@ android/app/src/androidTest/    (instrumented tests)
 
 | #   | Criterion                                                | Test Method                                  |
 | --- | -------------------------------------------------------- | -------------------------------------------- |
-| 1   | VS Code Workbench UI renders correctly                   | Visual inspection                            |
+| 1   | VSCode Workbench UI renders correctly                   | Visual inspection                            |
 | 2   | Monaco Editor works (typing, highlighting, multi-cursor) | Manual editing test                          |
 | 3   | Terminal opens with bash shell                           | Open terminal, type commands                 |
 | 4   | tmux multiplexing works                                  | Open 3+ terminal tabs, verify 1 tmux process |
@@ -1121,7 +1121,7 @@ android/app/src/androidTest/    (instrumented tests)
 
 ## 5. M2: Mobile UX
 
-**Goal**: Make VS Code usable on a touchscreen device.
+**Goal**: Make VSCode usable on a touchscreen device.
 **Duration**: 3 weeks (13 working days critical path, 18 person-days total effort)
 **Entry criteria**: All M1 gate criteria passed, no open P0 defects
 
@@ -1229,7 +1229,7 @@ android/app/src/main/kotlin/com/vscode/
     └── VSCodeWebView.kt      (viewport handling)
 
 patches/vscode/
-└── keyboard-aware.diff           (VS Code viewport fixes)
+└── keyboard-aware.diff           (VSCode viewport fixes)
 ```
 
 **Implementation steps**:
@@ -1275,7 +1275,7 @@ patches/vscode/
 
 2. **ClipboardBridge.kt**:
    - `copyToClipboard(text)`, `readFromClipboard(authToken)`, `hasClipboardText()`
-   - Test: copy in Chrome → paste in VS Code and vice versa
+   - Test: copy in Chrome → paste in VSCode and vice versa
 
 3. **IntentBridge.kt**:
    - `openExternalUrl(url, authToken)`: planned as a scheme allowlist (https, mailto only); shipped without one. The token is checked, and the one URL refused is this app's own sign-in callback (`vscode://callback`, `isExtensionCallback`), so a page cannot hand itself a sign-in return
@@ -1289,7 +1289,7 @@ patches/vscode/
 
 **Acceptance criteria**:
 
-- [ ] Copy/paste works between VS Code and other apps
+- [ ] Copy/paste works between VSCode and other apps
 - [ ] Back button closes panels/dialogs before minimizing
 - [ ] External URLs open in system browser (https only)
 - [ ] Long-press selects text in editor (not WebView default)
@@ -1375,7 +1375,7 @@ android/app/src/main/
         └── VSCodeWebViewClient.kt  (onRenderProcessGone)
 
 patches/vscode/
-└── android-intent.diff             ("Open with VS Code")
+└── android-intent.diff             ("Open with VSCode")
 ```
 
 **Implementation steps**:
@@ -1385,11 +1385,11 @@ patches/vscode/
 3. **WebView crash recovery** (Tech Spec §4.2):
    - `onRenderProcessGone()`: destroy WebView, recreate, reload
 4. **Node.js death recovery**: auto-restart + reconnect WebView
-5. **Low memory handling**: `onTrimMemory()` → notify VS Code
+5. **Low memory handling**: `onTrimMemory()` → notify VSCode
 
 **Acceptance criteria**:
 
-- [ ] ~~"Open with VS Code" appears in Android share/open menus for code files~~ **Withdrawn**, and
+- [ ] ~~"Open with VSCode" appears in Android share/open menus for code files~~ **Withdrawn**, and
       not to be restored as written: see the M2-T6 note at the top of this document
 - [ ] File opens in editor after intent
 - [ ] WebView crash → recovery → editor reloads (no data loss)
@@ -1410,7 +1410,7 @@ patches/vscode/
 | 6   | Portrait, landscape, split-screen work                | Rotation test                |
 | 7   | TalkBack works for native controls                    | TalkBack navigation test     |
 | 8   | Touch targets ≥ 48dp                                  | Layout Inspector measurement |
-| 9   | ~~"Open with VS Code" works~~ **withdrawn, see M2-T6 note** | n/a: the app registers no file filter |
+| 9   | ~~"Open with VSCode" works~~ **withdrawn, see M2-T6 note** | n/a: the app registers no file filter |
 | 10  | Crash recovery works (WebView + Node.js)              | Kill process tests           |
 | 11  | Validated on at least 2 device models                 | Test on Pixel + Samsung      |
 
@@ -1564,9 +1564,9 @@ android/app/src/main/assets/
    - Download 6 VSIX files from Open VSX: Material Icon Theme, Prettier, ESLint, Python, GitLens, Tailwind CSS
    - Extract to `assets/extensions/` directory
 
-2. **Day 2** (develop 3 custom VS Code extensions):
+2. **Day 2** (develop 3 custom VSCode extensions):
    - `vscode-welcome`: Welcome tab with quick actions ("Open Folder", "Clone Repo", "New File", tool versions)
-   - `vscode-saf-bridge`: VS Code UI for SAF folder management (used in M4)
+   - `vscode-saf-bridge`: VSCode UI for SAF folder management (used in M4)
    - `vscode-process-monitor`: Phantom process monitoring UI (used in M4)
 
 3. **Day 3** (integration):
@@ -1610,7 +1610,7 @@ android/app/src/main/res/
 2. **Day 2** (`FirstRunSetup.runSetup()`):
    - Percentage-based progress reporting via callback
    - Create welcome project (`createWelcomeProject`)
-   - Configure VS Code settings (terminal profile, git path, etc.)
+   - Configure VSCode settings (terminal profile, git path, etc.)
    - Create npm bash function wrappers (`createNpmWrappers`)
 
 3. **Day 3-4** (Welcome extension + polish):
@@ -1692,7 +1692,7 @@ android/app/src/main/kotlin/com/vscode/
    - Tag-based logging with level filtering (DEBUG, INFO, WARN, ERROR)
    - Debug logging toggle in settings
    - "Report a Bug" option in settings → generates log bundle
-   - All VS Code components use Logger instead of raw `Log.d()`
+   - All VSCode components use Logger instead of raw `Log.d()`
 
 3. **User-facing error messages**:
    - Map common error codes (E001-E305 from API Spec §7) to human-readable messages
@@ -1715,7 +1715,7 @@ android/app/src/main/kotlin/com/vscode/
 **Files to modify**:
 
 ```
-# Note: the VS Code patches (extension host, ptyHost, and the rest) are
+# Note: the VSCode patches (extension host, ptyHost, and the rest) are
 # numbered unified diffs in patches/, applied with git apply by
 # scripts/build-vscode-oss.sh before the Code - OSS build.
 
@@ -1727,7 +1727,7 @@ android/app/src/main/kotlin/com/vscode/
 
 1. V8 `--max-old-space-size` tuning (512 MB baseline, test 384 MB on 4GB device)
 2. Lazy extension loading: defer non-essential extensions until first use
-3. `onTrimMemory()` → signal VS Code to reduce memory (close unused tabs, GC)
+3. `onTrimMemory()` → signal VSCode to reduce memory (close unused tabs, GC)
 4. Profile WebView heap usage with Chrome DevTools
 5. Test on 4GB RAM device
 
@@ -1807,7 +1807,7 @@ android/app/src/main/kotlin/com/vscode/
 
 **Implementation steps**:
 
-1. Track storage usage per component (VS Code, extensions, toolchains, workspace)
+1. Track storage usage per component (VSCode, extensions, toolchains, workspace)
 2. Settings UI: clear caches, show per-component sizes
 3. `StorageManager.isStorageLow()` → Toast warning when storage < threshold
 4. Handle low storage gracefully (prevent new installs, suggest cleanup)
@@ -1841,7 +1841,7 @@ patches/vscode/
 1. `startGitHubOAuth(scopes, authToken)` opens Chrome Custom Tabs
 2. Handle deep link callback: `vscode://oauth/github?code=...&state=...`
 3. Forward OAuth token to WebView via `window.vscode.onOAuthCallback()`
-4. VS Code's built-in GitHub auth uses the callback
+4. VSCode's built-in GitHub auth uses the callback
 5. Test: login → push/pull to GitHub
 
 **Acceptance criteria**:
@@ -1875,7 +1875,7 @@ patches/vscode/
    - SAF (Storage Access Framework) bridge for files outside app directory
    - `ACTION_OPEN_DOCUMENT_TREE` for folder selection
    - Persist URI permissions across restarts
-   - Map SAF URIs to virtual file paths for VS Code
+   - Map SAF URIs to virtual file paths for VSCode
 
 2. **Day 3-4** (`SafSyncEngine.kt`):
    - Bidirectional sync between SAF documents and app-private mirror
@@ -1944,7 +1944,7 @@ flowchart TD
 > `patches/0004-exthost-as-worker-thread.patch`, applied with `git apply` by
 > `scripts/build-vscode-oss.sh`. There is no `patches/vscode/` directory.
 
-**Target VS Code files** (see Tech Spec §6.1 The Patch Set, and the patches themselves):
+**Target VSCode files** (see Tech Spec §6.1 The Patch Set, and the patches themselves):
 
 - `src/vs/server/node/extensionHostConnection.ts` and `src/vs/workbench/api/node/extensionHostProcess.ts` (0004, the extension host)
 - `src/bootstrap-fork.ts`, `src/vs/base/node/workerAsChildProcess.ts`, `src/vs/base/parts/ipc/node/ipc.cp.ts` and `src/vs/platform/terminal/node/nodePtyHostStarter.ts` (0003, the pty host)
@@ -1954,7 +1954,7 @@ The files above are what the two patches change; the plan named four others that
 **Implementation steps**:
 
 1. **Day 1-2** (research and prototype):
-   - Study Extension Host startup code path in VS Code source
+   - Study Extension Host startup code path in VSCode source
    - Map `child_process.fork()` calls → `worker_threads.Worker` equivalents
    - Prototype: replace fork with Worker for Extension Host in isolation
 
@@ -2119,7 +2119,7 @@ android/app/src/main/res/layout/
    instead, and there is no Settings entry anywhere in the app:
    - `ToolchainPickerAdapter(ToolchainCardMode.MANAGER)`: shows installed/available/downloading state
    - Action buttons: Install, Remove (with confirmation dialog), Cancel, Retry
-   - Opened from the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes, or from the Command Palette: the bundled SAF bridge extension registers **VS Code: Manage Toolchains**, which sends `openToolchainSettings` over the relay to `AndroidBridge`
+   - Opened from the launcher shortcut `SplashActivity.publishToolchainShortcut()` pushes, or from the Command Palette: the bundled SAF bridge extension registers **VSCode: Manage Toolchains**, which sends `openToolchainSettings` over the relay to `AndroidBridge`
    - Refreshes installed state on `onStart()`
 
 4. **Day 5** (polish):
@@ -2421,7 +2421,7 @@ android/app/src/main/kotlin/com/vscode/
 ```
 android/app/src/main/res/
 ├── drawable/
-│   ├── ic_launcher.xml             (original icon, NOT VS Code's)
+│   ├── ic_launcher.xml             (original icon, NOT VSCode's)
 │   ├── ic_launcher_round.xml
 │   └── ic_launcher_foreground.xml
 ├── mipmap-*/                       (icon sizes)
@@ -2432,14 +2432,14 @@ docs/
 
 **Implementation steps**:
 
-1. Design VS Code icon/logo (original, not VS Code's)
+1. Design VSCode icon/logo (original, not VSCode's)
 2. Adaptive icon for Android 13+ (foreground + background layers)
 3. App screenshots for Play Store (phone + tablet)
 4. Feature graphic (1024×500)
 
 **Acceptance criteria**:
 
-- [ ] Original VS Code icon designed (not VS Code's blue icon)
+- [ ] Original VSCode icon designed (not VSCode's blue icon)
 - [ ] Adaptive icon layers created
 - [ ] Phone + tablet screenshots generated
 - [ ] Feature graphic ready
@@ -2465,12 +2465,12 @@ android/app/src/main/res/
 
 1. Disclaimer in app About screen
 2. Privacy policy (required for Play Store)
-3. MIT license notice for VS Code source
+3. MIT license notice for VSCode source
 4. Trademark disclaimers:
    ```
    Built from MIT-licensed Code-OSS source code.
    Not affiliated with or endorsed by Microsoft Corporation.
-   "Visual Studio Code" and "VS Code" are trademarks of Microsoft.
+   "Visual Studio Code" and "VSCode" are trademarks of Microsoft.
    Uses Open VSX extension registry, not Microsoft Marketplace.
    ```
 
@@ -2510,7 +2510,7 @@ android/app/src/main/res/
 3. **release.yml**: tag → sign APK → package toolchain ZIPs (`scripts/package-toolchains.sh`) → GitHub Release with checksums
 4. **pages.yml**: docs site deployment to GitHub Pages
 5. `libnode.so` fetching: `LIBNODE_URL` secret → current tag release → latest release → stub fallback. Superseded: every build now installs Termux's `nodejs-lts` as `libnode.so` through `scripts/download-node.sh`, and no workflow reads a `LIBNODE_URL` secret
-6. Caching strategy for Node.js binary, VS Code build, Gradle, tarballs + generated assets
+6. Caching strategy for Node.js binary, VSCode build, Gradle, tarballs + generated assets
 7. Secrets management: keystore env vars (`VSCODE_KEYSTORE_*`); the `LIBNODE_URL` secret is no longer read
 8. CI fix: node-pty subshell path resolved with `ROOT_DIR` (Build + Unit Tests green)
 9. CI fix: release workflow. Remove AAB build (needs toolchain asset packs), fix libnode.so download (try current tag first), remove deprecated `api-level` param (Release workflow green). The AAB is built again today: `release.yml` runs `./gradlew bundleRelease` and publishes the bundle, which carries the four toolchain packs
@@ -2533,7 +2533,7 @@ android/app/src/main/res/
 
 **Implementation steps**:
 
-1. Title: "VS Code"
+1. Title: "VSCode"
 2. Short description + full description with feature list
 3. Screenshots: phone + tablet (from M6-T8)
 4. Category: Developer Tools
@@ -2654,8 +2654,8 @@ Embedded go/no-go decisions throughout the timeline:
 | --------------- | --------------------------- | ------------------------- | --------------------------------------- |
 | M0 Week 1 Day 3 | Node.js compiles?           | ARM64 ELF produced        | Activate Termux binary fallback (T02)   |
 | M0 Week 2       | Node.js runs on device?     | HTTP server responds      | Re-evaluate architecture                |
-| M1 Week 1       | code-server patches apply?  | All patches apply cleanly | Pin older VS Code version (T03)         |
-| M1 Week 2       | VS Code renders in WebView? | Workbench loads           | Debug WebView/server communication      |
+| M1 Week 1       | code-server patches apply?  | All patches apply cleanly | Pin older VSCode version (T03)         |
+| M1 Week 2       | VSCode renders in WebView? | Workbench loads           | Debug WebView/server communication      |
 | M1 Week 3       | node-pty works?             | PTY creation succeeds     | Fallback terminal mode (T06)            |
 | M2 Week 1       | Keystroke latency OK?       | < 50ms                    | Profile and optimize key injection path |
 | M3 Week 1       | Python from Termux works?   | Runs on device            | Cross-compile from source (T10)         |
@@ -2674,7 +2674,7 @@ Total new files created across all milestones:
 | **Kotlin sources**         | ~30 files    | MainActivity, NodeService, ProcessManager, AndroidBridge, ExtraKeyRow, GestureTrackpad, ToolchainManager, SafStorageManager, SshKeyBridge, CrashReporter, etc.                                                               |
 | **Layouts (XML)**          | 6 files      | activity_main, activity_splash, activity_toolchain, layout_toolchain_picker, layout_toolchain_progress, item_toolchain_card. ExtraKeyRow builds its views in code, so it has no layout file                                          |
 | **Build/download scripts** | ~13 files    | download-node.sh, download-python.sh, download-go.sh, download-ruby.sh, download-java.sh, build-git.sh, build-bash.sh, build-tmux.sh, build-node-pty.sh, download-termux-tools.sh, build-all.sh, apply-patches.sh, deploy.sh |
-| **VS Code patches**        | ~19 files    | 9 code-server patches + 10 VS Code patches (incl. ext-host-worker, pty-host-worker, android-fs)                                                                                                                            |
+| **VSCode patches**        | ~19 files    | 9 code-server patches + 10 VSCode patches (incl. ext-host-worker, pty-host-worker, android-fs)                                                                                                                            |
 | **Gradle configs**         | ~6 files     | root + app + 3 asset pack modules (Go, Ruby, Java) + settings                                                                                                                                                                |
 | **CI workflows**           | 4 files      | build.yml, lint.yml, release.yml, pages.yml                                                                                                                                                                                  |
 | **Test files**             | ~15+ files   | Unit tests (JUnit), integration tests (Espresso), E2E tests, test fixtures                                                                                                                                                   |

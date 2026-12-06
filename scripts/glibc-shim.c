@@ -218,7 +218,7 @@ void sdallocx(void *ptr, size_t size, int flags) { (void)size; (void)flags; free
 
 /*
  * glibc's heap trim. The agent host's Copilot runtime.node imports it from
- * VS Code 1.138 on, strongly and at GLIBC_2.17, and Bionic has no malloc_trim
+ * VSCode 1.138 on, strongly and at GLIBC_2.17, and Bionic has no malloc_trim
  * at any API level, so without this its forwarder aborts on the first call.
  * The Bionic call it stands for is mallopt(M_PURGE), which hands unused pages
  * back to the kernel. The pad argument has no counterpart there and is ignored.

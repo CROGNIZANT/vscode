@@ -11,7 +11,7 @@ Two shipped surfaces are checked here:
      the platform resolves per locale. A literal written into Kotlin stays
      English in every locale. Lint's `HardcodedText` covers XML layouts; this
      script covers Kotlin call and property sinks.
-  2. Bundled first-party VS Code extensions under
+  2. Bundled first-party VSCode extensions under
      `android/app/src/main/assets/extensions/vscode.*`. Their user-facing
      runtime strings must go through `vscode.l10n.t(...)` backed by all 13
      non-English `l10n/bundle.l10n.<lang>.json` bundles with exact key and

@@ -178,7 +178,7 @@ android {
         }
 
         // How much room first-run extraction needs is the size of the asset tree,
-        // and that number cannot be written by hand: it moves with every VS Code
+        // and that number cannot be written by hand: it moves with every VSCode
         // pin. It was written by hand, as 500 MB, when the tree was a pre-built
         // 1.96.4 server, and by 1.133.0 the tree is over 800 MiB, so the gate
         // passed devices that then ran out of disk mid-extraction and reported
@@ -1080,7 +1080,7 @@ val verifyPackagedAlignment = tasks.register<Exec>("verifyPackagedAlignment") {
             "that does start a payload there hands it to /system/bin/linker64,\n" +
             "which cannot satisfy a glibc binary either. verify-android-elf.py\n" +
             "can allow one by path in FOREIGN_INTERP_ALLOWED, which is empty\n" +
-            "today; one arriving with a VS Code bump is what this catches.\n" +
+            "today; one arriving with a VSCode bump is what this catches.\n" +
             "That allowlist is checked in the other direction too:\n" +
             "an entry no file matched fails, because a bump that moves an allowed\n" +
             "file leaves a path waving through whatever lands there next. That FAIL\n" +

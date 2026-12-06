@@ -209,7 +209,7 @@ class KeyInjector(
     /**
      * Installs a JS `beforeinput` listener that intercepts soft keyboard text input
      * when ExtraKeyRow modifiers (Ctrl/Alt) are active. Instead of inserting text,
-     * it dispatches modified KeyboardEvents so VS Code shortcuts work, then a keyup
+     * it dispatches modified KeyboardEvents so VSCode shortcuts work, then a keyup
      * for each modifier the chord carried ([modifierReleases] says why).
      *
      * It also stops, at the window, every keyup of a modifier whose key this page
@@ -237,7 +237,7 @@ class KeyInjector(
      * here as a lookup object, so it answers from the same definitions [injectKey] uses
      * for the key row. Deriving the fields from the character instead only works for
      * letters and digits, where the character's own code point happens to equal the
-     * keyCode; for punctuation the two differ and VS Code matches no binding.
+     * keyCode; for punctuation the two differ and VSCode matches no binding.
      *
      * A Shift held on its own is not intercepted but is spent: the page keeps the
      * character it was about to insert, and the flag is cleared, so a latch cannot
@@ -776,7 +776,7 @@ class KeyInjector(
                         code = def[0];
                         keyCode = def[1];
                         // The character carries Shift on a US layout, so the event
-                        // has to as well or VS Code sees a different chord.
+                        // has to as well or VSCode sees a different chord.
                         if (def[2]) shiftKey = true;
                     } else {
                         var upper = ch.toUpperCase();

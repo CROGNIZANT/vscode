@@ -1,6 +1,6 @@
 # Release Plan
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -51,7 +51,7 @@ flowchart TD
   REPO --> B3["Tag v*<br/>release.yml: published server checked against this commit, then signed AAB and APK, toolchain ZIPs, GitHub Release"]
   REPO --> B4["Push to main touching docs/site, the user guide, the privacy policy or the changelog, a finished release.yml run, Monday 04:17 UTC, or by hand<br/>pages.yml: publishes the usage site"]
   REPO --> B5["r8.yml: Monday 03:00 UTC, pushes to main, pull requests, or by hand<br/>patch-drift.yml: Monday 04:00 UTC, or by hand"]
-  REPO --> B6["Dispatched by hand on a VS Code bump, arm64 runner<br/>build-vscode-oss.yml: builds the server once per version"]
+  REPO --> B6["Dispatched by hand on a VSCode bump, arm64 runner<br/>build-vscode-oss.yml: builds the server once per version"]
 ```
 
 ### 2.2 Build Pipeline
@@ -142,7 +142,7 @@ empty entry once stood in for the real one. `release.yml` only restores it.
 
 | Workflow | Schedule | Purpose | Failure Action |
 |----------|----------|---------|----------------|
-| `patch-drift.yml` | Monday 04:00 UTC, or dispatched with a tag | Applies every patch in `patches/` to an upstream VS Code tag, cumulatively and in glob order, the way the build does, and carries on after a patch that does not apply: the summary gives the first failure and the counts of applied patches and of patches not judged because they failed after it. Not `git apply --check`: two patches touch the same server source, so checking them independently would judge the second against a tree the first was supposed to have changed. Before applying, it runs `check-editcontext-sync.py` on upstream's source: 0022 applies to 1.140.0, and going by the patched source every fingerprint row would pass there (no 1.140.0 bundle was built to confirm it), while the synchronous update its pre-edit copy depends on is deferred | Rebase the patch set, and rework 0022 when its check fails, before the next version bump |
+| `patch-drift.yml` | Monday 04:00 UTC, or dispatched with a tag | Applies every patch in `patches/` to an upstream VSCode tag, cumulatively and in glob order, the way the build does, and carries on after a patch that does not apply: the summary gives the first failure and the counts of applied patches and of patches not judged because they failed after it. Not `git apply --check`: two patches touch the same server source, so checking them independently would judge the second against a tree the first was supposed to have changed. Before applying, it runs `check-editcontext-sync.py` on upstream's source: 0022 applies to 1.140.0, and going by the patched source every fingerprint row would pass there (no 1.140.0 bundle was built to confirm it), while the synchronous update its pre-edit copy depends on is deferred | Rebase the patch set, and rework 0022 when its check fails, before the next version bump |
 | `r8.yml` | Monday 03:00 UTC, pushes to main, pull requests, or dispatched. A pull request is filtered to the files that configure the shrinkers; a push to main also covers the app sources they run over, so a change to Kotlin alone reaches a minified build when it lands rather than at the cron | Runs R8, the resource shrinker and `lintVitalRelease`, so a dependency whose missing consumer rules make R8 fail is caught before a tag; a member R8 removes silently is not, which is what 6.5 step 4 runs the minified build for | Fix the keep rules, or the shrinker configuration, before tagging |
 
 ---
@@ -155,12 +155,12 @@ empty entry once stood in for the real one. `release.yml` only restores it.
 Format: MAJOR.MINOR.PATCH
 
 MAJOR: Breaking changes, major architecture shifts
-MINOR: New features, VS Code upstream updates
+MINOR: New features, VSCode upstream updates
 PATCH: Bug fixes, security patches
 
 Examples:
   1.0.0  - First public release
-  1.1.0  - Updated to VS Code 1.133, withdrew the Go toolchain
+  1.1.0  - Updated to VSCode 1.133, withdrew the Go toolchain
   1.1.1  - Fixed WebView crash on Samsung devices
   2.0.0  - Major architecture change (hypothetical)
 ```
@@ -234,7 +234,7 @@ cd android
 
 | Field | Value |
 |-------|-------|
-| App name | VS Code |
+| App name | VSCode |
 | Short description | A full desktop-class code editor on Android. Code anywhere. |
 | Category | Tools > Developer Tools |
 | Content rating | Everyone |
@@ -248,7 +248,7 @@ in the app's own `legal_disclaimer` string; keep all four lines together and cha
 them in all three places at once.
 
 ```
-VS Code is a full desktop-class code editor that runs entirely on your Android device.
+VSCode is a full desktop-class code editor that runs entirely on your Android device.
 
 Features:
 • A real editor: syntax highlighting, IntelliSense, multi-cursor
@@ -262,11 +262,11 @@ Features:
 The interface follows your phone's language, in 13 of them, the app's own screens
 included. Extensions you install from Open VSX carry their own translations, or none.
 
-Built for developers who code on-the-go. Whether you're on a train, in a coffee shop, or just prefer your tablet, VS Code gives you a real development environment.
+Built for developers who code on-the-go. Whether you're on a train, in a coffee shop, or just prefer your tablet, VSCode gives you a real development environment.
 
-VS Code is built from the MIT-licensed Code - OSS source code.
+VSCode is built from the MIT-licensed Code - OSS source code.
 Not affiliated with or endorsed by Microsoft Corporation.
-"Visual Studio Code" and "VS Code" are trademarks of Microsoft.
+"Visual Studio Code" and "VSCode" are trademarks of Microsoft.
 Uses Open VSX extension registry, not Microsoft Marketplace.
 ```
 
@@ -372,10 +372,10 @@ policy under **Android Backup**.
 
 | Type | Frequency | Contents | Delivery |
 |------|-----------|----------|----------|
-| Major release | Every 2-3 months | New features, VS Code updates | Play Store update |
+| Major release | Every 2-3 months | New features, VSCode updates | Play Store update |
 | Patch release | As needed | Bug fixes, security patches | Play Store update |
 | Toolchain update | With app update | Updated language toolchains | Play Store update (new asset pack versions via on-demand delivery) |
-| Extension update | User-controlled | Extension updates from Open VSX | In-app (VS Code UI) |
+| Extension update | User-controlled | Extension updates from Open VSX | In-app (VSCode UI) |
 
 ### 6.2 Rollout Strategy
 
@@ -433,7 +433,7 @@ with no section naming the version a user installed.
    open a fresh empty `## [Unreleased]` above it, and move the link definitions
    at the foot of the file with it: `[Unreleased]` now compares vX.Y.Z...HEAD,
    and a new `[X.Y.Z]` line compares the previous tag with vX.Y.Z
-2. Bump versionName and versionCode together in android/app/build.gradle.kts. The same version is written by hand in docs/04-TECHNICAL_SPEC.md (the `versionCode` and `versionName` block), in the `versionCode` and `versionName` block under this plan's release steps, and as the placeholder of `VS Code Version` in .github/ISSUE_TEMPLATE/bug_report.yml; change all four, since scripts/check-version-copies.py (lint.yml and release.yml) refuses a copy that differs from build.gradle.kts.
+2. Bump versionName and versionCode together in android/app/build.gradle.kts. The same version is written by hand in docs/04-TECHNICAL_SPEC.md (the `versionCode` and `versionName` block), in the `versionCode` and `versionName` block under this plan's release steps, and as the placeholder of `VSCode Version` in .github/ISSUE_TEMPLATE/bug_report.yml; change all four, since scripts/check-version-copies.py (lint.yml and release.yml) refuses a copy that differs from build.gradle.kts.
    release.yml refuses a tag that disagrees with versionName, and refuses a
    versionCode that is not greater than the previous v* tag's
 3. Land both on main, on the day of the tag. The tag is taken from main, so there
@@ -475,13 +475,13 @@ with no section naming the version a user installed.
    a. Upgrade: `gh release download v<previous> -p app-release.apk
       -D /tmp/vscode-prev`, `adb install` it, finish setup, install Ruby and
       open a device folder. Then `adb install -r` the new APK and launch it from
-      the launcher. Setup runs again, VS Code: About names X.Y.Z, the folder
+      the launcher. Setup runs again, VSCode: About names X.Y.Z, the folder
       reopens, `ruby --version` prints in a new terminal, and SF-2 passes
    b. Fresh: `adb uninstall com.vscode`, install the new APK and finish
       setup; the toolchain picker comes first, then the notification dialog.
       Run TC-2, SF-1, SF-2 and SF-16, and ED-6 pasting into a terminal with
-      "Terminal: Paste into Active Terminal". VS Code: About > Licenses shows
-      no "[... is missing from this build]" line, VS Code: Open in Browser on
+      "Terminal: Paste into Active Terminal". VSCode: About > Licenses shows
+      no "[... is missing from this build]" line, VSCode: Open in Browser on
       an https address opens a Custom Tab, and the extra key row swipes through
       its pages. Before the tag exists TC-2 pins the previous release ("falling
       back to the latest release"): this step tests the app, not the new ZIPs.

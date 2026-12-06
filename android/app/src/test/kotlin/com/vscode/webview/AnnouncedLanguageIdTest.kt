@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * That the page is told VS Code's language id, not the name of our bundle file.
+ * That the page is told VSCode's language id, not the name of our bundle file.
  *
  * The two are the same for eleven of the thirteen languages, which is why sending
  * the bundle name looked right for a year. For Chinese they differ, and the string

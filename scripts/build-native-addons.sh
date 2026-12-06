@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Cross-compiles the native addons the VS Code server needs into Bionic ARM64
+# Cross-compiles the native addons the VSCode server needs into Bionic ARM64
 # .node files. Every build (ours or Microsoft's) ships these compiled against
 # glibc, and Android's loader cannot open them, so each one has to be replaced.
 # Three are recompiled here; @vscode/spdlog is replaced by a JavaScript
@@ -35,7 +35,7 @@ OUTPUT_ROOT="${OUTPUT_ROOT:-$ROOT_DIR/android/app/src/main/assets/vscode-reh}"
 # ZEROMQ_PREBUILD in Environment.kt, relative to filesDir.
 ZEROMQ_OUTPUT="${ZEROMQ_OUTPUT:-$ROOT_DIR/android/app/src/main/assets/usr/lib/node-addons/zeromq}"
 
-# Must have the major of remote/.npmrc `target` at the VS Code tag and of the
+# Must have the major of remote/.npmrc `target` at the VSCode tag and of the
 # bundled libnode.so. NODE_MODULE_VERSION moves with the major, and a different
 # one gets every addon here rejected at load with no useful message: terminals
 # stop working and the log says only that a module could not be loaded. The rest
@@ -679,7 +679,7 @@ if [ ! -f "$SPDLOG_DIR/package.json" ]; then
     failed=1
 else
     cat > "$SPDLOG_DIR/index.js" <<'JSEOF'
-// VS Code: pure-JavaScript stand-in for the @vscode/spdlog native addon.
+// VSCode: pure-JavaScript stand-in for the @vscode/spdlog native addon.
 //
 // Installed by scripts/build-native-addons.sh, which also deletes
 // build/Release/spdlog.node. Do not restore the published index.js: it loads

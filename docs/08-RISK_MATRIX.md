@@ -1,6 +1,6 @@
 # Risk Assessment & Mitigation Plan
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-02-10
 
@@ -32,7 +32,7 @@
 |----|------|------|--------|-------|----------|
 | T01 | **Phantom process killing** breaks terminal/extensions | 4 | 5 | **20** | Critical |
 | T02 | **Node.js ARM64 build fails** or is unstable | 3 | 5 | **15** | High |
-| T03 | **VS Code monthly updates break patches** | 4 | 4 | **16** | High |
+| T03 | **VSCode monthly updates break patches** | 4 | 4 | **16** | High |
 | T04 | **WebView version fragmentation** causes UI issues | 3 | 3 | **9** | Medium |
 | T05 | **Memory pressure** causes OOM on 4GB devices | 3 | 4 | **12** | Medium |
 | T06 | **node-pty doesn't work** on Android (PTY allocation) | 2 | 5 | **10** | Medium |
@@ -55,7 +55,7 @@
 
 | ID | Risk | Prob | Impact | Score | Category |
 |----|------|------|--------|-------|----------|
-| L01 | **Microsoft trademark** claim against "VS Code" name | 2 | 4 | **8** | Medium |
+| L01 | **Microsoft trademark** claim against "VSCode" name | 2 | 4 | **8** | Medium |
 | L02 | **Open VSX registry** goes down or changes API | 1 | 3 | **3** | Low |
 | L03 | **License compliance** issue with bundled software | 1 | 4 | **4** | Low |
 
@@ -74,7 +74,7 @@
 
 ### T01: Phantom Process Killing (Score: 20, Critical)
 
-**Risk**: Android 12+ enforces a 32-process system-wide phantom process limit. Exceeding this causes SIGKILL to processes. VS Code architecture naturally spawns many child processes (extension host, terminals, language servers).
+**Risk**: Android 12+ enforces a 32-process system-wide phantom process limit. Exceeding this causes SIGKILL to processes. VSCode architecture naturally spawns many child processes (extension host, terminals, language servers).
 
 **Mitigation Strategy** (multi-layered):
 
@@ -104,11 +104,11 @@ that does exist.
 
 ### T02: Node.js ARM64 Build (Score: 15, High)
 
-**Risk**: The bundled Node.js has to be ARM64, Bionic-linked, 16KB page aligned, and the same Node line the VS Code server's native modules are built against. A binary that misses any of these fails late and obscurely.
+**Risk**: The bundled Node.js has to be ARM64, Bionic-linked, 16KB page aligned, and the same Node line the VSCode server's native modules are built against. A binary that misses any of these fails late and obscurely.
 
 **Mitigation**:
 1. **Take Termux's build**: `scripts/download-node.sh` fetches the `nodejs-lts` package and installs `bin/node` as `jniLibs/arm64-v8a/libnode.so`. Termux has been building Node.js for ARM64 Android for years.
-2. **Version is not a preference**: `remote/.npmrc` `target` at the pinned VS Code tag names the Node the server ships against, so the Termux package has to match it. Bumping one means checking the other.
+2. **Version is not a preference**: `remote/.npmrc` `target` at the pinned VSCode tag names the Node the server ships against, so the Termux package has to match it. Bumping one means checking the other.
 3. **Gate every downloaded ELF**: `scripts/verify-android-elf.py` checks 16KB alignment and refuses any DT_NEEDED that neither Bionic provides nor we bundle. It runs on everything a download script places, and the `verifyBundledBinaries` Gradle task sweeps all of `jniLibs/` again at packaging time. The `verifyPackagedAlignment` Gradle task also checks LOAD alignment and PT_INTERP across the packaged asset tree, including `.node` addons. `verify-server-tree.py` checks their architecture and `gen-glibc-forwarders.py --scan` their `DT_NEEDED`. See `docs/04-TECHNICAL_SPEC.md` section 1.2.
 4. **Early validation**: M0 milestone is specifically designed to validate this risk first.
 
@@ -116,18 +116,18 @@ that does exist.
 
 ---
 
-### T03: VS Code Monthly Update Breaks Patches (Score: 16, High)
+### T03: VSCode Monthly Update Breaks Patches (Score: 16, High)
 
-**Risk**: VS Code releases monthly. Each release may break our patches (conflicts, API changes, architectural changes).
+**Risk**: VSCode releases monthly. Each release may break our patches (conflicts, API changes, architectural changes).
 
 **Mitigation**:
-1. **Pin initial version**: Don't chase latest. Pick a VS Code version and stabilize.
+1. **Pin initial version**: Don't chase latest. Pick a VSCode version and stabilize.
 2. **Monthly rebase cadence**: Allocate 5-10 days per month for patch maintenance.
-3. **Automated patch testing**: CI job that attempts to apply patches to latest VS Code and reports failures.
+3. **Automated patch testing**: CI job that attempts to apply patches to latest VSCode and reports failures.
 4. **Modular patches**: Keep patches small and focused. Each patch touches minimal files.
-5. **Upstream monitoring**: Watch VS Code release notes for changes to our patched areas.
+5. **Upstream monitoring**: Watch VSCode release notes for changes to our patched areas.
 
-**Contingency**: Skip a VS Code release if patches are too broken. Two-month gap is acceptable.
+**Contingency**: Skip a VSCode release if patches are too broken. Two-month gap is acceptable.
 
 ---
 
@@ -148,7 +148,7 @@ that does exist.
 
 ### T08: Extension Host worker_thread Patch (Score: 12, Medium)
 
-**Risk**: Patching VS Code's Extension Host to run as worker_thread instead of child_process.fork() may be more complex than expected.
+**Risk**: Patching VSCode's Extension Host to run as worker_thread instead of child_process.fork() may be more complex than expected.
 
 **Mitigation**:
 1. **Research first**: Study `src/vs/workbench/api/node/extensionHostProcess.ts` thoroughly.
@@ -247,7 +247,7 @@ These plans cover risks that did not yet have dedicated sections above.
 |-----------|---------|--------|
 | Node.js build time > 2 hours | M0 build stage | Investigate build config, try Termux binary fallback |
 | Phantom process count at or above `ERROR_BUDGET` (14) | M1 integration test, and the status bar item on a device | Review process management. The app already warns the user at that count, and the details view it offers marks idle language servers and names disabling the owning extension as what frees a slot; nothing is swept or killed. The soft budget (`SOFT_BUDGET`) sits above the idle baseline (`IDLE_BASELINE`), both in `process-monitor.js`, so neither threshold fires on an app that is doing nothing |
-| Patch apply failure on new VS Code | CI weekly check (`patch-drift.yml`) | Pause upstream sync, fix patches |
+| Patch apply failure on new VSCode | CI weekly check (`patch-drift.yml`) | Pause upstream sync, fix patches |
 | WebView crash rate > 5% | M2 testing | Profile memory, reduce WebView load |
 | Play Store rejection | M6 submission | Prepare appeal, prepare alternative distribution |
 

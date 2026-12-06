@@ -13,7 +13,7 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Instrumented tests for VS Code server health.
+ * Instrumented tests for VSCode server health.
  *
  * These tests require the server assets to be extracted into `filesDir`, which
  * happens on the app's first launch. When they are not, the run FAILS rather than

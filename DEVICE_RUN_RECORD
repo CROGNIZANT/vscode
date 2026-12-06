@@ -1,4 +1,4 @@
-# VS Code device run record. Written by scripts/device-test.sh --instrumented. Do not edit.
+# VSCode device run record. Written by scripts/device-test.sh --instrumented. Do not edit.
 main-tree 20c1230c82dea429a39cc8b667e9d4363140d90e
 androidtest-tree dfc15f24dd7d667f257c657fb408941f97d8b712
 server-name vscode-reh-web-linux-arm64-1.141.2.tar.gz

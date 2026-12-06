@@ -21,7 +21,7 @@ import android.annotation.SuppressLint
  * Tracks disk usage per component and provides cache-clearing operations.
  *
  * Components tracked:
- * - VS Code Server (vscode-reh, the reh-web build, workbench included)
+ * - VSCode Server (vscode-reh, the reh-web build, workbench included)
  * - Extensions (marketplace + bundled)
  * - User data (settings, state, logs)
  * - Tools (usr/: bash, git, python, npm, etc.)
@@ -137,7 +137,7 @@ object StorageManager {
         listOf("npm-cache", "tmp", "crash-logs", "toolchain-download", "pycache", "pip")
 
     /**
-     * Clears caches: npm-cache, pip's cache, tmp dir, crash logs, Python bytecode, VS Code
+     * Clears caches: npm-cache, pip's cache, tmp dir, crash logs, Python bytecode, VSCode
      * logs, and the toolchain staging directories no download is using.
      * Returns the number of bytes freed.
      *
@@ -179,7 +179,7 @@ object StorageManager {
         val crashLogs = File(context.cacheDir, "crash-logs")
         freed += deleteRecursive(crashLogs, context.filesDir.parentFile)
 
-        // VS Code logs
+        // VSCode logs
         val vscodeLogs = File(context.filesDir, "home/.vscode/data/logs")
         freed += deleteRecursive(vscodeLogs, context.filesDir.parentFile)
         vscodeLogs.mkdirs() // recreate

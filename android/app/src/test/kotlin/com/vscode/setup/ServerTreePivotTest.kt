@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test
  * `runPreExtractionMigrations` asks `fromVersionCode < PIVOT`, of the code a
  * device is upgrading FROM. So the value is not a property of the release being
  * built, it is the point where the server tree changed origin: everything
- * before it carries a pre-built VS Code Server that has to be deleted rather
+ * before it carries a pre-built VSCode Server that has to be deleted rather
  * than merged into, and everything from it onward carries the Code - OSS tree
  * that must be left alone.
  *

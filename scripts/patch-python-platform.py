@@ -4,7 +4,7 @@
     patch-python-platform.py <extension-dir>     rewrite in place
     patch-python-platform.py --check <dir>       fail if it was not rewritten
 
-The extension carries its own platform detection and never consults VS Code's:
+The extension carries its own platform detection and never consults VSCode's:
 
     function o(e=process.platform){
       return /^win/.test(e)?i.Windows

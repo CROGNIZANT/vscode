@@ -150,7 +150,7 @@ RETIRED_SPELLINGS = {
 #
 # Case-insensitive because the excuses are written lowercase while the name is
 # matched capitalised, so "Go Back" and "Go To Definition" matched the name and
-# not the excuse. Both are ordinary VS Code menu wording in the documents this
+# not the excuse. Both are ordinary VSCode menu wording in the documents this
 # now reads.
 INNOCENT = re.compile(
     r"go (?:to|back|ahead|live)\b|on-the-go|google|\bgo gopher\b|let's go\b",

@@ -1,5 +1,5 @@
 {
-  "displayName": "VS Code Serve on Network",
+  "displayName": "VSCode Serve on Network",
   "description": "Shows the address other devices can use to reach a dev server running on this device",
-  "command.serveOnNetwork": "VS Code: Serve on Network"
+  "command.serveOnNetwork": "VSCode: Serve on Network"
 }

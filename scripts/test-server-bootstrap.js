@@ -246,7 +246,7 @@ const UPSTREAM = JSON.stringify({ nameShort: 'Code - OSS', version: '1.133.0', q
     assert.strictEqual(run.status, 0, `a valid product.json should boot cleanly:\n${run.output}`);
 
     const product = JSON.parse(fs.readFileSync(path.join(dir, 'vscode-reh', 'product.json'), 'utf8'));
-    assert.strictEqual(product.nameShort, 'VS Code', 'the overrides were not applied');
+    assert.strictEqual(product.nameShort, 'VSCode', 'the overrides were not applied');
     assert.strictEqual(product.version, '1.133.0', 'an upstream key was lost');
     assert.strictEqual(
         product.extensionsGallery.serviceUrl,
@@ -2028,7 +2028,7 @@ async function exitingBootstrapPreservesReplacementNote() {
         assert.deepStrictEqual(page.posted, ['#ffffff', '#1f1f1f'],
             'the app is not told the colour of each theme the page shows, or is told it again on a title change, ' +
             'so the space the keyboard gives back can show the colour of a theme no longer shown');
-        // Rewriting textContent inside an existing <style> element (as VS Code does on
+        // Rewriting textContent inside an existing <style> element (as VSCode does on
         // dynamic theme updates) must still sync colours.
         assert.strictEqual(
             page.changeHead(lightModern, [{ target: { tagName: 'STYLE' }, addedNodes: [{ nodeType: 3 }], removedNodes: [{ nodeType: 3 }] }]),

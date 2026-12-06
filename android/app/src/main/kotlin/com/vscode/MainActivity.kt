@@ -511,7 +511,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
     /**
      * SAF folder picker launcher.
      * When a user selects a folder, we persist the permission, sync to a local mirror,
-     * and reload VS Code with the mirror path.
+     * and reload VSCode with the mirror path.
      */
     @JvmField
     internal val folderPickerLauncher = registerForActivityResult(
@@ -1014,7 +1014,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         }
 
         // The other direction: documents the device holds that did not reach the editor.
-        // Its own wording, because "the only copy is inside VS Code" is the opposite of
+        // Its own wording, because "the only copy is inside VSCode" is the opposite of
         // true for these, and would send the user looking for a file that is safe.
         safManager.onDocumentsNotCopied { count, outOfRoom ->
             toMainThread.post {
@@ -1045,7 +1045,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
 
         // Something deleted in the editor that stayed on the device, because deleting
         // it would have taken content the sync never copied in. Its own wording again:
-        // the mirror copy is gone, so "the only copy is inside VS Code" would be
+        // the mirror copy is gone, so "the only copy is inside VSCode" would be
         // exactly backwards. Two sentences rather than one, because a directory was
         // kept for what is inside it and a document was kept for what it is, and the
         // engine has to say which: the entry is already unlinked by the time the event
@@ -1578,7 +1578,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      * A command `pip install` writes cannot run until the table has a row for it, and
      * the table was rebuilt only by SplashActivity's launch pass. Leaving with Back or
      * Home and tapping the icon brings this singleTask activity back without that
-     * pass, so "open VS Code again" left the command failing with `bad interpreter`
+     * pass, so "open VSCode again" left the command failing with `bad interpreter`
      * until the task was swiped from Recents. Cheap: one listing of `usr/bin` and two
      * small files written atomically, serialised with installs by the manager's lock.
      */
@@ -1740,7 +1740,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
     // -- Internal --
 
     /**
-     * After resuming from background, checks if the VS Code connection is still
+     * After resuming from background, checks if the VSCode connection is still
      * healthy. Android freezes WebView JS execution in the background, which can
      * cause the WebSocket IPC channel to the server to time out. This leads to
      * "Canceled" errors on gallery requests and IndexedDB connections closing.
@@ -1872,7 +1872,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      *
      * One signal, not two, and the missing one is the point. This also matched
      * the words "reconnect" and "lost" in the text of any `.monaco-dialog-box`,
-     * which reads as a check on VS Code's reconnection dialog and is really a
+     * which reads as a check on VSCode's reconnection dialog and is really a
      * check on the display language: install a language pack and the substrings
      * are translated, the match never fires, and the probe reports a healthy
      * connection for a broken one, silently, and only for the users who are not
@@ -2012,7 +2012,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
      *
      * The server sends everything under `/<quality>-<commit>/static`, and the files
      * of the extensions it serves, with `Cache-Control: public, max-age=31536000`
-     * and no validator, and that path moves only with the VS Code commit. An update
+     * and no validator, and that path moves only with the VSCode commit. An update
      * extracts the tree again in place, so a file whose bytes changed at the same
      * commit keeps its URL and the WebView goes on serving the copy an earlier build
      * left. Measured on an API 33 emulator (WebView 151): after an update,
@@ -2892,7 +2892,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
                <body style="background:#1e1e1e;color:#ccc;font-family:sans-serif;
                display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;">
                <div style="text-align:center;max-width:32em;padding:1.5em">
-               <h2 style="color:#ccc;margin:0 0 .6em">VS Code</h2>
+               <h2 style="color:#ccc;margin:0 0 .6em">VSCode</h2>
                <p style="color:#aaa;line-height:1.5">${escapeHtml(message)}</p>
                <p><a href="$control" style="display:inline-block;margin-top:.8em;padding:.6em 1.4em;
                background:#0e639c;color:#fff;text-decoration:none;border-radius:4px">${escapeHtml(retry)}</a></p>$diagnostics
@@ -3186,7 +3186,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
     /**
      * The folder encoded in a workbench URL, if it still exists on disk.
      *
-     * VS Code opens a folder by navigating this same WebView without going
+     * VSCode opens a folder by navigating this same WebView without going
      * through Kotlin, so the URL is the only record of the open workspace that
      * stays truthful. A folder that has since disappeared (a cleared SAF
      * mirror, unmounted storage) is dropped so the caller falls back to the
@@ -3350,7 +3350,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // them again at each main-frame navigation, and the worker reads the same
         // holder per request.
 
-        // Register ServiceWorkerClient BEFORE loading VS Code, because service
+        // Register ServiceWorkerClient BEFORE loading VSCode, because service
         // worker script fetches bypass WebViewClient.shouldInterceptRequest
         // entirely.
         //
@@ -3737,7 +3737,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // reaching [loadVSCode]; [onServerReady] is refused for as long as that
         // page is up, so nothing else puts the bridge back. A picker result
         // landing afterwards would then load the real workbench under a client
-        // with no JS interface and no request interception: every VS Code
+        // with no JS interface and no request interception: every VSCode
         // command silently does nothing, the touch and keyboard injections never
         // run, and CDN requests leave the device instead of being served from
         // localhost, with nothing on screen saying so.
@@ -3796,7 +3796,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
         // `redactToken` is not enough here and never was: it replaces the token
         // parameter and nothing else. It stays out of this statement entirely so
         // no future edit can read it as "this URL is safe to print".
-        Logger.i(tag, "Loading VS Code at ${urlLogLabel(url)}")
+        Logger.i(tag, "Loading VSCode at ${urlLogLabel(url)}")
         markAppNavigation()
         recoveryPageEpoch++
         if (backgroundedAt != 0L) {
@@ -3962,7 +3962,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
     /**
      * Relays an extension auth callback from Chrome into the WebView's localStorage.
      *
-     * VS Code's callback.html writes auth tokens to localStorage, but on Android
+     * VSCode's callback.html writes auth tokens to localStorage, but on Android
      * the callback opens in Chrome while the workbench runs in WebView: separate
      * localStorage domains. This method receives the token data via deep link
      * (vscode://callback?data=ENCODED_JSON) and injects it into the WebView's
@@ -4025,7 +4025,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
                     var key = $key;
                     var value = $value;
                     localStorage.setItem(key, value);
-                    // Dispatch synthetic StorageEvent: VS Code's workbench monitors
+                    // Dispatch synthetic StorageEvent: VSCode's workbench monitors
                     // localStorage via addEventListener("storage"), but that event only
                     // fires when ANOTHER browsing context writes. Since evaluateJavascript
                     // runs in the same context, we must dispatch it manually.
@@ -4035,7 +4035,7 @@ class MainActivity : AppCompatActivity(), BlockingNoticeHost {
                     }));
                     return true;
                 } catch(e) {
-                    console.error('[VS Code] Callback relay error:', e);
+                    console.error('[VSCode] Callback relay error:', e);
                     return false;
                 }
             })();

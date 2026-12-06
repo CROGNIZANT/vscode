@@ -265,7 +265,7 @@ internal fun SafSyncEngine.uploadMirrorOnlyDocuments(
     // One notice for the open, not one per file, and spelled exactly as
     // [createChildrenInSaf] spells it for the identical situation. That is the
     // reason [onUploadIncomplete] exists at all: a provider that refuses one create
-    // refuses them all, and forty toasts of "the only copy is inside VS Code",
+    // refuses them all, and forty toasts of "the only copy is inside VSCode",
     // each three and a half seconds long behind a dialog the user cannot cancel, is
     // another way of telling them nothing. The cap rides along here rather than at
     // the walk itself because this is the point where the pass has a stranded file

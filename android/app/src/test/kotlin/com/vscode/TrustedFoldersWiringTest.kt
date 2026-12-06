@@ -55,7 +55,7 @@ class TrustedFoldersWiringTest {
             "} else if (d.cmd === 'manageTrustedFolders') { AndroidBridge.manageTrustedFolders(token); " +
                 "ch.postMessage({id: d.id, ok: true});" in relay,
         ) {
-            "the relay has no branch for manageTrustedFolders, so the command answers that VS Code does not know it"
+            "the relay has no branch for manageTrustedFolders, so the command answers that VSCode does not know it"
         }
     }
 

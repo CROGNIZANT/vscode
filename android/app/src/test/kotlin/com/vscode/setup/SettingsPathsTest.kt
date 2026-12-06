@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test
  *
  * Regression coverage for issue #3: a greedy regex used to rewrite these paths
  * swallowed the binary filename, leaving the terminal profile pointing at a
- * directory. VS Code validates profile paths with isFile(), so the profile was
+ * directory. VSCode validates profile paths with isFile(), so the profile was
  * silently dropped and the terminal profile picker went empty.
  *
  * settings.json is JSONC and belongs to the user, so these tests assert on the
@@ -111,7 +111,7 @@ class SettingsPathsTest {
 
         @Test
         fun `clears the -i arg that blocked shell integration`() {
-            // VS Code injects its bash integration only when the profile's args are
+            // VSCode injects its bash integration only when the profile's args are
             // empty or a known login form. "-i" is neither, so it silently skipped.
             val result = refreshManagedPaths(settings(oldDir, oldDir), shell, git, wrapper)
 

@@ -37,7 +37,7 @@ import java.io.File
  * third test does check it.
  *
  * `onSettingChanged:` is untouched and stays allowed -- a setting key is a
- * different kind of name, and VS Code's own Get Started walkthrough completes
+ * different kind of name, and VSCode's own Get Started walkthrough completes
  * its theme step on exactly the string ours does.
  *
  * The manifests are parsed with `org.json`, which `build.gradle.kts` puts on

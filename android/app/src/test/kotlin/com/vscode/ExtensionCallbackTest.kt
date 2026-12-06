@@ -70,7 +70,7 @@ class ExtensionCallbackTest {
 
     @Test
     fun `the scheme and host are matched case-insensitively while rejecting whitespace`() {
-        assertTrue(isExtensionCallback("VS Code", "callback"))
+        assertTrue(isExtensionCallback("VSCode", "callback"))
         assertTrue(isExtensionCallback("vscode", "Callback"))
         assertTrue(isExtensionCallback("VSCODE", "CALLBACK"))
         assertFalse(isExtensionCallback("vscode ", "callback"))
@@ -1220,8 +1220,8 @@ class WorkbenchUrlTest {
         val url = workbenchUrl(13337, "/projects", token)
 
         val messages = mapOf(
-            "interpolated" to "Loading VS Code at $url",
-            "concatenated" to "Loading VS Code at " + url + " now",
+            "interpolated" to "Loading VSCode at $url",
+            "concatenated" to "Loading VSCode at " + url + " now",
             "named twice" to "$url then $url",
             "assembled by a builder" to StringBuilder("at ").append(url).append(" ok").toString(),
             "carrying a further parameter" to "$url&reload=1",
@@ -1432,7 +1432,7 @@ class NavigationTokenLoggingTest {
         )
 
     private val redactedLog =
-        """        Logger.i(tag, "Loading VS Code at ${'$'}{redactToken(url)}")"""
+        """        Logger.i(tag, "Loading VSCode at ${'$'}{redactToken(url)}")"""
 
     @Test
     fun `the code as it stands reads clean`() {
@@ -1448,7 +1448,7 @@ class NavigationTokenLoggingTest {
     @Test
     fun `an interpolated URL is a leak`() {
         assertLeaks(
-            navigateSource("""        Logger.i(tag, "Loading VS Code at ${'$'}url")"""),
+            navigateSource("""        Logger.i(tag, "Loading VSCode at ${'$'}url")"""),
         )
     }
 
@@ -1460,7 +1460,7 @@ class NavigationTokenLoggingTest {
         // the real one next to it.
         val defeat = navigateSource(
             """        val safeUrl = redactToken(url)""",
-            """        Logger.i(tag, "Loading VS Code at " + url + " (" + safeUrl + ")")""",
+            """        Logger.i(tag, "Loading VSCode at " + url + " (" + safeUrl + ")")""",
         )
 
         assertLeaks(defeat)
@@ -1491,14 +1491,14 @@ class NavigationTokenLoggingTest {
         val wrappedRaw = navigateSource(
             """        Logger.i(""",
             """            tag,""",
-            """            "Loading VS Code at " +""",
+            """            "Loading VSCode at " +""",
             """                url,""",
             """        )""",
         )
         val wrappedRedacted = navigateSource(
             """        Logger.i(""",
             """            tag,""",
-            """            "Loading VS Code at ${'$'}{redactToken(url)}",""",
+            """            "Loading VSCode at ${'$'}{redactToken(url)}",""",
             """        )""",
         )
 

@@ -742,7 +742,7 @@ class FirstRunSetup(
      * directory, for encrypted f2fs) was checked against one measurement taken by hand, and what it
      * asks for moves with every pin. Every first run is a measurement of it, on a filesystem this
      * project does not have in its test devices, and the line below is how one is read off a
-     * device: it names the filesystem and goes to logcat (`adb logcat -s VS Code.FirstRunSetup`),
+     * device: it names the filesystem and goes to logcat (`adb logcat -s VSCode.FirstRunSetup`),
      * which Copy Bug Report does not carry. [before] is the free space the pre-flight read, after
      * its cache reclaim, and what is read here is a device that other apps were also writing to,
      * so a run that wrote less than [MEASURABLE_PAYLOAD_BYTES] says nothing and is not reported.
@@ -1465,7 +1465,7 @@ class FirstRunSetup(
         if (fromVersionCode < PIVOT_VERSION_CODE && !prefs.getBoolean(KEY_PIVOT_MIGRATED, false)) {
             var reclaimed = true
             // The server tree changed origin, not just version: what was there is a
-            // pre-built VS Code Server, and what replaces it is Code - OSS built
+            // pre-built VSCode Server, and what replaces it is Code - OSS built
             // from source. Their file sets differ (vsda and the bundled node are
             // gone, several paths moved), and extractAssetDir only ever writes over
             // what it recognises. Merging the two leaves orphans from the old tree
@@ -1554,7 +1554,7 @@ class FirstRunSetup(
      * Removes the built-in extensions an upgrade's server tree no longer carries.
      *
      * Extraction merges and never removes, and the server loads built-in extensions
-     * by listing `server/vscode-reh/extensions`, so an extension a VS Code bump drops
+     * by listing `server/vscode-reh/extensions`, so an extension a VSCode bump drops
      * or renames stayed on upgraded devices and loaded beside its replacement, with
      * both contributing the same views and editors. Upstream has renamed one before
      * (image-preview became media-preview).
@@ -2239,7 +2239,7 @@ class FirstRunSetup(
         private val setupMutex = Mutex()
 
         /**
-         * The release that replaces the pre-built VS Code Server with Code - OSS
+         * The release that replaces the pre-built VSCode Server with Code - OSS
          * built from source. Upgrades from anything earlier need the old server
          * tree removed rather than merged into.
          *

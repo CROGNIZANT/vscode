@@ -1,5 +1,5 @@
 /**
- * VS Code platform compatibility fix: SELECTIVE override.
+ * VSCode platform compatibility fix: SELECTIVE override.
  *
  * Termux-patched Node.js reports process.platform === "android" instead of "linux".
  * Many npm packages (Prisma, node-gyp, etc.) don't recognize "android" and fail
@@ -14,7 +14,7 @@
  * see the real "android" platform.
  *
  * Loaded via NODE_OPTIONS="--require=<path>/platform-fix.js" for Node.js processes,
- * and through the editor server's execArgv for the workers it starts: VS Code
+ * and through the editor server's execArgv for the workers it starts: VSCode
  * deletes NODE_OPTIONS from the extension host's environment, and a worker does
  * not run a preload it cannot see.
  */
@@ -319,7 +319,7 @@ if (process.platform === 'android') {
 
   // The Antigravity engine's page refuses to be framed by anything but a short
   // list of ancestors: itself, localhost and 127.0.0.1 on any port, and
-  // `vscode-webview:`, which is how desktop VS Code names the origin of its
+  // `vscode-webview:`, which is how desktop VSCode names the origin of its
   // webviews. Here a webview is served from https://<id>.vscode-cdn.net,
   // because the workbench is a web page, and that origin is not on the list,
   // so the browser refuses the frame and the panel stays empty. Every
@@ -368,13 +368,13 @@ if (process.platform === 'android') {
   // extension host, which could copy the engine anywhere; it holds back what an extension that means no harm
   // starts on its own.
   //
-  // Read from the machine settings file at each such call, and the way VS Code builds its settings from
+  // Read from the machine settings file at each such call, and the way VSCode builds its settings from
   // it: the keys of the root object are split at their dots into a tree, in file order, so
   // `"vscode.antigravity.runEngine": true`, `"vscode.antigravity": {"runEngine": true}` and the fully
   // nested form all name this setting, a later key replaces what an earlier one made, and a key whose
   // parent is a scalar is dropped. The same key inside another object, a language block included, is not
   // this setting. A file that does not parse turns nothing on, nor does one past SETTINGS_BYTES or nested past
-  // SETTINGS_DEPTH, nor anything there that is not a regular file (regularFileText). VS Code recovers from some
+  // SETTINGS_DEPTH, nor anything there that is not a regular file (regularFileText). VSCode recovers from some
   // syntax errors (a missing comma) and need not share those two limits, so the Settings editor can show the box
   // ticked over a file this reads as off, which keeps the engine down, the safe side of the two.
   var ENGINE_SETTING = 'vscode.antigravity.runEngine';
@@ -383,7 +383,7 @@ if (process.platform === 'android') {
 
   /**
    * `text` as JSON that JSON.parse takes, or null when it is not a settings file: comments out (a line
-   * comment ends at a CR as well as an LF, as VS Code's scanner ends it), a comma before a closing bracket
+   * comment ends at a CR as well as an LF, as VSCode's scanner ends it), a comma before a closing bracket
    * out, a raw control character inside a string escaped, a byte order mark dropped. One pass over the
    * text with strings kept whole, so no pattern can run away on a long one. A comment or a string that never
    * ends, a string that breaks across lines, or brackets nested past SETTINGS_DEPTH is not a settings file.
@@ -443,7 +443,7 @@ if (process.platform === 'android') {
     return out.join('');
   }
 
-  /** The setting as the tree VS Code builds from the keys of `raw` holds it: only `true` turns it on. */
+  /** The setting as the tree VSCode builds from the keys of `raw` holds it: only `true` turns it on. */
   function engineValue(raw) {
     if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return false;
     var root = Object.create(null);
@@ -481,7 +481,7 @@ if (process.platform === 'android') {
     }
   }
 
-  // The gate's own reading, for the process monitor extension: VS Code reads the setting more leniently than
+  // The gate's own reading, for the process monitor extension: VSCode reads the setting more leniently than
   // engineValue does, so the Settings editor can show it on while the engine stays off, and the extension says so.
   globalThis[Symbol.for('vscode.engineGate')] = Object.freeze({ engineTurnedOn: engineTurnedOn, settingsFile: SETTINGS_FILE });
 

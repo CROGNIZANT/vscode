@@ -1,10 +1,10 @@
-# VS Code: Development Milestones
+# VSCode: Development Milestones
 
 ## Overview
 
 ```
 M0 (POC)       → Proof of Concept: WebView + Node.js on Android
-M1 (Core)      → VS Code running in WebView with extension support
+M1 (Core)      → VSCode running in WebView with extension support
 M2 (Mobile)    → Mobile UX: keyboard, touch, Android integration
 M3 (DevEnv)    → All-in-One: Python, npm, bundled tools & extensions
 M4 (Polish)    → Performance, SAF, GitHub OAuth, storage management
@@ -27,9 +27,9 @@ M6 (Release)   → Play Store release
 
 ## M0: Proof of Concept
 
-**Goal**: Validate the core architecture: can we run a Node.js process on Android and load VS Code Server in a WebView that connects to it via localhost?
+**Goal**: Validate the core architecture: can we run a Node.js process on Android and load VSCode Server in a WebView that connects to it via localhost?
 
-**Deliverable**: Android app that launches VS Code REH (Remote Extension Host) server via bundled Node.js and renders the VS Code Workbench in a WebView.
+**Deliverable**: Android app that launches VSCode REH (Remote Extension Host) server via bundled Node.js and renders the VSCode Workbench in a WebView.
 
 ### Entry Criteria:
 
@@ -53,14 +53,14 @@ M6 (Release)   → Play Store release
 
 3. **Launch Node.js from Kotlin**
    - [x] Find binary path via `applicationInfo.nativeLibraryDir` (`Environment.getNodePath`)
-   - [x] `ProcessBuilder` to launch Node.js with VS Code REH server script (`server/server.js`)
+   - [x] `ProcessBuilder` to launch Node.js with VSCode REH server script (`server/server.js`)
    - [x] Set environment variables (HOME, PATH, LD_LIBRARY_PATH, NODE_PATH, etc.)
    - [x] Poll localhost:PORT via HTTP health check until server responds (`ProcessManager.waitForReady`)
 
 4. **Load WebView pointing to localhost**
    - [x] Configure WebView settings (JS enabled, DOM storage, zoom disabled, etc.)
-   - [x] Load `http://localhost:PORT/` with VS Code Workbench UI
-   - [x] VS Code's internal WebSocket IPC handles bidirectional communication
+   - [x] Load `http://localhost:PORT/` with VSCode Workbench UI
+   - [x] VSCode's internal WebSocket IPC handles bidirectional communication
 
 5. **Foreground Service**
    - [x] Foreground Service with `specialUse` type to keep Node.js alive (`NodeService`)
@@ -69,20 +69,20 @@ M6 (Release)   → Play Store release
 ### Success Criteria:
 
 - [x] Node.js ARM64 binary runs on physical ARM64 Android device
-- [x] VS Code REH server responds on localhost (health check via HTTP GET)
-- [x] WebView renders VS Code Workbench from localhost
-- [x] VS Code internal WebSocket IPC functions correctly (editor ↔ server)
+- [x] VSCode REH server responds on localhost (health check via HTTP GET)
+- [x] WebView renders VSCode Workbench from localhost
+- [x] VSCode internal WebSocket IPC functions correctly (editor ↔ server)
 - [x] Process survives app backgrounding (via Foreground Service with START_STICKY)
 
 ### Estimated Effort: 1-2 weeks
 
 ---
 
-## M1: VS Code Core
+## M1: VSCode Core
 
-**Goal**: VS Code Workbench running in WebView with extension support via Open VSX.
+**Goal**: VSCode Workbench running in WebView with extension support via Open VSX.
 
-**Deliverable**: Full VS Code UI with working editor, file explorer, extensions, and terminal.
+**Deliverable**: Full VSCode UI with working editor, file explorer, extensions, and terminal.
 
 ### Entry Criteria:
 
@@ -92,7 +92,7 @@ M6 (Release)   → Play Store release
 
 ### Tasks:
 
-1. **Build VS Code REH server for ARM64**
+1. **Build VSCode REH server for ARM64**
 
    > The build compiles Code - OSS from the MIT `microsoft/vscode` source:
    > `scripts/build-vscode-oss.sh` applies the numbered unified diffs in
@@ -106,20 +106,20 @@ M6 (Release)   → Play Store release
    > The boxes below record how the server was obtained at M1, so the paths they
    > name belong to that milestone rather than to the tree.
 
-   - [x] Download pre-built VS Code Server (vscode-reh) for Linux ARM64
-   - [x] Apply VS Code branding patch (`patches/code-server/product.diff`)
+   - [x] Download pre-built VSCode Server (vscode-reh) for Linux ARM64
+   - [x] Apply VSCode branding patch (`patches/code-server/product.diff`)
    - [x] Branding covers: nameShort, nameLong, applicationName, dataFolderName, Open VSX gallery, telemetry off
 
-2. **Bundle VS Code server in APK**
+2. **Bundle VSCode server in APK**
    - [x] Package `vscode-reh/` output into app assets directory
    - [x] Extract to app-private storage on first run (`FirstRunSetup.extractAssetDir`)
    - [x] Launch via bundled Node.js binary (`ProcessManager.startServer`)
-   - [x] Web client served by VS Code REH server (bundled in same assets)
+   - [x] Web client served by VSCode REH server (bundled in same assets)
 
 3. **File system**
    - [x] Workspace directory: `filesDir/projects` on a new install; an install that already had `/storage/emulated/0/Android/data/<pkg>/files/projects` keeps it (`Environment.getProjectsDir`)
    - [x] Welcome project created on first run (`FirstRunSetup.createWelcomeProject`)
-   - [x] File explorer works via VS Code
+   - [x] File explorer works via VSCode
 
 4. **Cross-compile node-pty for ARM64 Android**
    - [x] Setup node-gyp cross-compilation with NDK (`scripts/build-native-addons.sh`)
@@ -129,7 +129,7 @@ M6 (Release)   → Play Store release
 
 5. **Terminal integration**
    - [x] Bundle bash shell as `libbash.so` in `jniLibs/arm64-v8a/`
-   - [x] Configure terminal profile in VS Code settings (`terminal.integrated.profiles.linux`)
+   - [x] Configure terminal profile in VSCode settings (`terminal.integrated.profiles.linux`)
    - [x] TERMINFO configured via environment variables
    - [x] Symlinks created in `usr/bin/` via `FirstRunSetup.setupToolSymlinks`
 
@@ -143,22 +143,22 @@ M6 (Release)   → Play Store release
    - [x] Bundle Git as `libgit.so` in `jniLibs/arm64-v8a/`
    - [x] Configure `GIT_EXEC_PATH`, `GIT_TEMPLATE_DIR`, `GIT_SSL_CAPATH` environment variables
    - [x] Setup git-core symlinks and exec path (`FirstRunSetup.setupGitCore`)
-   - [x] Configure `git.path` in VS Code settings for SCM panel integration
+   - [x] Configure `git.path` in VSCode settings for SCM panel integration
 
 8. **Extension marketplace**
    - [x] Open VSX gallery configured in `product.json` (`extensionsGallery.serviceUrl`)
    - [x] Verify search/browse/install works
-   - [x] ripgrep bundled as `libripgrep.so` for VS Code's search functionality (`FirstRunSetup.setupRipgrepVscodeSymlink`)
+   - [x] ripgrep bundled as `libripgrep.so` for VSCode's search functionality (`FirstRunSetup.setupRipgrepVscodeSymlink`)
 
 ### Success Criteria:
 
-- [x] VS Code Workbench UI renders correctly in WebView
+- [x] VSCode Workbench UI renders correctly in WebView
 - [x] Monaco Editor works (typing, syntax highlighting, multi-cursor)
 - [x] File explorer shows files, can create/edit/save
 - [x] Terminal opens with working bash shell
 - [x] tmux available as standalone terminal multiplexer
 - [x] Git works in terminal (`git --version`, `git init`, `git commit`)
-- [x] Git status works in VS Code SCM panel (`git.path` configured)
+- [x] Git status works in VSCode SCM panel (`git.path` configured)
 - [x] Can install extensions from Open VSX
 - [x] Extensions activate and function (bundled: ESLint, Prettier, Python, Tailwind CSS)
 
@@ -168,7 +168,7 @@ M6 (Release)   → Play Store release
 
 ## M2: Mobile UX
 
-**Goal**: Make VS Code actually usable on a touchscreen device.
+**Goal**: Make VSCode actually usable on a touchscreen device.
 
 **Deliverable**: Comfortable coding experience on phone/tablet.
 
@@ -176,7 +176,7 @@ M6 (Release)   → Play Store release
 
 - [x] All M1 success criteria passed
 - [x] No open P0 defects in M1 scope
-- [x] VS Code core session remains stable for 30 minutes (editing + terminal + extension)
+- [x] VSCode core session remains stable for 30 minutes (editing + terminal + extension)
 
 ### Tasks:
 
@@ -194,7 +194,7 @@ M6 (Release)   → Play Store release
 2. **Keyboard handling**
    - [x] `windowSoftInputMode = adjustResize` (in `AndroidManifest.xml`)
    - [x] WebView viewport resizes when keyboard appears
-   - [x] Cursor scrolls into view via VS Code's built-in behavior
+   - [x] Cursor scrolls into view via VSCode's built-in behavior
 
 3. **Touch optimization** (`VSCodeWebView.kt`)
    - [x] Disable WebView zoom (`setSupportZoom(false)`, `textZoom = 100`)
@@ -220,13 +220,13 @@ M6 (Release)   → Play Store release
    - [x] `GestureTrackpad` has a `contentDescription`, `R.string.trackpad_description` ("Arrow key trackpad. Drag to move cursor.")
    - [x] Button min height enforced by ExtraKeyRow layout
 
-8. **Android Intent: "Open with VS Code"** (`AndroidManifest.xml`) **- withdrawn, see below**
+8. **Android Intent: "Open with VSCode"** (`AndroidManifest.xml`) **- withdrawn, see below**
    - [ ] ~~Intent filter registered for broad code file types (text/\*, application/json, etc.)~~ **withdrawn**
    - [ ] ~~File reception handled in `MainActivity.handleOpenFileIntent()`~~ **never existed; see the note below**
 
    > **This no longer ships, and must not be restored as written.** The filters advertised this app
    > for about twenty source-file extensions and nothing ever opened one: the receiving hook had no
-   > consumer, so choosing VS Code from "Open with" brought up the editor on the default folder
+   > consumer, so choosing VSCode from "Open with" brought up the editor on the default folder
    > with no file and no message. `handleOpenFileIntent()` is named above but exists in no commit;
    > it was only ever written down here.
    >
@@ -238,7 +238,7 @@ M6 (Release)   → Play Store release
    > work. `AndroidManifest.xml` carries this reasoning where the filters used to sit.
 
 9. **Crash recovery** (`VSCodeWebViewClient.kt`, `MainActivity.kt`)
-   - [x] `onRenderProcessGone`: calls `recreateWebView()` (removes crashed WebView, creates new, re-setups, reloads VS Code)
+   - [x] `onRenderProcessGone`: calls `recreateWebView()` (removes crashed WebView, creates new, re-setups, reloads VSCode)
    - [x] Node.js death: auto-restart via `NodeService` + foreground service (`ProcessManager`)
    - [x] `onTrimMemory`: writes memory pressure file + notifies JS via `window.__vscode?.onLowMemory?.(level)`
 
@@ -246,10 +246,10 @@ M6 (Release)   → Play Store release
 
 - [x] Can comfortably type code using soft keyboard + Extra Key Row (multi-page with GestureTrackpad)
 - [x] Ctrl+S, Ctrl+P, Ctrl+Shift+P work via Extra Key Row modifier interceptor
-- [x] Copy/paste works between VS Code and other apps (`ClipboardBridge`)
+- [x] Copy/paste works between VSCode and other apps (`ClipboardBridge`)
 - [x] App works in portrait, landscape, split-screen
 - [x] Accessibility: contentDescription on all Extra Key Row controls + GestureTrackpad
-- [x] "Open with VS Code" works from file manager (intent filter registered) **- withdrawn, see item 8**
+- [x] "Open with VSCode" works from file manager (intent filter registered) **- withdrawn, see item 8**
 - [x] App recovers from WebView crash (`recreateWebView`) and Node.js death (auto-restart)
 
 ### Estimated Effort: 2-3 weeks
@@ -288,7 +288,7 @@ M6 (Release)   → Play Store release
 4. **Pre-bundled extensions** (`FirstRunSetup.extractBundledExtensions`)
    - [x] 4 marketplace extensions bundled offline in `assets/extensions/`:
      - ESLint, Prettier, Python, Tailwind CSS
-   - [x] 5 custom VS Code extensions:
+   - [x] 5 custom VSCode extensions:
      - `vscode.vscode-welcome-1.9.7`, welcome tab with quick actions
      - `vscode.vscode-saf-bridge-1.12.8`, SAF storage integration
      - `vscode.vscode-process-monitor-1.4.7`, phantom process monitoring
@@ -339,7 +339,7 @@ M6 (Release)   → Play Store release
 
 2. **Memory optimization** (`ProcessManager.kt`, `MainActivity.kt`)
    - [x] V8 `--max-old-space-size=512` set in Node.js launch args
-   - [x] `onTrimMemory` handler: writes memory pressure file + notifies VS Code JS layer
+   - [x] `onTrimMemory` handler: writes memory pressure file + notifies VSCode JS layer
    - [x] WebView data directory isolated via `WebView.setDataDirectorySuffix("vscode")`
 
 3. **Startup time optimization** (`VSCodeApp.kt`, `SplashActivity.kt`)
@@ -350,7 +350,7 @@ M6 (Release)   → Play Store release
 
 4. **Phantom process monitoring** (`process-monitor.js`, `vscode-process-monitor` extension)
    - [x] `process-monitor.js` extracted to `server/` on first run: monitors child process count
-   - [x] `vscode.vscode-process-monitor` extension bundled: provides in-VS Code UI
+   - [x] `vscode.vscode-process-monitor` extension bundled: provides in-VSCode UI
    - [x] Exit code 137 (SIGKILL) handling in `ProcessManager`: detects OOM/phantom kill
    - [x] Extension Host and ptyHost run as `worker_threads.Worker()` (saves 2 phantom process slots)
    - [x] Idle language servers are marked in the process tree after five minutes without CPU; nothing kills them, because the owning extension restarts a killed server within a second (measured), so the details view names disabling that extension as what frees a slot
@@ -368,13 +368,13 @@ M6 (Release)   → Play Store release
    - [x] Deep link callback: `vscode://callback?data=ENCODED_JSON`, generic rather than per provider
    - [x] `MainActivity.onNewIntent` reads the id with `callbackRequestId()` and injects the payload into the page
    - [x] `AuthTabWindow` arms the request ids a launch carries, so a callback nothing asked for is refused
-   - [x] Push/pull to GitHub works from VS Code SCM panel after auth
+   - [x] Push/pull to GitHub works from VSCode SCM panel after auth
 
 7. **External storage access (SAF)** (`SafStorageManager.kt`, `SafSyncEngine.kt`, `vscode-saf-bridge` extension)
    - [x] Full Storage Access Framework implementation
    - [x] `SafStorageManager`: folder picker, persisted permissions, mirror directory management
    - [x] `SafSyncEngine`: initial sync + ongoing `FileObserver` for bidirectional sync
-   - [x] `vscode.vscode-saf-bridge` extension: VS Code UI for SAF folder management
+   - [x] `vscode.vscode-saf-bridge` extension: VSCode UI for SAF folder management
    - [x] `AndroidBridge`: JS bridge methods (`openSafFolder`, `getRecentFolders`, `openRecentFolder`)
 
 ### Success Criteria:
@@ -427,7 +427,7 @@ M6 (Release)   → Play Store release
 
 4. **Language Picker UI** (`SplashActivity.kt`, `ToolchainActivity.kt`, `ToolchainPickerAdapter.kt`)
    - [x] First-run UI: "What do you code in?" with language checkboxes (`SplashActivity.showToolchainPicker()`, `layout_toolchain_picker.xml`)
-   - [x] Toolchains screen for adding/removing languages post-install (`ToolchainActivity` with MANAGER mode, `activity_toolchain.xml`). Reached by long-pressing the launcher icon and choosing **Manage toolchains** (`SplashActivity.publishToolchainShortcut()`), or from the Command Palette entry **VS Code: Manage Toolchains**, which the bundled SAF bridge extension sends as the `openToolchainSettings` bridge command; there is no Settings entry and the activity is not exported
+   - [x] Toolchains screen for adding/removing languages post-install (`ToolchainActivity` with MANAGER mode, `activity_toolchain.xml`). Reached by long-pressing the launcher icon and choosing **Manage toolchains** (`SplashActivity.publishToolchainShortcut()`), or from the Command Palette entry **VSCode: Manage Toolchains**, which the bundled SAF bridge extension sends as the `openToolchainSettings` bridge command; there is no Settings entry and the activity is not exported
    - [x] Download progress UI, error handling, retry (`SplashActivity.startDownloads()`, `layout_toolchain_progress.xml`, `Action.RETRY/CANCEL`)
    - [x] Size display per toolchain before download (`ToolchainPickerAdapter` shows `~${formatSize(info.estimatedSize)}`)
 
@@ -538,14 +538,14 @@ _Order: audit code → configure release build → test on devices → validate 
 #### Phase 3: Branding & Store Presence
 
 8. **Branding**
-   - [x] Design VS Code icon/logo (original, not VS Code's): Android bot + VS Code X mark
+   - [x] Design VSCode icon/logo (original, not VSCode's): Android bot + VSCode X mark
    - [x] Adaptive icon for Android 13+ (foreground + background layers)
    - [x] App screenshots for Play Store (5 screenshots: welcome, terminal, code editor, extensions, explorer)
    - [x] Feature graphic (1024x500): blue gradient with logo and feature highlights
 
 9. **Legal compliance**
    - [x] Privacy policy (required for Play Store): `docs/PRIVACY_POLICY.md`
-   - [x] MIT license notice for VS Code source: `docs/LEGAL_NOTICES.md`
+   - [x] MIT license notice for VSCode source: `docs/LEGAL_NOTICES.md`
    - [x] Trademark disclaimers: included in LEGAL_NOTICES.md
    - [x] Disclaimer in app About screen: `showAboutDialog()` with MIT/trademark/Open VSX notices
 
@@ -567,7 +567,7 @@ _Order: audit code → configure release build → test on devices → validate 
 #### Phase 4: Ship
 
 12. **Play Store listing** _(requires Google Play Developer account)_
-    - [x] Title: "VS Code"
+    - [x] Title: "VSCode"
     - [x] Short description + full description with feature list
     - [x] Screenshots: phone + tablet (from task 8)
     - [x] Category: Developer Tools
@@ -611,7 +611,7 @@ _Order: audit code → configure release build → test on devices → validate 
 | Milestone                       | Duration  | Cumulative  |
 | ------------------------------- | --------- | ----------- |
 | M0: Proof of Concept            | 1-2 weeks | 1-2 weeks   |
-| M1: VS Code Core                | 3-4 weeks | 5-6 weeks   |
+| M1: VSCode Core                | 3-4 weeks | 5-6 weeks   |
 | M2: Mobile UX                   | 2-3 weeks | 7-9 weeks   |
 | M3: All-in-One Dev Environment  | 3-4 weeks | 10-13 weeks |
 | M4: Polish & Performance        | 3-4 weeks | 13-17 weeks |
@@ -624,9 +624,9 @@ _Order: audit code → configure release build → test on devices → validate 
 
 ```mermaid
 flowchart LR
-  M0A["M0: Node.js ARM64 build"] --> M1A["M1: VS Code REH for ARM64"]
+  M0A["M0: Node.js ARM64 build"] --> M1A["M1: VSCode REH for ARM64"]
   M1A --> M2A["M2: Extra Key Row"]
-  M0B["M0: WebView + localhost"] --> M1B["M1: VS Code in WebView"]
+  M0B["M0: WebView + localhost"] --> M1B["M1: VSCode in WebView"]
   M1B --> M4["M4: Performance"]
   M1C["M1: node-pty + terminal"] --> M3["M3: Python + tools"]
   M3 --> M5["M5: Toolchain Ecosystem"]
@@ -635,7 +635,7 @@ flowchart LR
   M5 --> M6
 ```
 
-The hardest part is **M0 + M1**: getting Node.js and VS Code actually running on Android. Once that works, everything else is incremental.
+The hardest part is **M0 + M1**: getting Node.js and VSCode actually running on Android. Once that works, everything else is incremental.
 
 ---
 
@@ -648,7 +648,7 @@ Features planned for after Play Store launch, prioritized by user demand.
 - Lightweight CLI for installing additional tools from Termux repository (2000+ packages)
 - `vscode pkg install <package>`: download, extract, configure PATH
 - `vscode pkg list` / `vscode pkg remove <package>` / `vscode pkg search <query>`
-- Curated installer UI inside VS Code (not just terminal-based)
+- Curated installer UI inside VSCode (not just terminal-based)
 - Targets: PHP, Perl, Lua, and other tools beyond bundled/on-demand toolchains
 
 ### Additional On-demand Toolchains

@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Log
 
 object Logger {
-    private const val TAG_PREFIX = "VS Code"
+    private const val TAG_PREFIX = "VSCode"
     var debugEnabled = false
         private set
 

@@ -140,7 +140,7 @@ class ServerGaveUpPageTest {
         }
     }
     /**
-     * A page the editor starts by itself while the log is read (VS Code's Reload Window, a main-frame
+     * A page the editor starts by itself while the log is read (VSCode's Reload Window, a main-frame
      * load error) moves the page generation and not the request. With the server given up that load
      * gets the gateway's empty 503, and the page that says what happened has to go up over it: since
      * a terminal notice is no longer raised beside the page, skipping it left a blank screen and

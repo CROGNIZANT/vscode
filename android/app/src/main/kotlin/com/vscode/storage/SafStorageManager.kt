@@ -25,7 +25,7 @@ import kotlin.concurrent.thread
 import androidx.core.content.edit
 
 /**
- * Manages Storage Access Framework (SAF) interactions for VS Code.
+ * Manages Storage Access Framework (SAF) interactions for VSCode.
  *
  * Responsibilities:
  * - Launching/handling folder picker results
@@ -34,7 +34,7 @@ import androidx.core.content.edit
  * - Coordinating initial sync + ongoing file watching via [SafSyncEngine]
  *
  * SAF provides access to user-selected folders via content:// URIs. Since
- * VS Code Server (Node.js) requires real filesystem paths, we maintain a
+ * VSCode Server (Node.js) requires real filesystem paths, we maintain a
  * local "mirror" directory that is kept in sync with the SAF source.
  */
 class SafStorageManager(context: Context) {
@@ -446,7 +446,7 @@ class SafStorageManager(context: Context) {
     /**
      * The device folder whose mirror the workbench has opened, if it opened one.
      *
-     * VS Code switches folders by navigating its own WebView, so a folder reached
+     * VSCode switches folders by navigating its own WebView, so a folder reached
      * through Open Recent, the Get Started list or Open Folder never passes
      * through the picker and never starts a watcher. Kotlin sees only the
      * finished page load, and this is what turns that URL back into the grant it

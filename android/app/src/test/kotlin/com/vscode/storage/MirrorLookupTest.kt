@@ -14,7 +14,7 @@ import java.io.File
  * Tests for [SafStorageManager.folderForOpenedPath], which turns a path the
  * workbench navigated to back into the device folder it mirrors.
  *
- * VS Code switches folders by loading its own `?folder=` URL, so Open Recent,
+ * VSCode switches folders by loading its own `?folder=` URL, so Open Recent,
  * the Get Started list and Open Folder never reach the picker. Kotlin sees only
  * the finished page load, and without this lookup it had no way to tell a mirror
  * from an ordinary project directory: the folder was served read-write with

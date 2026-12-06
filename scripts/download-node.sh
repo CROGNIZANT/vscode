@@ -16,8 +16,8 @@ set -euo pipefail
 #
 # Termux's package is a maintained Bionic build with the same 16 KB page
 # alignment Android 16 requires. Taking it removes a cross-compile we do not have
-# the means to debug, and it tracks the Node line VS Code names in remote/.npmrc,
-# which is what made the VS Code version bump possible at all. It matches that
+# the means to debug, and it tracks the Node line VSCode names in remote/.npmrc,
+# which is what made the VSCode version bump possible at all. It matches that
 # target in the major only: this script pins nothing and takes whatever
 # nodejs-lts the Termux index carries, and build-native-addons.sh checks only
 # that the major matches its addon headers.
@@ -37,8 +37,8 @@ PACKAGES_URL="$TERMUX_REPO/dists/stable/main/binary-aarch64/Packages"
 # in scripts/lib/termux-packages.sh.
 TERMUX_FALLBACK_REPO="https://packages-cf.termux.dev/apt/termux-main"
 
-# nodejs-lts, not nodejs: the LTS package tracks the line VS Code targets, while
-# the plain one runs ahead of it. Check what a VS Code version wants with
+# nodejs-lts, not nodejs: the LTS package tracks the line VSCode targets, while
+# the plain one runs ahead of it. Check what a VSCode version wants with
 #   curl -s https://raw.githubusercontent.com/microsoft/vscode/<tag>/remote/.npmrc
 PACKAGE="${NODE_PACKAGE:-nodejs-lts}"
 

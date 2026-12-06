@@ -18,7 +18,7 @@ FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Matches .nvmrc at the VS Code tag being built: the Node this build host runs.
+# Matches .nvmrc at the VSCode tag being built: the Node this build host runs.
 # The Node that ends up on the device is Termux's nodejs-lts (download-node.sh),
 # which has to match the tag's remote/.npmrc `target` in the major. At 1.133.0 all
 # three were 24.18.0; at 1.139.1 .nvmrc is still 24.18.0 while `target` is
@@ -74,7 +74,7 @@ RUN set -eux; \
     node --version; \
     npm --version
 
-# gulp is invoked with --max-old-space-size=8192 by VS Code's own npm script, so
+# gulp is invoked with --max-old-space-size=8192 by VSCode's own npm script, so
 # the container needs headroom well above the default.
 ENV NODE_OPTIONS=--max-old-space-size=8192
 

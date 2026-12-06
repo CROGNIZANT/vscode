@@ -52,7 +52,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
 RECORD = "DEVICE_RUN_RECORD"
-HEADER = "# VS Code device run record. Written by scripts/device-test.sh --instrumented. Do not edit."
+HEADER = "# VSCode device run record. Written by scripts/device-test.sh --instrumented. Do not edit."
 # The trees the record certifies: what the debug APK is built from, and what is run against it.
 TREES = (("main-tree", "android/app/src/main"), ("androidtest-tree", "android/app/src/androidTest"))
 NUMBERS = ("tests", "failures", "errors", "skipped", "api")

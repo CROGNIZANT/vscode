@@ -15,12 +15,12 @@ import java.nio.file.Files
 /**
  * Which folders the person has let the app open as the workspace.
  *
- * The editor server runs without VS Code's own Workspace Trust (`--disable-workspace-trust`: the
+ * The editor server runs without VSCode's own Workspace Trust (`--disable-workspace-trust`: the
  * server reads it once at spawn, one server serves every folder, and ESLint and Python refuse to
  * activate without it), so opening a folder runs code from its files: the linter loads
  * `eslint.config.js`, Tailwind loads `tailwind.config.js`, Python reads the folder's settings, tasks
  * and launch configurations. This record is the app's own answer, asked on the Android side where
- * both the folder and a person to ask are at hand. It is not VS Code's feature and does not feed it.
+ * both the folder and a person to ask are at hand. It is not VSCode's feature and does not feed it.
  *
  * Trusted without asking, in this order:
  *  - the default projects directory, as that exact path. It is never stored: stored, every folder

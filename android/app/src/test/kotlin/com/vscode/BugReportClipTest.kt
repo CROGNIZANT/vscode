@@ -57,7 +57,7 @@ class BugReportClipTest {
             "the report"
         }
         mockkStatic(ClipData::class)
-        every { ClipData.newPlainText("VS Code Bug Report", "the report") } returns clip
+        every { ClipData.newPlainText("VSCode Bug Report", "the report") } returns clip
         every { clip.description } returns description
         every { description.setExtras(any()) } answers { events += "extras" }
         mockkConstructor(PersistableBundle::class)

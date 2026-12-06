@@ -59,7 +59,7 @@ fun MainActivity.openFolderPicker() {
 /**
  * Starts watching a mirror the workbench opened without going through Kotlin.
  *
- * VS Code switches folders by navigating its own WebView: Open Recent, the
+ * VSCode switches folders by navigating its own WebView: Open Recent, the
  * Get Started list and Open Folder all build a `?folder=` URL and load it.
  * The picker is the only thing that ever started a watcher, so a folder
  * reached any of those ways was served read-write with nothing syncing it.
@@ -126,7 +126,7 @@ internal fun MainActivity.adoptWorkbenchFolder(folderPath: String, pagePath: Str
  * 0. Asks whether the folder may be opened, when its copy is not trusted yet
  * 1. Persists the URI permission
  * 2. Syncs folder contents to a local mirror (with progress dialog)
- * 3. Reloads VS Code with the mirror path
+ * 3. Reloads VSCode with the mirror path
  *
  * The question comes first, ahead of the grant, the copy, the watcher and the claim on the copy
  * ([openSafFolder] takes all four at its start), so that a no leaves none of them behind and nobody
@@ -331,7 +331,7 @@ internal fun MainActivity.openSafFolder(uri: Uri, navigate: Boolean, adoptedPath
 
             dialog.dismiss()
 
-            // Reload VS Code with the mirror, or with the workspace it holds,
+            // Reload VSCode with the mirror, or with the workspace it holds,
             // by the folder's own name where that is safe. The listing and the
             // link are off the main thread for the reason every other disk
             // read here is: `MainThreadWatch` installs a policy that logs one,

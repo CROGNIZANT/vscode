@@ -412,14 +412,14 @@ internal fun FirstRunSetup.setupToolSymlinksImpl() {
 
 
 /**
- * Creates a symlink so VS Code's ripgrep finds rg at its expected path.
+ * Creates a symlink so VSCode's ripgrep finds rg at its expected path.
  *
  * The binary lives in nativeLibraryDir as libripgrep.so, because SELinux will
- * not exec anything under filesDir. VS Code looks for it inside the server
+ * not exec anything under filesDir. VSCode looks for it inside the server
  * tree instead, so the two are joined by a symlink -- execve resolves it and
  * checks the target, which is where execution is allowed.
  *
- * The path it looks in moved in VS Code 1.133: @vscode/ripgrep with a single
+ * The path it looks in moved in VSCode 1.133: @vscode/ripgrep with a single
  * bin/rg became @vscode/ripgrep-universal with one directory per platform.
  * Both are linked, so an install carrying either tree finds it; the older one
  * costs a directory and a symlink.
@@ -1217,7 +1217,7 @@ internal fun FirstRunSetup.ensureToolchainEnvSourcingImpl() {
  * npm, npx, pip, claude and every toolchain binary are bash functions, not
  * files, because SELinux denies execve under filesDir. They were defined in
  * `.bashrc` alone, and bash reads `.bashrc` only when it is interactive. So
- * everything that runs a command through `bash -c` -- a VS Code task, an npm
+ * everything that runs a command through `bash -c` -- a VSCode task, an npm
  * lifecycle script, a build step an extension spawns -- was told
  * "command not found" for a command the terminal beside it ran fine, and a
  * toolchain that had installed correctly looked broken from the editor.
@@ -1284,7 +1284,7 @@ internal fun FirstRunSetup.ensureToolchainEnvSourcingImpl() {
  */
 internal fun FirstRunSetup.createBashEnvFileImpl() {
     val envFile = File(Environment.getBashEnvPath(context))
-    // platform-fix.js reaches a shell through NODE_OPTIONS, and VS Code deletes
+    // platform-fix.js reaches a shell through NODE_OPTIONS, and VSCode deletes
     // NODE_OPTIONS from the extension host's environment. A bash the extension
     // host starts, the Claude Code panel's Bash tool among them, would then run
     // npm() with no preload to read VSCODE_PLATFORM_FIX, so a package whose
@@ -1294,7 +1294,7 @@ internal fun FirstRunSetup.createBashEnvFileImpl() {
     val platformFix = "${context.filesDir.absolutePath}/server/platform-fix.js"
     val preload = """
 
-# The Node preload, when VS Code's extension host started this shell without it.
+# The Node preload, when VSCode's extension host started this shell without it.
 case " ${'$'}{NODE_OPTIONS-} " in
     *"/server/platform-fix.js"*) ;;
     *) export NODE_OPTIONS="--require=$platformFix${'$'}{NODE_OPTIONS:+ ${'$'}NODE_OPTIONS}" ;;
@@ -1678,7 +1678,7 @@ function __vscode_pip_explain {
     if [ -n "${'$'}__tk" ]; then
         echo "vscode: tkinter and turtle are not included, and pip cannot add them;" >&2
         echo "vscode: 'tk' on PyPI is an unrelated package." >&2
-        echo "vscode: https://rmyndharis.github.io/VS Code/guide.html#python-packages-written-in-c" >&2
+        echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
     fi
     [ "${'$'}__status" -eq 0 ] && return 0
     [ -n "${'$'}{__VSCODE_PIP_NOTED-}" ] && return 0
@@ -1687,7 +1687,7 @@ function __vscode_pip_explain {
     echo "vscode: a package failed to build. Native builds may need the optional C/C++ toolchain" >&2
     echo "vscode: and Android-compatible dependencies, or a compatible prebuilt wheel." >&2
     echo "vscode: Check pip's error output for the cause." >&2
-    echo "vscode: https://rmyndharis.github.io/VS Code/guide.html#python-packages-written-in-c" >&2
+    echo "vscode: https://rmyndharis.github.io/VSCode/guide.html#python-packages-written-in-c" >&2
 }
 """
 
@@ -1973,7 +1973,7 @@ internal fun FirstRunSetup.createWelcomeProjectImpl() {
     val welcomeFile = File(projectsDir, "README.md")
     if (!welcomeFile.exists()) {
         val content = """
-            # Welcome to VS Code
+            # Welcome to VSCode
 
             This is your default projects directory. Create folders here to start coding.
 
@@ -2198,7 +2198,7 @@ internal fun FirstRunSetup.createTmuxConfImpl() {
 /** The guardless half of [createTmuxConf], through a link at the path. */
 internal fun FirstRunSetup.writeTmuxConf(): Boolean {
     val content = """
-        # VS Code tmux configuration
+        # VSCode tmux configuration
         set -g mouse on
         set -g default-terminal "xterm-256color"
         set -g history-limit 10000
@@ -2235,7 +2235,7 @@ internal const val LINKED_SETTINGS_UNWRITTEN =
  * this line with nothing that should follow it, and if the writer's wording
  * moved the repair would silently stop recognising its own output.
  */
-private const val BASHRC_HEADER = "# VS Code bash configuration"
+private const val BASHRC_HEADER = "# VSCode bash configuration"
 
 
 /** What [ensureToolchainEnvSourcing] appends to a `.bashrc` that does not source the toolchain file. */
@@ -2293,7 +2293,7 @@ private val DEVICE_NPMRC_LINE =
  * `.bashrc` beside it is the opposite: appended to, never regenerated, so a user
  * may edit that one freely.
  */
-private const val BASH_ENV_HEADER = """# VS Code: sourced by NON-INTERACTIVE bash through BASH_ENV.
+private const val BASH_ENV_HEADER = """# VSCode: sourced by NON-INTERACTIVE bash through BASH_ENV.
 # Generated at every launch -- edit ~/.bashrc instead, which is yours.
 #
 # npm, npx, pip, claude and the toolchain binaries are shell functions because
@@ -2314,7 +2314,7 @@ private const val BASH_ENV_HEADER = """# VS Code: sourced by NON-INTERACTIVE bas
 /**
  * Where an interactive shell starts when, and only when, nobody chose for it.
  *
- * bash runs `.bashrc` for every interactive shell, including the ones VS Code
+ * bash runs `.bashrc` for every interactive shell, including the ones VSCode
  * started in a directory it picked. The server's `getCwd` takes the launch
  * config's `cwd` first, which is the folder right-clicked in the explorer or the
  * one an extension passed to `createTerminal`, then `terminal.integrated.cwd`,
@@ -2437,7 +2437,7 @@ internal val PROMPT_BLOCK = """
     # readline which bytes take no width; without them Ctrl+L and any wrapped line
     # redraw over the prompt. An earlier build printed the prompt straight out of
     # PROMPT_COMMAND with an empty PS1, dating from when the terminal was a pipe
-    # rather than a PTY: readline could not measure that at all, and VS Code's
+    # rather than a PTY: readline could not measure that at all, and VSCode's
     # shell integration ended up wrapping an empty string.
     function __vscode_prompt {
         local dir="${'$'}PWD"

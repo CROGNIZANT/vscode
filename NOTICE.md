@@ -1,6 +1,6 @@
 # Third-Party Software Attribution
 
-VS Code includes and/or distributes the following third-party software. We are grateful to the authors and communities behind these projects.
+VSCode includes and/or distributes the following third-party software. We are grateful to the authors and communities behind these projects.
 
 Versions are deliberately not listed unless pinned in this repository: most components come from the Termux or Alpine package index at build time, so the version a given release shipped is recorded by that release's build, not by this file.
 
@@ -8,9 +8,9 @@ Versions are deliberately not listed unless pinned in this repository: most comp
 
 | Software | License | Source |
 |----------|---------|--------|
-| Code - OSS (VS Code Server + Web) | MIT; `LICENSE.txt` and `ThirdPartyNotices.txt` ship inside the server tree | Built from https://github.com/microsoft/vscode at the commit pinned in `VSCODE_COMMIT`, with the patches in `patches/` and the branding in `branding/` applied before the build |
+| Code - OSS (VSCode Server + Web) | MIT; `LICENSE.txt` and `ThirdPartyNotices.txt` ship inside the server tree | Built from https://github.com/microsoft/vscode at the commit pinned in `VSCODE_COMMIT`, with the patches in `patches/` and the branding in `branding/` applied before the build |
 | GitHub Copilot Chat extension | See the license files inside `extensions/copilot/` in the server tree; its `@github/copilot` SDK dependency carries GitHub, Inc.'s own `LICENSE.md` | Produced by the same Code - OSS build |
-| VS Code Language Packs (vscode-loc) | MIT; the generated bundles carry no notice of their own, so the copyright and permission text is in `docs/LEGAL_NOTICES.md` | https://github.com/microsoft/vscode-loc at the commit pinned in `VSCODE_LOC_COMMIT`; `scripts/build-nls-bundles.py` merges its translations into the editor's message array and writes `assets/nls/<locale>.json` |
+| VSCode Language Packs (vscode-loc) | MIT; the generated bundles carry no notice of their own, so the copyright and permission text is in `docs/LEGAL_NOTICES.md` | https://github.com/microsoft/vscode-loc at the commit pinned in `VSCODE_LOC_COMMIT`; `scripts/build-nls-bundles.py` merges its translations into the editor's message array and writes `assets/nls/<locale>.json` |
 | Node.js | MIT | Termux build of `nodejs-lts`, https://github.com/nodejs/node |
 | npm | Artistic License 2.0 | https://github.com/npm/cli |
 | Python | PSF License | Termux build, https://www.python.org |
@@ -177,7 +177,7 @@ OpenJDK's own licence and third-party notice files ship inside the Java pack at 
 
 ## Mirrored Python Wheels
 
-Prebuilt Android wheels that VS Code re-hosts on its own releases, pinned in `wheelhouse.json`. They are not bundled in the APK; pip downloads one only when a user installs that package. Each wheel carries its own notices, and pandas' vendored ones ship beside it on the release. The detail is in `docs/LEGAL_NOTICES.md`.
+Prebuilt Android wheels that VSCode re-hosts on its own releases, pinned in `wheelhouse.json`. They are not bundled in the APK; pip downloads one only when a user installs that package. Each wheel carries its own notices, and pandas' vendored ones ship beside it on the release. The detail is in `docs/LEGAL_NOTICES.md`.
 
 | Software | License | Built by |
 |----------|---------|---------|
@@ -186,7 +186,7 @@ Prebuilt Android wheels that VS Code re-hosts on its own releases, pinned in `wh
 | pydantic-core | MIT, with statically linked Rust crates | Termux User Repository |
 | psutil | BSD 3-Clause | Termux, repacked into a wheel |
 | cryptography | Apache 2.0 or BSD 3-Clause, with statically linked Rust crates | Termux, repacked into a wheel |
-| cffi | MIT-0 | VS Code, compiled from PyPI's source distribution |
+| cffi | MIT-0 | VSCode, compiled from PyPI's source distribution |
 
 ## Server Packages Without a Notice File
 
@@ -216,7 +216,7 @@ npm packages in the server tree that ship no licence file of their own. The lice
 |---------|---------|-----|
 | Open VSX Registry | EPL v2 | https://open-vsx.org |
 
-## Bundled VS Code Extensions
+## Bundled VSCode Extensions
 
 Downloaded from Open VSX at build time (`scripts/download-extensions.sh`):
 
@@ -231,11 +231,11 @@ The ID column is what `scripts/check-bundled-extensions.py` matches this table
 against the download script's list on, so a bundled extension cannot lose its
 row here and a row cannot outlive the extension it describes.
 
-VS Code's own bundled extensions (`vscode.*`) are covered by this repository's MIT `LICENSE`.
+VSCode's own bundled extensions (`vscode.*`) are covered by this repository's MIT `LICENSE`.
 
 ## Termux Project
 
-Many bundled binaries and shared libraries are compiled by the [Termux](https://github.com/termux/termux-packages) project. Termux packages are built from upstream sources and maintain their original licenses. VS Code uses Termux's ARM64 builds as a convenience; we do not modify the Termux packaging system itself.
+Many bundled binaries and shared libraries are compiled by the [Termux](https://github.com/termux/termux-packages) project. Termux packages are built from upstream sources and maintain their original licenses. VSCode uses Termux's ARM64 builds as a convenience; we do not modify the Termux packaging system itself.
 
 ## Android NDK
 

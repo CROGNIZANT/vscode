@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest a new feature or improvement for VS Code
+description: Suggest a new feature or improvement for VSCode
 title: '[Feature] '
 labels: [enhancement]
 body:

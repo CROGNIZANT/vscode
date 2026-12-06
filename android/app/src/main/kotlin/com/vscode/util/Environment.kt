@@ -84,7 +84,7 @@ object Environment {
         // exec-table launchers opt in with VSCODE_PLATFORM_FIX=1 or node's entry
         // script is node-gyp, so Rollup/esbuild still see "android". os.platform()
         // reads "linux" only inside the Jupyter extension's bundle, with no opt-in,
-        // so its pidtree can signal a kernel's children. VS Code deletes NODE_OPTIONS
+        // so its pidtree can signal a kernel's children. VSCode deletes NODE_OPTIONS
         // from the extension host's environment: server.js passes the preload in the
         // editor server's execArgv, which the extension host and the Node children it
         // forks inherit, and BASH_ENV and the npm launchers put NODE_OPTIONS back for
@@ -152,7 +152,7 @@ object Environment {
             // toolchain commands also have a trampoline link on PATH for
             // callers that are not bash. Those functions were written into
             // .bashrc alone, which bash reads only when interactive -- so a
-            // VS Code task, an npm lifecycle script, or anything an extension
+            // VSCode task, an npm lifecycle script, or anything an extension
             // runs through `bash -c` got "command not found" for a command the
             // terminal beside it runs fine.
             //
@@ -651,7 +651,7 @@ object Environment {
      * The shell to name in the terminal profile: the maintained symlink, never
      * the `nativeLibraryDir` binary it points at.
      *
-     * VS Code decides whether it can inject shell integration by switching on the
+     * VSCode decides whether it can inject shell integration by switching on the
      * *basename* of the profile's executable. `libbash.so` matches no case and the
      * injection is skipped in silence; `bash` matches. The indirection pays twice,
      * because `setupToolSymlinks()` re-points this link on every launch, so the

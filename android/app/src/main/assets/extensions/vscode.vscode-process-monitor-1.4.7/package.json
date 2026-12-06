@@ -23,7 +23,7 @@
       }
     ],
     "configuration": {
-      "title": "VS Code",
+      "title": "VSCode",
       "properties": {
         "vscode.server.heapCeilingMb": {
           "type": [

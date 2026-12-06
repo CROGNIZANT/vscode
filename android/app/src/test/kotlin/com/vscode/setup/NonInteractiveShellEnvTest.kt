@@ -30,7 +30,7 @@ import java.nio.file.Files
  * npm, npx, claude and every toolchain binary exist here as bash FUNCTIONS
  * rather than as files, because SELinux refuses to execute anything under the
  * app's data directory. Those functions were written into `.bashrc`, and bash
- * reads `.bashrc` only when it is interactive, so a VS Code task, an npm
+ * reads `.bashrc` only when it is interactive, so a VSCode task, an npm
  * lifecycle script or a build an extension spawns through `bash -c` was told
  * "command not found" for a command the terminal beside it ran fine.
  *
@@ -652,7 +652,7 @@ class NonInteractiveShellEnvTest {
     }
 
     /**
-     * A shell the extension host starts has no NODE_OPTIONS, because VS Code
+     * A shell the extension host starts has no NODE_OPTIONS, because VSCode
      * deletes it from the extension host's environment, so npm() there ran node
      * with no preload to act on VSCODE_PLATFORM_FIX. BASH_ENV puts it back,
      * once, and leaves a terminal's value alone.

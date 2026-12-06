@@ -72,7 +72,7 @@ class SafWatchCoverageTest {
     @Test
     fun `the cap is honoured`() {
         // Every watch is a kernel inotify descriptor out of a per-uid budget that the
-        // VS Code server's own file watcher draws on too. Removing the limit lets one
+        // VSCode server's own file watcher draws on too. Removing the limit lets one
         // unusually wide folder exhaust it, and the failure lands in the editor's
         // watcher rather than here.
         makeDir("a/b/c/d/e")

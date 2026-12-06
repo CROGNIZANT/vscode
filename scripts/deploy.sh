@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 APK_PATH="$ROOT_DIR/android/app/build/outputs/apk/debug/app-debug.apk"
 
-echo "=== VS Code Deploy ==="
+echo "=== VSCode Deploy ==="
 
 # Check ADB
 if ! command -v adb &> /dev/null; then
@@ -57,7 +57,7 @@ echo "  ✓ Installed"
 
 # Launch
 echo ""
-echo "Launching VS Code..."
+echo "Launching VSCode..."
 # The debug build type sets applicationIdSuffix = ".debug", so the package this
 # script just installed is com.vscode.debug. Launching com.vscode resolved
 # nothing ("Activity class {com.vscode/com.vscode.SplashActivity} does not
@@ -75,6 +75,6 @@ echo "  ✓ Launched $PKG"
 
 echo ""
 echo "=== Deploy complete ==="
-# Every tag is VS Code.<class>, so the bare tag matches nothing as a filterspec,
+# Every tag is VSCode.<class>, so the bare tag matches nothing as a filterspec,
 # and logcat filterspecs take no wildcard.
-echo "View logs: adb logcat | grep VS Code"
+echo "View logs: adb logcat | grep VSCode"

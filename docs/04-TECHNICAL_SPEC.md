@@ -1,6 +1,6 @@
 # Technical Specification
 
-**Project**: VS Code
+**Project**: VSCode
 **Version**: 1.0-draft
 **Date**: 2026-11-13
 
@@ -31,7 +31,7 @@ flowchart TD
 
 **Source**: Termux's `nodejs-lts` package. Nothing here compiles Node.
 
-The version is not a preference. `remote/.npmrc` `target` at the pinned VS Code tag names the Node
+The version is not a preference. `remote/.npmrc` `target` at the pinned VSCode tag names the Node
 the server ships and the one its native modules are built against, so the package has to be that
 line; bumping either means checking the other.
 
@@ -125,7 +125,7 @@ release that moves to another zeromq needs the pin in the script moved with it.
 
 ### 1.5 Code - OSS Build (server and web client)
 
-The server is built from the MIT `microsoft/vscode` source, once per VS Code version, by
+The server is built from the MIT `microsoft/vscode` source, once per VSCode version, by
 `scripts/build-vscode-oss.sh`. `.github/workflows/build-vscode-oss.yml` runs it on an arm64 runner
 and publishes the result as a `server-<version>` release; release builds and local builds then fetch
 that artifact with `scripts/fetch-vscode-oss.sh` instead of building it again, while the debug build in CI
@@ -191,14 +191,14 @@ to copy. `verify-server-tree.py` rejects any tree whose `LICENSE.txt` is not the
 carries `node_modules/vsda`, which only Microsoft's own build has. It also asserts what the
 branding is supposed to have removed: `callback.html` carrying neither a Microsoft product name
 nor an embedded image, and `out/nls.messages.js` carrying none of eight shipped phrases that
-name VS Code. Those nine are skipped, not failed, on a tree with no `vscode-patches.json`,
+name VSCode. Those nine are skipped, not failed, on a tree with no `vscode-patches.json`,
 which is reported as a tree predating the patches rather than as nine regressions.
 
-**Note on ripgrep delivery**: VS Code search requires ripgrep. `scripts/fetch-vscode-oss.sh` takes
+**Note on ripgrep delivery**: VSCode search requires ripgrep. `scripts/fetch-vscode-oss.sh` takes
 the ARM64 `rg` out of `node_modules/@vscode/ripgrep-universal/bin/linux-arm64/` in the fetched tree,
 runs `verify-android-elf.py` over it, and installs it as `libripgrep.so` in `jniLibs/arm64-v8a/`. It
 cannot stay where it was: nothing under `filesDir` is executable. `FirstRunSetup` symlinks the path
-VS Code looks for back at the `.so` on every launch.
+VSCode looks for back at the `.so` on every launch.
 
 ### 1.6 Git
 
@@ -228,7 +228,7 @@ create.
 - `usr/bin/bash`, a symlink to it that `FirstRunSetup.setupToolSymlinks()` rebuilds on every launch, off the
   main thread, because a reinstall moves `nativeLibraryDir` and dangles every absolute link
 
-The terminal profile names the symlink, never the `.so`: VS Code decides whether it can inject
+The terminal profile names the symlink, never the `.so`: VSCode decides whether it can inject
 shell integration by switching on the executable's basename, and `libbash.so` matches no case.
 
 ### 1.8 tmux
@@ -240,7 +240,7 @@ shell integration by switching on the executable's basename, and `libbash.so` ma
 - `libtmux.so` in `jniLibs/arm64-v8a/`
 - `usr/share/terminfo/*`, reached through `TERMINFO`
 
-tmux is a standalone tool for whoever wants it. VS Code's terminals do not go through it: the
+tmux is a standalone tool for whoever wants it. VSCode's terminals do not go through it: the
 default profile is bash, and each terminal spawns bash directly through node-pty on a real PTY.
 `TMUX_TMPDIR` has to be set, because the Termux build otherwise hunts for its socket inside Termux's
 own prefix and every session dies with "no suitable socket path".
@@ -349,7 +349,7 @@ flowchart TD
   RES --> XML["xml/"]
   XML --> X1["locales_config.xml (what android:localeConfig publishes to Android's per-app language picker)"]
   RES --> DRAW["drawable/"]
-  DRAW --> D1["ic_launcher.xml (VS Code icon)"]
+  DRAW --> D1["ic_launcher.xml (VSCode icon)"]
 
   ROOT --> ASSET["assets/"]
   ASSET --> AS1["vscode-reh/ (Code - OSS server, and the web client it serves)"]
@@ -367,7 +367,7 @@ flowchart TD
   A["Application.onCreate()<br/>WebView.setDataDirectorySuffix('vscode')<br/>Initialize logging"] --> B["SplashActivity (LAUNCHER, runs on every start)<br/>Launch repairs on every start, off the main thread: symlinks, git core, CA bundle, npm wrappers<br/>SAF reclaim on every start<br/>Extraction only when versionName, versionCode or the package's update time changed<br/>Start MainActivity"]
   B --> C["MainActivity.onCreate()<br/>setContentView (WebView + ExtraKeyRow)<br/>Configure WebView<br/>Start/bind NodeService<br/>Wait server ready -> loadVSCode(): register AndroidBridge,<br/>load http://127.0.0.1:PORT/?folder=... with the connection token"]
   C --> D["NodeService.onCreate()<br/>Start Foreground Service (specialUse)<br/>Build environment variables<br/>Launch Node.js with ProcessBuilder<br/>Poll GET /version, accept only 200<br/>Notify MainActivity: server ready"]
-  D --> E["MainActivity (running)<br/>Give ExtraKeyRow its root view and the user's hide choice (the row decides when it shows, 5.3)<br/>Render VS Code in WebView<br/>Monitor Node.js health<br/>Handle rotation/back button/onTrimMemory"]
+  D --> E["MainActivity (running)<br/>Give ExtraKeyRow its root view and the user's hide choice (the row decides when it shows, 5.3)<br/>Render VSCode in WebView<br/>Monitor Node.js health<br/>Handle rotation/back button/onTrimMemory"]
   E --> F["MainActivity.onDestroy()<br/>Stop the SAF file watcher, unbind the service<br/>Destroy the WebView. The service is not stopped here<br/>Rotation does not reach this: configChanges keeps the activity"]
 ```
 
@@ -433,12 +433,12 @@ val env = mapOf(
 
 **`COLORTERM` and `EDITOR` are not in this map**, and neither are `VISUAL`, `GIT_EDITOR` or
 `PAGER`. This block listed the first two until 2026-08-20 and they have never been in the map. A
-terminal's shell still gets `COLORTERM=truecolor`, from VS Code rather than from here: the
+terminal's shell still gets `COLORTERM=truecolor`, from VSCode rather than from here: the
 environment it builds for every terminal not launched with `strictEnv` adds that,
 `TERM_PROGRAM=vscode` and `TERM_PROGRAM_VERSION`. Nothing adds `EDITOR`, and no editor binary is
 bundled either, so `git commit` with no `-m` has nothing to open.
 
-The `PATH` above is the server's. A terminal's has VS Code's `bin/remote-cli` in front of it, put
+The `PATH` above is the server's. A terminal's has VSCode's `bin/remote-cli` in front of it, put
 there by the server's `buildUserEnvironment`, and once bash sources `toolchain-env.sh` each
 installed toolchain's `pathDirs` are appended again behind everything else.
 
@@ -737,7 +737,7 @@ it (`lastPageColor`): the windows of `SplashActivity` and `MainActivity` with th
 screen's text, the view and the "Starting server..." page. Under a light theme a cold start had been
 dark until the workbench painted, 2.3 s on the emulator, and the first launch after an update for
 the whole of setup. The system draws its starting window from a theme before any of the app runs, so
-while the colour is light it is pointed at `Theme.VS Code.LightStart` through
+while the colour is light it is pointed at `Theme.VSCode.LightStart` through
 `SplashScreen.setSplashScreenTheme`, which the system keeps for later launches, and back at the
 manifest's theme when it is dark. The system keeps that theme by its name and looks it up on each
 launch, falling back to the manifest's without an error when the name no longer resolves, and the
@@ -1663,7 +1663,7 @@ The row decides whether to show in one place, the inset listener installed by
 `ExtraKeyRow.setupWithRootView`, and shows only when all four hold: the soft keyboard
 is visible, the page has height to spare (`suppressedForHeight`), the user has not
 hidden it (`hiddenByUser`, which `MainActivity` persists under `extra_key_row_hidden`
-and flips through **VS Code: Toggle Extra Key Row**), and no character has been
+and flips through **VSCode: Toggle Extra Key Row**), and no character has been
 typed on a hardware keyboard since a finger last left the screen
 (`hiddenForHardwareKeyboard`, which is not persisted). Any new reason to hide it
 belongs in that decision rather than in a direct write to `visibility`, because the
@@ -1758,7 +1758,7 @@ flowchart TD
 Five of these are load-bearing in ways their titles understate:
 
 - **0001 and 0002 are the platform pair.** Node on Android reports `process.platform === "android"`
-  and VS Code only ever compares against `"linux"`, so `isLinux`, `isWindows` and `isMacintosh` are
+  and VSCode only ever compares against `"linux"`, so `isLinux`, `isWindows` and `isMacintosh` are
   false at once and every Linux-shaped decision falls to an untested default. 0002 exists separately
   because `doGetUserDataPath` switches on `process.platform` directly, where the default arm throws
   `Platform not supported` and kills the Pty Host during construction.
@@ -1846,7 +1846,7 @@ Example rows, one per shape:
 
 ```
 0004 extHost worker|out/server-main.js|worker_thread Extension Host
-0011 walkthrough brand|out/nls.messages.js|Get Started with VS Code
+0011 walkthrough brand|out/nls.messages.js|Get Started with VSCode
 0022 editcontext pre-edit text|out/vs/code/browser/workbench/workbench.js x2|_previousEditContextText.substring(
 0010 moduleignore keep|-|edits build/.moduleignore, so its proof is the file surviving into the tree
 ```
@@ -2103,7 +2103,7 @@ vscode pkg update
 
 The design reuses the Termux package repository rather than hosting one: `arm64` deb packages and
 a standard dpkg `Packages` index, which is already what `scripts/lib/termux-packages.sh` resolves
-and what `scripts/verify-termux-index.sh` anchors to Termux's signing key. No VS Code package
+and what `scripts/verify-termux-index.sh` anchors to Termux's signing key. No VSCode package
 host exists.
 
 > **Constraint that shapes it**: on a Play install every binary the app installs has to arrive
@@ -2120,12 +2120,12 @@ host exists.
 ### 9.1 Version Scheme
 
 ```
-VS Code version: X.Y.Z
+VSCode version: X.Y.Z
   X = Major (breaking changes, new architecture)
-  Y = Minor (new features, VS Code upstream update)
+  Y = Minor (new features, VSCode upstream update)
   Z = Patch (bug fixes, security patches)
 
-Mapping to VS Code version:
+Mapping to VSCode version:
   The pin lives in VSCODE_VERSION, and the commit it resolved to in VSCODE_COMMIT.
   Both are read by build-vscode-oss.sh and by fetch-vscode-oss.sh, which refuse a
   tree or a tarball that disagrees with them.
@@ -2134,7 +2134,7 @@ Mapping to VS Code version:
 
 ### 9.2 Update Cadence
 
-- VS Code releases monthly → VS Code targets monthly upstream sync
+- VSCode releases monthly → VSCode targets monthly upstream sync
 - Patch releases as needed for critical bugs
 - Toolchain updates ride the release: the asset packs in the AAB and the ZIPs attached to the
   GitHub Release must be built from the same download, or the two delivery channels ship

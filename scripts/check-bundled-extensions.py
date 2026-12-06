@@ -69,7 +69,7 @@ EXTRACTED = ROOT / "android/app/src/main/assets/extensions"
 ENTRY = re.compile(r'"([^"@#]+)@([^"@#]+)#[0-9a-f]{64}"')
 BLOCK = re.compile(r"^EXTENSIONS=\(\s*$(.*?)^\)\s*$", re.M | re.S)
 
-NOTICE_SECTION = "## Bundled VS Code Extensions"
+NOTICE_SECTION = "## Bundled VSCode Extensions"
 
 # Permissive licences whose only condition is that the notice travels with the
 # copy, which shipping the extracted tree satisfies. Deliberately short: a

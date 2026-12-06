@@ -937,7 +937,7 @@ internal fun commentsBlanked(content: String): String {
                 continue
             }
         } else if (content.startsWith("//", i)) {
-            // To the first CR or LF, as VS Code's scanner and platform-fix.js end it: a file whose
+            // To the first CR or LF, as VSCode's scanner and platform-fix.js end it: a file whose
             // lines end in a bare CR has its next line read as a comment otherwise, and a setting on
             // that line is neither seen here nor turned off.
             end = content.indexOfAny(charArrayOf('\r', '\n'), i).let { if (it < 0) content.length else it }
@@ -978,7 +978,7 @@ private fun jsonStringEnd(text: String, start: Int): Int {
  * [content] with every `true` that can give `vscode.antigravity.runEngine` its value made `false`,
  * or null when there is none to change.
  *
- * The three spellings platform-fix.js reads as the setting, which is how VS Code builds its settings
+ * The three spellings platform-fix.js reads as the setting, which is how VSCode builds its settings
  * from a file: the root key `vscode.antigravity.runEngine`, the key `runEngine` of an object under
  * the root key `vscode.antigravity`, and `runEngine` under `antigravity` under `vscode`. A key may
  * be spelled with escapes. One in a comment, in another object, a language block included, or inside
@@ -1284,11 +1284,11 @@ private fun rootBraceIndex(content: String): Int {
  * holding it is withdrawn, whatever `make_latest` said when it was created.
  */
 internal fun wheelhouseUrl(pythonMinor: String) =
-    "https://rmyndharis.github.io/VS Code/wheels/$pythonMinor/wheels.html"
+    "https://rmyndharis.github.io/VSCode/wheels/$pythonMinor/wheels.html"
 
 
 /** First line of the pip.conf this app owns; a file without it is the user's. */
-internal const val PIP_CONF_HEADER = "# Written by VS Code on every launch."
+internal const val PIP_CONF_HEADER = "# Written by VSCode on every launch."
 
 
 internal fun pipConfigContent(pythonMinor: String): String = """$PIP_CONF_HEADER
@@ -1311,7 +1311,7 @@ prefer-binary = true
  * first two lines are for whoever finds the file and wonders why it exists.
  */
 internal val OPENSSL_CONF_CONTENT = """
-    # Written by VS Code on every launch; edits here do not survive one.
+    # Written by VSCode on every launch; edits here do not survive one.
     # Named by OPENSSL_CONF because the bundled libcrypto's compiled-in default
     # is another app's directory, which this app may not read.
     openssl_conf = openssl_init

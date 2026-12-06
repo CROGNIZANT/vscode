@@ -36,7 +36,7 @@ import kotlin.concurrent.thread
  *
  * ## Write-back (local → SAF)
  * Watches the mirror with one [FileObserver] per directory. When a file is modified,
- * created, or deleted locally (by VS Code), the change is synced back to the original
+ * created, or deleted locally (by VSCode), the change is synced back to the original
  * SAF location via [ContentResolver]. One observer over the root is not enough: inotify
  * watches a directory rather than a tree, so a saved file one level down would update
  * the mirror and never reach the device.
@@ -60,7 +60,7 @@ import kotlin.concurrent.thread
  * see [keepsDeviceDocument].
  * External changes are picked up the next time the folder is opened, which is
  * the only refresh that exists: there is no "Refresh from device" action, and the one
- * in-app action on a mirror, "VS Code: Manage Device Folder Storage", removes the
+ * in-app action on a mirror, "VSCode: Manage Device Folder Storage", removes the
  * copy rather than refreshing it. Reopening also removes mirror files for documents
  * deleted on the device, under the conditions [reconcileDeletions] spells out, and
  * puts onto the device the files only the mirror has, under the conditions
@@ -1012,7 +1012,7 @@ class SafSyncEngine(internal val context: Context) {
      * Its own seam rather than a reuse of [onWriteBackFailed], because the two say
      * opposite things. That one means the app holds the only copy; this one means the
      * DEVICE does and the editor simply does not have the file, so a notice worded "the
-     * only copy is inside VS Code" would send the user looking after a file that is
+     * only copy is inside VSCode" would send the user looking after a file that is
      * safe where it is. A no-op by default for the reason that one is: no screen here.
      */
     internal var onDocumentsNotCopied: (Int, Boolean) -> Unit = { _, _ -> }
@@ -1265,7 +1265,7 @@ class SafSyncEngine(internal val context: Context) {
      * point: something is deleted once per deletion, and a user who recreates it and
      * deletes it again is owed the notice again. Spending that budget here also costs
      * the notice its owner needs, since the next save of a recreated name is refused
-     * as a write and is the one occasion on which "the only copy is inside VS Code"
+     * as a write and is the one occasion on which "the only copy is inside VSCode"
      * is both true and urgent.
      */
     internal fun keepUnread(
@@ -2211,7 +2211,7 @@ class SafSyncEngine(internal val context: Context) {
         /**
          * Suffix of the sibling file recording copies known to have reached the device.
          *
-         * A sibling and not a child: the mirror directory is the folder VS Code opens,
+         * A sibling and not a child: the mirror directory is the folder VSCode opens,
          * and a bookkeeping file inside it would show up in the explorer and in search.
          * Being a sibling is also why whatever removes a mirror has to remove this too,
          * which is what [SafStorageManager] uses it for.
@@ -2479,7 +2479,7 @@ class SafSyncEngine(internal val context: Context) {
          *
          * Each watch is a kernel inotify descriptor drawn from a per-uid budget
          * (`fs.inotify.max_user_watches`, commonly 8192), and this process is not the
-         * only claimant: the file watcher the VS Code server runs draws on the same
+         * only claimant: the file watcher the VSCode server runs draws on the same
          * pool. [SKIP_DIRECTORIES] already excludes what generates most of the count,
          * so a real project tree lands in the low hundreds; this is the backstop for
          * the folder that does not. Past it, deeper directories go unwatched and their

@@ -86,7 +86,7 @@ class ExtractionOnDeviceTest {
         val dirs = appContext.assets.list("extensions").orEmpty()
             .filter { it.startsWith("vscode.vscode-") }
             .filter { "extension.js" in appContext.assets.list("extensions/$it").orEmpty() }
-        assertTrue("no bundled VS Code extension under assets/extensions", dirs.isNotEmpty())
+        assertTrue("no bundled VSCode extension under assets/extensions", dirs.isNotEmpty())
         dirs.sorted().first()
     }
 

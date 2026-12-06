@@ -128,14 +128,14 @@ object EditorLocale {
     }
 
     /**
-     * The language id VS Code answers with, for one of our bundle names.
+     * The language id VSCode answers with, for one of our bundle names.
      *
      * The two are the same string for eleven of the thirteen and are not for
      * Chinese, and the difference is not cosmetic. The name that reaches the page
      * as `_VSCODE_NLS_LANGUAGE` is what the workbench reports as
      * `vscode.env.language` AND what it passes to `scanExtensions`, where the
      * remote scanner appends it to `package.nls.` to find an extension's
-     * translated manifest. Extensions name those files with VS Code's
+     * translated manifest. Extensions name those files with VSCode's
      * language-pack ids, `zh-cn` and `zh-tw`; vscode-loc names its own directories
      * `zh-hans` and `zh-hant`. Sending the bundle name made the scanner look for
      * `package.nls.zh-hans.json`, then strip to `package.nls.zh.json`, then give
@@ -150,9 +150,9 @@ object EditorLocale {
     fun languageId(bundle: String): String = LANGUAGE_IDS[bundle] ?: bundle
 
     /**
-     * Bundle name to VS Code language id, for the two that differ.
+     * Bundle name to VSCode language id, for the two that differ.
      *
-     * Only Chinese: the other eleven bundle names are already VS Code's ids.
+     * Only Chinese: the other eleven bundle names are already VSCode's ids.
      */
     private val LANGUAGE_IDS = mapOf("zh-hans" to "zh-cn", "zh-hant" to "zh-tw")
 

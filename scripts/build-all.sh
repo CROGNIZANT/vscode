@@ -20,7 +20,7 @@ ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 ASSETS="$ROOT_DIR/android/app/src/main/assets"
 
 echo "========================================="
-echo "  VS Code Full Build"
+echo "  VSCode Full Build"
 echo "========================================="
 
 step() { echo; echo "[$1] $2"; }

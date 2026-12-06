@@ -4,7 +4,7 @@
  * The status bar and the notification are rendered from the same local in the
  * same call, but only the status bar is ever rewritten: it is re-set on every
  * poll, while a notification is composed once and latched by
- * warningShownAtThreshold, and VS Code offers no way to edit one after it is
+ * warningShownAtThreshold, and VSCode offers no way to edit one after it is
  * open. So any count baked into that text freezes at the moment it was shown,
  * and the user reads it beside a status bar that has moved on. Measured on an
  * API 35 emulator: the toast said 8 while the bar said 7.
@@ -634,7 +634,7 @@ function snapshot(total, terminals, langservers, budget = { idle: 5, soft: 8, er
         for (const age of [limit, limit + 1]) {
             now = startedAt + age;
             poll();
-            observed.push({ age, text: item.text, noData: /^VS Code Process Monitor: no process data/.test(item.tooltip) });
+            observed.push({ age, text: item.text, noData: /^VSCode Process Monitor: no process data/.test(item.tooltip) });
         }
         assert.deepStrictEqual(observed, [
             { age: limit, text: '$(pulse) --', noData: false },
@@ -859,7 +859,7 @@ assert.ok(
 // the workbench refuses is said, not dropped; "Don't Show Again" holds across windows until the setting
 // is turned on; and the offer is in the window's language.
 const TURN_ON = 'Turn On and Reload';
-const MISMATCH = 'The setting Antigravity: Run Engine shows as on, but VS Code reads it as off in {0}, so the Google Antigravity engine stays off. VS Code reads nothing from that file when it has an error VS Code works around, such as a missing comma, when it is larger than 1 MiB, or when its nesting is more than 64 levels deep. Correct the file, then reload the window.';
+const MISMATCH = 'The setting Antigravity: Run Engine shows as on, but VSCode reads it as off in {0}, so the Google Antigravity engine stays off. VSCode reads nothing from that file when it has an error VSCode works around, such as a missing comma, when it is larger than 1 MiB, or when its nesting is more than 64 levels deep. Correct the file, then reload the window.';
 const NEVER = "Don't Show Again";
 const DECLINED = 'antigravity.engineOfferDeclined';
 // Recorded only while these cases run, and refused in every one of them: an offer whose promise rejects
@@ -923,19 +923,19 @@ async function antigravityOffer({ installed, runEngine, answer, installLater = f
     const on = await antigravityOffer({ installed: true, runEngine: true });
     assert.strictEqual(on.offers.length, 0, 'the offer was made with the setting already on');
 
-    // VS Code reads the settings file more leniently than the gate that starts the engine: a file with an error it
+    // VSCode reads the settings file more leniently than the gate that starts the engine: a file with an error it
     // works around (a missing comma), or one past the size or the nesting the gate reads, shows the box ticked
     // while the engine stays off, and the extension's panel then fails with a spawn error that names no setting.
     // So the two readings are compared, and when they disagree the person is told, once per window, which file to
     // correct. Nothing is said when they agree, nor where the gate is not there to ask.
     const agree = await antigravityOffer({ installed: true, runEngine: true, gateReads: true });
-    assert.deepStrictEqual(agree.offers, [], 'a notice was shown with VS Code and the gate both reading the setting as on');
+    assert.deepStrictEqual(agree.offers, [], 'a notice was shown with VSCode and the gate both reading the setting as on');
     // An engine started in this window runs until the window reloads, so unticking the setting and then
     // installing or enabling any extension must not bring the offer that says the engine is kept off.
     const turnedOff = await antigravityOffer({ installed: true, runEngine: true, gateReads: true, turnedOffLater: true });
-    assert.deepStrictEqual(turnedOff.offers, [], 'the engine started in this window and the offer then said VS Code keeps it off');
+    assert.deepStrictEqual(turnedOff.offers, [], 'the engine started in this window and the offer then said VSCode keeps it off');
     const disagree = await antigravityOffer({ installed: true, runEngine: true, gateReads: false });
-    assert.strictEqual(disagree.offers.length, 1, 'VS Code reads the setting as on and the gate as off, and the person was told nothing (or more than once): ' + disagree.offers.length);
+    assert.strictEqual(disagree.offers.length, 1, 'VSCode reads the setting as on and the gate as off, and the person was told nothing (or more than once): ' + disagree.offers.length);
     assert.ok(disagree.offers[0].message.includes(SETTINGS_FILE), 'the notice does not name the file to correct: ' + disagree.offers[0].message);
     assert.deepStrictEqual([disagree.offers[0].items, disagree.updates, disagree.executed], [[], [], []], 'the notice offered, wrote or ran something');
     const notInstalled = await antigravityOffer({ installed: false, runEngine: true, gateReads: false });

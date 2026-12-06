@@ -1,4 +1,4 @@
-# VS Code Documentation
+# VSCode Documentation
 
 ## Document Index
 

@@ -305,7 +305,7 @@ async function main() {
         // A formatter the user or a workspace names for one of these languages
         // still wins, because it lands in the same language override and is
         // merged over this default. A root editor.defaultFormatter does not:
-        // VS Code applies every language override after the merge, so this
+        // VSCode applies every language override after the merge, so this
         // default outranks it for these sixteen languages.
         const PRETTIER_ID = 'esbenp.prettier-vscode';
         const EXPECTED_FORMATTER_LANGUAGES = [
@@ -371,11 +371,11 @@ async function main() {
             );
         }
 
-        // Which layer wins is VS Code's merge and not this manifest's, and nothing
-        // here can run VS Code's configuration model: a copy of it written into
+        // Which layer wins is VSCode's merge and not this manifest's, and nothing
+        // here can run VSCode's configuration model: a copy of it written into
         // this file could only agree with itself. What the manifest controls is
         // checked above, the sixteen language blocks and no root key, and the
-        // comment at the top of this block says what VS Code does with them.
+        // comment at the top of this block says what VSCode does with them.
 
         // The side bar closing itself when something it leaves no room for comes
         // on screen, which is the whole of the portrait layout fix on this side.

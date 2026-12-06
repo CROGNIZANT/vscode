@@ -14,7 +14,7 @@ import java.io.File
  * `VSCodeWebViewClient.isStaticPath` is the only exception to the refusal of a frame's document on
  * the editor's origin, and it is right only while the workbench starts its extension host in a
  * same-origin iframe from the server's static route, `/<quality>-<commit>/static/out/vs/workbench/...`.
- * That layout is upstream's, so a VS Code bump can change it, and the client would then refuse the frame:
+ * That layout is upstream's, so a VSCode bump can change it, and the client would then refuse the frame:
  * no extension would start, and only a device would say so. Each case reads the piece of the packaged
  * tree one step of that address is built from, so the bump that moves any of them fails here and not
  * on a phone.
