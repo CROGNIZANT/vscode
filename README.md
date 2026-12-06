@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CROGNIZANT/vscode/releases"><img src="https://img.shields.io/github/v/release/CROGNIZANT/vscode?style=flat-square&logo=github" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/CROGNIZANT/vscode?style=flat-square" alt="License"></a>
-  <a href="https://github.com/CROGNIZANT/vscode/stargazers"><img src="https://img.shields.io/github/stars/CROGNIZANT/vscode?style=flat-square&logo=github" alt="Stars"></a>
-  <a href="https://github.com/CROGNIZANT/vscode/issues"><img src="https://img.shields.io/github/issues/CROGNIZANT/vscode?style=flat-square" alt="Issues"></a>
+  <a href="https://github.com/CROGNIZANT/vscode-phone/releases"><img src="https://img.shields.io/github/v/release/CROGNIZANT/vscode-phone?style=flat-square&logo=github" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/CROGNIZANT/vscode-phone?style=flat-square" alt="License"></a>
+  <a href="https://github.com/CROGNIZANT/vscode-phone/stargazers"><img src="https://img.shields.io/github/stars/CROGNIZANT/vscode-phone?style=flat-square&logo=github" alt="Stars"></a>
+  <a href="https://github.com/CROGNIZANT/vscode-phone/issues"><img src="https://img.shields.io/github/issues/CROGNIZANT/vscode-phone?style=flat-square" alt="Issues"></a>
   <a href="https://github.com/CROGNIZANT"><img src="https://img.shields.io/badge/Sponsor-GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors"></a>
 </p>
 
@@ -171,7 +171,7 @@ flowchart TD
 
 ### Install
 
-1. **Download** the APK from [Releases](https://github.com/CROGNIZANT/vscode/releases) and install it (arm64-v8a, Android 10 or newer).
+1. **Download** the APK from [Releases](https://github.com/CROGNIZANT/vscode-phone/releases) and install it (arm64-v8a, Android 10 or newer).
 2. Open the app. Core binaries extract automatically the first time, behind a progress bar.
 3. Pick your languages (Ruby, Java 25, C/C++). They install automatically.
 4. Start coding. Editor, terminal, and tools are ready.
@@ -200,7 +200,7 @@ separate workflow and fetched as a verified tarball by `scripts/fetch-vscode-oss
 
 ```bash
 # Clone the repository
-git clone https://github.com/CROGNIZANT/vscode.git
+git clone https://github.com/CROGNIZANT/vscode-phone.git
 cd VSCode
 
 # Build the Android app
@@ -266,7 +266,7 @@ We welcome contributions in code, docs, testing, UX feedback, and bug reports. I
 
 ```bash
 # Get started
-git clone https://github.com/CROGNIZANT/vscode.git
+git clone https://github.com/CROGNIZANT/vscode-phone.git
 cd VSCode
 
 # Read the contributing guide for setup details
@@ -277,8 +277,8 @@ Please read our [Contributing Guide](CONTRIBUTING.md) before submitting a Pull R
 
 Quick links:
 
-- 🐛 [Report a Bug](https://github.com/CROGNIZANT/vscode/issues/new?template=bug_report.yml)
-- 💡 [Request a Feature](https://github.com/CROGNIZANT/vscode/issues/new?template=feature_request.yml)
+- 🐛 [Report a Bug](https://github.com/CROGNIZANT/vscode-phone/issues/new?template=bug_report.yml)
+- 💡 [Request a Feature](https://github.com/CROGNIZANT/vscode-phone/issues/new?template=feature_request.yml)
 - 📖 [Documentation](docs/)
 
 ## 📚 Documentation
@@ -300,7 +300,7 @@ Quick links:
 | [Glossary](docs/11-GLOSSARY.md)                                              | Terms and definitions                                      |
 | [Implementation Plan](docs/12-IMPLEMENTATION_PLAN.md)                        | Week-by-week task breakdown with dependencies              |
 | [Third-Party Attribution](NOTICE.md)                                         | Licenses for all bundled software                          |
-| [Privacy Policy](https://github.com/CROGNIZANT/vscode/blob/main/docs/PRIVACY_POLICY.md) | Data collection and privacy practices                      |
+| [Privacy Policy](https://github.com/CROGNIZANT/vscode-phone/blob/main/docs/PRIVACY_POLICY.md) | Data collection and privacy practices                      |
 
 ## 🔒 Security
 
@@ -315,7 +315,7 @@ The bundled editor server is built from the MIT-licensed [Code - OSS](https://gi
 - "Visual Studio Code" and "VSCode" are trademarks of Microsoft.
 - Uses [Open VSX](https://open-vsx.org) extension registry, not Microsoft Marketplace.
 - See [NOTICE.md](NOTICE.md) for third-party attribution.
-- See [Privacy Policy](https://github.com/CROGNIZANT/vscode/blob/main/docs/PRIVACY_POLICY.md) for data practices.
+- See [Privacy Policy](https://github.com/CROGNIZANT/vscode-phone/blob/main/docs/PRIVACY_POLICY.md) for data practices.
 
 ## 💖 Support
 
@@ -332,8 +332,8 @@ That licence does not extend to the third-party components VSCode downloads or b
 ---
 
 <p align="center">
-  <a href="https://github.com/CROGNIZANT/vscode/issues">🐛 Issues</a> •
-  <a href="https://github.com/CROGNIZANT/vscode/releases">📦 Releases</a>
+  <a href="https://github.com/CROGNIZANT/vscode-phone/issues">🐛 Issues</a> •
+  <a href="https://github.com/CROGNIZANT/vscode-phone/releases">📦 Releases</a>
 </p>
 
 <p align="center">

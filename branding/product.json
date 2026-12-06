@@ -73,8 +73,8 @@
     ],
     "telemetryOptIn": false,
     "enableTelemetry": false,
-    "reportIssueUrl": "https://github.com/CROGNIZANT/vscode/issues/new",
-    "licenseUrl": "https://github.com/CROGNIZANT/vscode/blob/main/LICENSE",
-    "serverLicenseUrl": "https://github.com/CROGNIZANT/vscode/blob/main/LICENSE"
+    "reportIssueUrl": "https://github.com/CROGNIZANT/vscode-phone/issues/new",
+    "licenseUrl": "https://github.com/CROGNIZANT/vscode-phone/blob/main/LICENSE",
+    "serverLicenseUrl": "https://github.com/CROGNIZANT/vscode-phone/blob/main/LICENSE"
   }
 }
