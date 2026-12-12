@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VSCode</string>
+    <string name="app_name">VScode by Krishdev</string>
     <string name="notification_channel_name">Servidor de VSCode</string>
     <string name="notification_channel_description">Mantiene en ejecución el servidor de desarrollo local</string>
     <string name="notification_title">VSCode está en ejecución</string>

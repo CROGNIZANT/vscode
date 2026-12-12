@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VSCode</string>
+    <string name="app_name">VScode by Krishdev</string>
     <string name="notification_channel_name">VSCode Sunucusu</string>
     <string name="notification_channel_description">Yerel geliştirme sunucusunu çalışır durumda tutar</string>
     <string name="notification_title">VSCode çalışıyor</string>

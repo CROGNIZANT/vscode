@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">VSCode</string>
+    <string name="app_name">VScode by Krishdev</string>
     <string name="notification_channel_name">VSCode サーバー</string>
     <string name="notification_channel_description">ローカル開発サーバーの実行を維持します</string>
     <string name="notification_title">VSCode を実行中</string>
